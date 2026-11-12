@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究四：从 Ω 到参数——两阶段掩蔽扩散模型的预测与验证</title>
+<style>
+:root{
+  --paper:#FBFAF7; --ink:#1C1B19; --muted:#6E6A63; --line:#DDD6C9;
+  --accent:#8C1D1D; --accent-soft:#F4E9E6; --blue:#2A4E6E; --blue-soft:#E8EEF4;
+  --gold:#A8842C; --gold-soft:#F6EFDC; --ok:#3D6B4A; --ok-soft:#E8F0EA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#15140F;overflow:hidden}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;background:var(--paper);position:relative;overflow:hidden;
+  transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:52px 72px 64px;opacity:0;visibility:hidden;
+  pointer-events:none;display:flex;flex-direction:column}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto}
+.slide.active .anim{opacity:1;transform:none}
+.anim{opacity:0;transform:translateY(18px);
+  transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);
+  transition-delay:calc(var(--i,0) * 110ms)}
+
+/* ---- 顶部条 ---- */
+#bar{position:absolute;top:0;left:0;height:3px;background:var(--accent);width:0;transition:width .4s ease;z-index:5}
+.topline{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px}
+.kicker{font-size:12.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brand{font-size:12.5px;color:var(--muted)}
+
+/* ---- 标题 ---- */
+h1{font-family:"Source Han Serif SC","Songti SC",SimSun,serif;font-size:31px;font-weight:700;
+  line-height:1.35;margin-bottom:6px}
+h1 .num{color:var(--accent);margin-right:10px}
+.sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+h2{font-family:"Source Han Serif SC","Songti SC",SimSun,serif;font-size:26px;font-weight:700;line-height:1.4}
+h3{font-size:15.5px;font-weight:700;color:var(--blue);margin-bottom:6px}
+p,li{font-size:16px;line-height:1.72;color:#2B2A26}
+.small{font-size:13px;color:var(--muted);line-height:1.65}
+.mono{font-family:"Cascadia Mono",Consolas,"Courier New",monospace}
+
+/* ---- 通用版式 ---- */
+.cols{display:grid;gap:30px;flex:1;min-height:0}
+.c2{grid-template-columns:1fr 1fr}
+.c2w{grid-template-columns:1.25fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card.soft{background:var(--accent-soft);border-color:#E4CFC9}
+.card.blue{background:var(--blue-soft);border-color:#CFDCE7}
+.card.gold{background:var(--gold-soft);border-color:#E6D9B8}
+.card.ok{background:var(--ok-soft);border-color:#CFE0D3}
+.card h3{margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:999px;
+  background:var(--accent);color:#fff;font-weight:700}
+.tag.gray{background:#EDE8DE;color:#5B554B}
+.tag.blue{background:var(--blue);color:#fff}
+.tag.ok{background:var(--ok);color:#fff}
+.hl{background:linear-gradient(180deg,transparent 62%,#F0D9D4 62%);padding:0 3px;font-weight:700}
+.big{font-family:"Source Han Serif SC","Songti SC",SimSun,serif;font-size:34px;font-weight:700;color:var(--accent);line-height:1.2}
+.mid{font-size:19px;font-weight:700}
+
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:16px;margin-bottom:9px}
+ul.clean li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--accent);opacity:.65}
+
+/* ---- 公式 ---- */
+.fx{position:relative;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:6px;padding:14px 64px 14px 18px;margin:10px 0;
+  font-family:"Cambria Math","Times New Roman",Times,serif;font-size:16.5px;line-height:1.9;color:#232220}
+.fx .no{position:absolute;right:14px;bottom:8px;font-size:12.5px;color:var(--muted);font-family:"Microsoft YaHei",sans-serif}
+.fx i{font-style:italic}
+.fx sub,.fx sup{font-size:70%}
+.fx .op{color:var(--muted)}
+.fx.sm{font-size:15px;padding:10px 58px 10px 14px;line-height:1.8}
+.note{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* ---- 表格 ---- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#F3EFE6;font-weight:700;color:#3A352C}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.emp td{background:var(--accent-soft)}
+caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:6px}
+
+/* ---- 数字块 ---- */
+.stats{display:flex;gap:14px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .v{font-family:"Source Han Serif SC",serif;font-size:25px;font-weight:700;color:var(--accent);line-height:1.1}
+.stat .k{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* ---- 页脚 ---- */
+.foot{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;
+  align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.foot .pg{font-variant-numeric:tabular-nums}
+
+/* ---- 封面 ---- */
+.cover{padding:0;display:block}
+.cover .left{position:absolute;left:72px;top:96px;width:640px}
+.cover .rule{width:56px;height:4px;background:var(--accent);margin:18px 0 22px}
+.cover .t1{font-family:"Source Han Serif SC","Songti SC",SimSun,serif;font-size:44px;line-height:1.28;font-weight:700}
+.cover .t2{font-family:"Source Han Serif SC",serif;font-size:22px;color:var(--muted);margin-top:14px;line-height:1.5}
+.cover .meta{margin-top:44px;font-size:14px;color:#3A352C;line-height:2}
+.cover .right{position:absolute;right:0;top:0;width:470px;height:720px;background:var(--blue-soft);
+  border-left:1px solid #CFDCE7;display:flex;align-items:center;justify-content:center}
+
+/* ---- SVG 通用 ---- */
+svg{display:block}
+.svgwrap{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.lbl{font-family:"Microsoft YaHei",sans-serif;font-size:12px;fill:#4A453B}
+.lbl.b{font-weight:700;fill:#1C1B19}
+.lbl.a{fill:#8C1D1D;font-weight:700}
+.lbl.m{fill:#6E6A63}
+.axis{stroke:#B9B1A1;stroke-width:1}
+.bound{stroke:#1C1B19;stroke-width:1.6}
+.gridline{stroke:#EDE8DE;stroke-width:1}
+
+/* ---- 阶梯 ---- */
+.ladder{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:54px 1fr 120px;gap:14px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.step .idx{font-family:"Source Han Serif SC",serif;font-size:22px;font-weight:700;color:var(--accent)}
+.step .t{font-size:15px;font-weight:700}
+.step .d{font-size:12.5px;color:var(--muted);line-height:1.55}
+.pass{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);border:1px solid #CFE0D3;
+  border-radius:999px;padding:4px 10px;text-align:center;white-space:nowrap}
+.fail{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid #E4CFC9;
+  border-radius:999px;padding:4px 10px;text-align:center;white-space:nowrap}
+
+/* ---- 流程 ---- */
+.flow{display:flex;align-items:stretch;gap:10px}
+.flow .box{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 12px}
+.flow .box .n{font-size:11.5px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.flow .box .t{font-size:13.5px;font-weight:700;margin:4px 0 4px}
+.flow .box .d{font-size:11.5px;color:var(--muted);line-height:1.5}
+.flow .ar{align-self:center;color:#B9B1A1;font-size:18px;padding:0 2px}
+
+/* ---- 角标 ---- */
+.pagenum{position:absolute;right:72px;bottom:26px;font-size:12px;color:var(--muted)}
+.two-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:14px}
+.kv .k{color:var(--muted)}
+/* 供截图/打印时关闭入场动画：在 URL 加 ?static=1 */
+html.static .anim{opacity:1!important;transform:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="stage">
+
+<!-- ============ 1 封面 ============ -->
+<section class="slide cover active">
+  <div class="left">
+    <div class="kicker anim" style="--i:0">硕士学位论文 · 研究四专题汇报</div>
+    <div class="rule anim" style="--i:1"></div>
+    <div class="t1 anim" style="--i:2">从 Ω 到参数：<br>两阶段掩蔽扩散模型的<br>预测与验证</div>
+    <div class="t2 anim" style="--i:3">自我优势效应的实验设计空间优化</div>
+    <div class="meta anim" style="--i:4">
+      汇报人：蔡振辛　｜　南京师范大学 心理学院<br>
+      指导教师：胡传鹏 教授　｜　2026 年 11 月
+    </div>
+  </div>
+  <div class="right">
+    <svg width="380" height="420" viewBox="0 0 380 420">
+      <line x1="30" y1="70" x2="350" y2="70" class="bound"/>
+      <line x1="30" y1="350" x2="350" y2="350" class="bound"/>
+      <line x1="30" y1="210" x2="350" y2="210" stroke="#C9C1B1" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="120" y1="40" x2="120" y2="390" stroke="#8C1D1D" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/>
+      <line x1="200" y1="40" x2="200" y2="390" stroke="#8C1D1D" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/>
+      <line x1="318" y1="40" x2="318" y2="390" stroke="#8C1D1D" stroke-width="1" stroke-dasharray="5 4" opacity=".55"/>
+      <path d="M30 210 C 70 200, 90 170, 118 120 L 150 70" stroke="#8C1D1D" stroke-width="2.6" fill="none"/>
+      <path d="M30 210 C 80 225, 150 260, 250 300 L 318 350" stroke="#1C1B19" stroke-width="2" fill="none"/>
+      <path d="M30 210 C 90 200, 160 190, 240 175 L 318 165" stroke="#6E6A63" stroke-width="1.8"
+            stroke-dasharray="7 5" fill="none"/>
+      <circle cx="150" cy="70" r="5" fill="#8C1D1D"/>
+      <circle cx="318" cy="350" r="5" fill="#1C1B19"/>
+      <text x="120" y="30" class="lbl a" text-anchor="middle">T</text>
+      <text x="200" y="30" class="lbl a" text-anchor="middle">T+200</text>
+      <text x="318" y="30" class="lbl a" text-anchor="middle">W</text>
+      <text x="34" y="74" class="lbl m" text-anchor="end">+a/2</text>
+      <text x="34" y="214" class="lbl m" text-anchor="end">0</text>
+      <text x="34" y="354" class="lbl m" text-anchor="end">−a/2</text>
+      <text x="188" y="404" class="lbl m" text-anchor="middle">时间 →</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 2 一句话 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">研究四 · 定位</span><span class="brand">从 Ω 到参数</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">01</span>研究四在全文里的位置</h1>
+  <div class="sub anim" style="--i:1">前三项研究把「口径」逐层锁住；研究四是唯一一次完整的 Ω → θ → 行为预测。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <div class="ladder" style="grid-template-columns:1fr">
+        <div class="step" style="opacity:.62"><div class="idx">I</div>
+          <div><div class="t">设计层：反应窗截断</div><div class="d">研究一。W 太短 ⇒ 慢试次成为遗漏 ⇒ ΔRT 被压缩</div></div>
+          <div class="pass">已锁</div></div>
+        <div class="step" style="opacity:.62"><div class="idx">II</div>
+          <div><div class="t">似然层：遗漏如何进似然</div><div class="d">研究二。剔除／删失／精确似然的分歧在 15% 遗漏率后放大</div></div>
+          <div class="pass">已锁</div></div>
+        <div class="step" style="opacity:.62"><div class="idx">III</div>
+          <div><div class="t">模型层：复杂度上限</div><div class="d">研究三。六个设计点撑不起 GP 层，线性映射被排除</div></div>
+          <div class="pass">已锁</div></div>
+        <div class="step" style="border-color:#8C1D1D;background:var(--accent-soft)">
+          <div class="idx">IV</div>
+          <div><div class="t">研究四：新设计下的读数与归因</div>
+          <div class="d">两阶段掩蔽模型 + 层级估计 + 可识别性诊断</div></div>
+          <div class="fail" style="background:#fff;color:#8C1D1D">本讲</div></div>
+        <div class="step" style="opacity:.62"><div class="idx">V</div>
+          <div><div class="t">基准层：跨研究刻度</div><div class="d">研究五。87 个数据集重算，给出百分位定位</div></div>
+          <div class="pass">已锁</div></div>
+      </div>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="card blue" style="margin-bottom:14px">
+        <h3>研究四只回答两个问题</h3>
+        <p style="margin-top:4px">① 在这个设计下，Ω → θ 的映射里<b>哪些参数估得出来</b>？<br>
+        ② 估得出来的那些参数，把自我优势<b>归因到哪个通道</b>？</p>
+      </div>
+      <div class="card">
+        <h3>三个产出</h3>
+        <ul class="clean" style="margin-top:6px">
+          <li>一张 8 参数的可估性清单（可估 / 不可估 / 需正交化）</li>
+          <li>一个结构性负结果：ρ 在当前设计下不可裁定</li>
+          <li>一条机制结论：SPE 匹配专属，且由判据通道产生</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 两阶段掩蔽扩散模型</span><span class="pg">2 / 14</span></div>
+</section>
+
+<!-- ============ 3 设计 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">方法 · 设计</span><span class="brand">Ω = (P, T, W)</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">02</span>设计：四个水平 × 三个窗口 × 576 试次</h1>
+  <div class="sub anim" style="--i:1">P 被试间，T 与 W 被试内全交叉；与第一批数据不同之处在于时序口径与掩蔽。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <table>
+        <caption>表 1　研究四的设计结构</caption>
+        <thead><tr><th>维度</th><th>水平</th><th>变异来源</th></tr></thead>
+        <tbody>
+          <tr><td>练习量 <i>P</i></td><td>0 / 8 / 32 / 120 次</td><td>被试间（4 组）</td></tr>
+          <tr><td>刺激时长 <i>T</i></td><td>33.3 / 83.3 / 150 / 250 ms</td><td>被试内（4 水平）</td></tr>
+          <tr><td>反应截止 <i>W</i></td><td>800 / 1200 / 1800 ms</td><td>被试内（3 个 block）</td></tr>
+          <tr><td>身份 × 匹配</td><td>自我／他人 × 匹配／不匹配</td><td>被试内（4 类）</td></tr>
+          <tr><td>每格重复</td><td>12 次</td><td>每人 4×3×4×12 = 576</td></tr>
+          <tr class="emp"><td>掩蔽</td><td>固定 200 ms，刺激后立即呈现</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="note">时序：<span class="mono">deadline = onset + W</span>；自刺激 onset 起全程采集按键，按键即终止（刺激实际呈现 = min(T, RT)）。
+      与旧程序的差别是：旧程序 <span class="mono">deadline = onset + T + W</span>，两者相差 T + 200 ms，W 数值不可跨代直接比较。</p>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="stats" style="margin-bottom:14px">
+        <div class="stat"><div class="v">17</div><div class="k">被试（计划 55）</div></div>
+        <div class="stat"><div class="v">7,144</div><div class="k">有效响应试次</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v">4–5</div><div class="k">每组人数（P = 0/8/32/120）</div></div>
+        <div class="stat"><div class="v">31%</div><div class="k">完成度（17/55）</div></div>
+      </div>
+      <div class="card gold" style="margin-top:16px">
+        <h3>为什么这样取水平</h3>
+        <p class="small" style="color:#3A352C">
+        W 的三档保证掩蔽后可用窗口（W − T − 200）在<b>全部 12 个单元</b>上不低于 350 ms，避开研究一所示的截断；
+        T 取 4 档而非 3 档，是为了让漂移随刺激时长的斜率可估。P 保持 4 组，用于后续组间回归。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 设计与数据</span><span class="pg">3 / 14</span></div>
+</section>
+
+<!-- ============ 4 为什么两阶段 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">模型动机</span><span class="brand">掩蔽之后，证据还在累积吗</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">03</span>为什么必须是两阶段</h1>
+  <div class="sub anim" style="--i:1">刺激只呈现 T 毫秒，之后是 200 ms 掩蔽；但被试仍可在掩蔽期继续积累已编码的证据。</div>
+  <div class="cols c2w">
+    <div class="svgwrap anim" style="--i:2">
+      <svg width="600" height="380" viewBox="0 0 600 380">
+        <rect x="70" y="30" width="86" height="300" fill="#F3EFE6"/>
+        <rect x="156" y="30" width="86" height="300" fill="#E2DACB"/>
+        <rect x="242" y="30" width="290" height="300" fill="#FCFBF8"/>
+        <line x1="70" y1="70" x2="532" y2="70" class="bound"/>
+        <line x1="70" y1="290" x2="532" y2="290" class="bound"/>
+        <line x1="70" y1="180" x2="532" y2="180" class="gridline" stroke="#C9C1B1" stroke-dasharray="4 4"/>
+        <line x1="156" y1="18" x2="156" y2="340" stroke="#8C1D1D" stroke-width="1" stroke-dasharray="5 4" opacity=".6"/>
+        <line x1="242" y1="18" x2="242" y2="340" stroke="#8C1D1D" stroke-width="1" stroke-dasharray="5 4" opacity=".6"/>
+        <line x1="512" y1="18" x2="512" y2="340" stroke="#8C1D1D" stroke-width="1" stroke-dasharray="5 4" opacity=".6"/>
+        <text x="156" y="14" class="lbl a" text-anchor="middle">T</text>
+        <text x="242" y="14" class="lbl a" text-anchor="middle">T+200</text>
+        <text x="512" y="14" class="lbl a" text-anchor="middle">W</text>
+        <text x="60" y="74" class="lbl m" text-anchor="end">+a/2</text>
+        <text x="60" y="294" class="lbl m" text-anchor="end">−a/2</text>
+        <text x="113" y="352" class="lbl m" text-anchor="middle">刺激期</text>
+        <text x="199" y="352" class="lbl m" text-anchor="middle">掩蔽</text>
+        <text x="380" y="352" class="lbl m" text-anchor="middle">可反应期</text>
+        <!-- 轨迹 -->
+        <path d="M70 180 C 100 172, 120 150, 148 100 L 190 70" stroke="#8C1D1D" stroke-width="2.8" fill="none"/>
+        <circle cx="190" cy="70" r="5" fill="#8C1D1D"/>
+        <path d="M70 180 C 120 190, 190 220, 300 265 L 420 290" stroke="#1C1B19" stroke-width="2.2" fill="none"/>
+        <circle cx="420" cy="290" r="5" fill="#1C1B19"/>
+        <path d="M70 180 C 140 178, 250 172, 380 162 L 512 155" stroke="#6E6A63" stroke-width="1.8"
+              stroke-dasharray="7 5" fill="none"/>
+        <circle cx="512" cy="155" r="4.5" fill="#6E6A63"/>
+        <text x="205" y="64" class="lbl a">轨迹①：T 前越界</text>
+        <text x="286" y="318" class="lbl b">轨迹②：掩蔽期越界（错误反应）</text>
+        <text x="372" y="146" class="lbl m">轨迹③：至 W 未越界 ⇒ 遗漏</text>
+      </svg>
+      <p class="note" style="padding:2px 8px 6px">浅灰＝刺激呈现期（漂移 = d_stim）；深灰＝固定掩蔽 200 ms；其右为可反应期。
+      两阶段的分界在 T，而不是在 T+200。</p>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="card soft" style="margin-bottom:14px">
+        <h3>单阶段会遇到什么</h3>
+        <p>若整段窗口只用一个漂移率，模型被迫用<b>一条平均斜率</b>描述两个性质可能不同的阶段。此时「刺激时长 T 的效应」与「掩蔽是否打断积累」混在一起，只能靠拟合优度去猜。</p>
+      </div>
+      <div class="card blue">
+        <h3>两阶段把假设变成可估参数</h3>
+        <p>令掩蔽后漂移为 ρ·d_stim，则「掩蔽是否打断证据」=「ρ 是否显著偏离 1」。它不再是一个理论立场，而是一个可以被区间约束的量。</p>
+      </div>
+      <div class="card" style="margin-top:14px;border-left:4px solid var(--gold)">
+        <h3>一个关键结构事实</h3>
+        <p class="small" style="color:#3A352C">ρ = 1 时两阶段<b>逐位退化</b>为单阶段，因此 M-T3（ρ=1）是 M-T1（ρ 自由）的严格嵌套特例。两模型能否分开 = ρ 能否偏离 1，不需要另建拟合器。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 模型动机</span><span class="pg">4 / 14</span></div>
+</section>
+
+<!-- ============ 5 映射公式 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">模型 · 映射</span><span class="brand">Ω → θ</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">04</span>映射公式（一）：设计变量怎样进入参数</h1>
+  <div class="sub anim" style="--i:1">以下四式与最终运行代码 <span class="mono">mapping.py</span> 一致（lin 参数化）。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <div class="fx sm" style="font-size:15px"><span class="no">(1)</span>
+        d = d<sub>ref</sub> + β<sub>T</sub>(T − T<sub>ref</sub>) + I<sub>self</sub>[β<sub>S</sub> + β<sub>ST</sub>(T − T<sub>ref</sub>)]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;+ β<sub>P</sub>[f<sub>P</sub>(P) − f<sub>P</sub>(P<sub>ref</sub>)] + I<sub>self</sub>β<sub>SP</sub>[f<sub>P</sub>(P) − f<sub>P</sub>(P<sub>ref</sub>)]
+      </div>
+      <div class="fx sm"><span class="no">(2)</span>
+        f<sub>P</sub>(P) = 1 − exp(−P / τ<sub>P</sub>)
+      </div>
+      <div class="fx sm"><span class="no">(3)</span>
+        a = a<sub>ref</sub> + Δa(W − W<sub>ref</sub>)
+      </div>
+      <div class="fx sm"><span class="no">(4)</span>
+        z = (z<sub>ratio</sub> + I<sub>self</sub> · dz<sub>S</sub>) · a，&nbsp; z<sub>ratio</sub> = 0.50
+      </div>
+      <p class="note">参考点：P<sub>ref</sub> = 30 次、T<sub>ref</sub> = 100 ms、W<sub>ref</sub> = 1200 ms。
+      dz<sub>S</sub> 的搜索区间为 ±0.45，故 z/a 恒在 [0.05, 0.95]，无需截断。</p>
+    </div>
+    <div class="anim" style="--i:3">
+      <table>
+        <caption>表 2　逐组拟合的 8 个被试内参数</caption>
+        <thead><tr><th>参数</th><th>含义</th><th>可估性</th></tr></thead>
+        <tbody>
+          <tr><td><i>d</i><sub>ref</sub></td><td>参考点处的非自我漂移</td><td><span class="tag ok">可估</span></td></tr>
+          <tr><td>β<sub>T</sub></td><td>漂移随刺激时长的斜率</td><td><span class="tag ok">可估</span></td></tr>
+          <tr><td>β<sub>S</sub></td><td>参考点处的自我漂移增量</td><td><span class="tag gray">组间不稳</span></td></tr>
+          <tr><td>β<sub>ST</sub></td><td>自我效应随 T 的变化</td><td><span class="tag gray">与 β<sub>T</sub> 混叠</span></td></tr>
+          <tr><td><i>a</i><sub>ref</sub></td><td>参考截止处的边界间距</td><td><span class="tag ok">可估</span></td></tr>
+          <tr><td>Δa</td><td>边界随截止时长的斜率</td><td><span class="tag ok">可估</span></td></tr>
+          <tr><td><i>t</i><sub>0</sub></td><td>非决策时间</td><td><span class="tag ok">可估</span></td></tr>
+          <tr class="emp"><td>dz<sub>S</sub></td><td>自我条件的起点偏移（判据通道）</td><td><span class="tag ok">四组同号</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">P 为被试间因子 ⇒ β<sub>P</sub>、β<sub>SP</sub>、τ<sub>P</sub> 在逐组似然中不可识别，不进入本模型；只能在跨组回归时估计。</p>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 模型设定</span><span class="pg">5 / 14</span></div>
+</section>
+
+<!-- ============ 6 似然 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">模型 · 似然</span><span class="brand">精确 deadline 似然</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">05</span>映射公式（二）：两阶段漂移与似然</h1>
+  <div class="sub anim" style="--i:1">遗漏不是「缺失」，而是「至截止仍未越界」这一条信息。</div>
+  <div class="cols c2">
+    <div class="anim" style="--i:2">
+      <h3 style="margin-bottom:4px">漂移的分段</h3>
+      <div class="fx"><span class="no">(5)</span>
+        d(t) = d<sub>stim</sub> &nbsp;(0 ≤ t ≤ T)<br>
+        d(t) = ρ · d<sub>stim</sub> &nbsp;(T &lt; t ≤ W)　ρ ∈ [0, 3]
+      </div>
+      <p class="small">ρ = 1：退化单阶段（M-T3）；ρ &lt; 1：掩蔽打断积累；ρ &gt; 1：掩蔽后加速。
+      上界取 3 而非 1，是为了让「加速」这一备择假设也在参数空间内，从而不把上界当成先验结论。</p>
+      <div class="card gold" style="margin-top:14px">
+        <h3>切换时刻是 min(T, RT)</h3>
+        <p class="small" style="color:#3A352C">按键即终止试次。若 RT &lt; T，整条轨迹停在第一阶段；只有 RT ≥ T 的试次才会经历第二阶段。
+        这正是 ρ 的信息来源，也解释了为什么 T = 250 ms 时约 3.9% 的试次落在刺激期内。</p>
+      </div>
+    </div>
+    <div class="anim" style="--i:3">
+      <h3 style="margin-bottom:4px">对数似然</h3>
+      <div class="fx"><span class="no">(6)</span>
+        ℓ = Σ<sub>已反应</sub> log f<sub>side</sub>(RT<sub>i</sub> − t<sub>0</sub> ; v<sub>i</sub>, a<sub>i</sub>, z<sub>i</sub>, T<sub>i</sub> ; ρ)<br>
+        &nbsp;&nbsp;&nbsp;+ Σ<sub>遗漏</sub> log S(W<sub>i</sub> − t<sub>0</sub> ; v<sub>i</sub>, a<sub>i</sub>, z<sub>i</sub>, T<sub>i</sub> ; ρ)
+      </div>
+      <div class="two-panel" style="margin-top:12px">
+        <div class="card"><h3>已反应 → f<sub>side</sub></h3>
+          <p class="small">首达密度：轨迹首次触及正确／错误边界的时刻密度。匹配试次 v = +d（正确答案＝上边界），不匹配 v = −d。</p></div>
+        <div class="card"><h3>遗漏 → S(W − t<sub>0</sub>)</h3>
+          <p class="small">幸存函数：至截止仍未越界的概率。与剔除相比保留了「证据不足」；与删失相比不把未越界伪装成错误反应。</p></div>
+      </div>
+      <p class="note">f 与 S 均以解析级数计算（<span class="mono">wfpt.flux</span> / <span class="mono">survival_series</span>），
+      不做数值积分；单试次似然成本固定，才使「逐试次留一预测」在计算上可行。</p>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 模型设定</span><span class="pg">6 / 14</span></div>
+</section>
+
+<!-- ============ 7 层级估计 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">估计</span><span class="brand">层级贝叶斯 · EM + Laplace</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">06</span>17 个人，为什么还要层级模型</h1>
+  <div class="sub anim" style="--i:1">层级结构把「个体差异」写进模型，而不是留作噪声；这也是小样本下参数能收敛的前提。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <div class="svgwrap" style="padding:14px">
+        <svg width="560" height="300" viewBox="0 0 560 300">
+          <rect x="190" y="18" width="180" height="52" rx="8" fill="#E8EEF4" stroke="#2A4E6E"/>
+          <text x="280" y="40" class="lbl b" text-anchor="middle">群体超参 (μ, σ)</text>
+          <text x="280" y="60" class="lbl m" text-anchor="middle">弱信息先验（SD = 2 / 1）</text>
+          <line x1="280" y1="70" x2="280" y2="104" stroke="#B9B1A1"/>
+          <rect x="60" y="106" width="120" height="46" rx="8" fill="#fff" stroke="#B9B1A1"/>
+          <rect x="220" y="106" width="120" height="46" rx="8" fill="#fff" stroke="#B9B1A1"/>
+          <rect x="380" y="106" width="120" height="46" rx="8" fill="#fff" stroke="#B9B1A1"/>
+          <text x="120" y="134" class="lbl" text-anchor="middle">被试 1：θ₁</text>
+          <text x="280" y="134" class="lbl" text-anchor="middle">被试 2：θ₂</text>
+          <text x="440" y="134" class="lbl" text-anchor="middle">…被试 17：θ₁₇</text>
+          <path d="M280 70 L120 106" stroke="#B9B1A1"/><path d="M280 70 L440 106" stroke="#B9B1A1"/>
+          <line x1="120" y1="152" x2="120" y2="190" stroke="#B9B1A1"/>
+          <line x1="280" y1="152" x2="280" y2="190" stroke="#B9B1A1"/>
+          <line x1="440" y1="152" x2="440" y2="190" stroke="#B9B1A1"/>
+          <rect x="52" y="192" width="136" height="44" rx="8" fill="#F4E9E6" stroke="#8C1D1D"/>
+          <rect x="212" y="192" width="136" height="44" rx="8" fill="#F4E9E6" stroke="#8C1D1D"/>
+          <rect x="372" y="192" width="136" height="44" rx="8" fill="#F4E9E6" stroke="#8C1D1D"/>
+          <text x="120" y="219" class="lbl" text-anchor="middle">576 试次</text>
+          <text x="280" y="219" class="lbl" text-anchor="middle">576 试次</text>
+          <text x="440" y="219" class="lbl" text-anchor="middle">576 试次</text>
+          <text x="280" y="266" class="lbl m" text-anchor="middle">θ<sub>s</sub> ~ N(μ, diag σ²)：各参数独立方差，不估计相关</text>
+        </svg>
+      </div>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="card" style="margin-bottom:12px">
+        <h3>为什么不用全贝叶斯 MCMC</h3>
+        <p class="small" style="color:#3A352C">外层每评估一次都要重求 17 个被试的众数：实测单人冷启动 9.3 s、Hessian 3.4 s，
+        一次外层评估约 64 s，八维搜索要上百次评估 ⇒ 数小时。EM 把外层拆成 E 步与 M 步，8–15 轮收敛。</p>
+      </div>
+      <div class="card blue" style="margin-bottom:12px">
+        <h3>M 步为什么是闭式的</h3>
+        <p class="small" style="color:#3A352C">μ = 各被试众数的均值；σ² = 众数间方差 + 各被试后验方差。
+        第二项是 Laplace 修正——漏掉它会让 σ 被系统性低估。</p>
+      </div>
+      <div class="card soft">
+        <h3>比较用哪一层留一</h3>
+        <p class="small" style="color:#3A352C">用<b>试次层</b> PSIS-LOO：把每个被试的贡献摊到 576 个 O(1) 的逐试次似然上。
+        被试层留一会被个别荒诞抽样支配（p_loo/n 达 496、甚至负值），不可用。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 估计</span><span class="pg">7 / 14</span></div>
+</section>
+
+<!-- ============ 8 PPC 流程 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">验证 · 生成 vs 真实</span><span class="brand">后验预测检验</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">07</span>怎样比较「生成的数据」和「真实的数据」</h1>
+  <div class="sub anim" style="--i:1">不比对单条试次，而比对<b>统计量的分布</b>：先固定统计量，再看真实值落在预测分布的哪里。</div>
+  <div class="anim" style="--i:2">
+    <div class="flow" style="margin-bottom:16px">
+      <div class="box"><div class="n">STEP 1</div><div class="t">抽后验</div>
+        <div class="d">从被试级后验逐人抽一组参数 θ<sub>s</sub>（Laplace 近似）</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="n">STEP 2</div><div class="t">逐人重仿真</div>
+        <div class="d">按该被试真实的 P、T、W 组成，重新生成 576 个试次</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="n">STEP 3</div><div class="t">算统计量</div>
+        <div class="d">12 项全局 + 4 个「身份×匹配」单元各 5 项</div></div>
+      <div class="ar">→</div>
+      <div class="box"><div class="n">STEP 4</div><div class="t">判定</div>
+        <div class="d">双侧 p<sub>ppc</sub>；观测值须落在 95% 预测区间（0.025–0.975）</div></div>
+    </div>
+  </div>
+  <div class="cols c2" style="flex:0 0 auto;margin-top:2px">
+    <div class="anim" style="--i:3">
+      <h3>12 项全局统计量</h3>
+      <p class="small">遗漏率、正确率、RT 的 p10 / p25 / p50 / p75 / p90、正确 RT 中位、错误 RT 中位、RT &lt; T 的比例、最差单元的遗漏率。</p>
+      <div class="card soft" style="margin-top:10px">
+        <h3>为什么不止一个指标</h3>
+        <p class="small" style="color:#3A352C">单一聚合量会把单元差异平均掉：一个在自我条件高估遗漏、在他人条件低估遗漏的模型，
+        全局遗漏率可能恰好落回带内。所以必须<b>全局 + 分单元</b>同时看。</p>
+      </div>
+    </div>
+    <div class="anim" style="--i:4">
+      <h3>它回答什么、不回答什么</h3>
+      <table>
+        <thead><tr><th>能回答</th><th>不能回答</th></tr></thead>
+        <tbody>
+          <tr><td>模型在哪一维失真（方向 + 量级）</td><td>模型是否「正确」</td></tr>
+          <tr><td>失真是否系统（多统计量同向）</td><td>参数的真值</td></tr>
+          <tr><td>修补方案是否真的有效</td><td>跨被试的泛化</td></tr>
+        </tbody>
+      </table>
+      <p class="note">PPC 只能<b>证伪</b>：通过不等于模型对，失败却足以说明这一族模型写不出这份数据的某些结构。</p>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 验证方法</span><span class="pg">8 / 14</span></div>
+</section>
+
+<!-- ============ 9 判据阶梯 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">判据</span><span class="brand">模型好坏怎么判</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">08</span>四层判据：从「能不能估」到「说不说得通」</h1>
+  <div class="sub anim" style="--i:1">顺序不可颠倒：前一层不通过，后一层的数字就没有意义。</div>
+  <div class="anim" style="--i:2">
+    <div class="ladder">
+      <div class="step" style="border-left:4px solid #8C1D1D">
+        <div class="idx">1</div>
+        <div><div class="t">可识别性：这个参数被数据约束住了吗？</div>
+          <div class="d">判据：超参 Hessian 是否正定。非正定 ⇒ 群体方差不可解读 ⇒ 留一预测无效。</div></div>
+        <div class="fail">M-T1 未通过（4/4）</div></div>
+      <div class="step" style="border-left:4px solid #A8842C">
+        <div class="idx">2</div>
+        <div><div class="t">预测：对新试次的预测比基线好吗？</div>
+          <div class="d">判据：逐试次 ELPD（PSIS-LOO）+ Pareto-k（&gt; 0.7 视为不可靠）。</div></div>
+        <div class="pass">M-T3 通过（k 全 0）</div></div>
+      <div class="step" style="border-left:4px solid #2A4E6E">
+        <div class="idx">3</div>
+        <div><div class="t">绝对拟合：它能写出这份数据的分布吗？</div>
+          <div class="d">判据：PPC 的 95% 预测区间落入率与双侧 p<sub>ppc</sub>。</div></div>
+        <div class="fail">未通过（过散 + 高估正确率）</div></div>
+      <div class="step" style="border-left:4px solid #3D6B4A">
+        <div class="idx">4</div>
+        <div><div class="t">机制一致性：参数结论能同时解释 RT 与 ACC 吗？</div>
+          <div class="d">判据：2×2 分解、信号检测分解、通道关闭模拟三者同向。</div></div>
+        <div class="pass">通过（判据通道）</div></div>
+    </div>
+  </div>
+  <div class="anim" style="--i:3">
+    <p class="note" style="margin-top:12px">本研究的结论因此是<b>分层的</b>：模型可用来排序与解释机制，不可用来断言「逐条件复现行为分布」。
+    这一表态写进了论文 §3.6 的口径与 §7.3.3 的限定，而不是事后补充。</p>
+  </div>
+  <div class="foot"><span>研究四 · 判据</span><span class="pg">9 / 14</span></div>
+</section>
+
+<!-- ============ 10 ρ 不可估 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">结果 · 可识别性</span><span class="brand">ρ 的问题</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">09</span>ρ 估不出来——但不是因为「数据没信息」</h1>
+  <div class="sub anim" style="--i:1">这是研究四最重要的负结果，也是「可识别性先于模型比较」的第二次执行。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <table>
+        <caption>表 3　M-T1 与 M-T3 的对照（四组）</caption>
+        <thead><tr><th>组（P）</th><th class="n">人数</th><th>M-T1 Hessian</th><th class="n">ρ 标准误</th><th>M-T3</th></tr></thead>
+        <tbody>
+          <tr><td>1（0）</td><td class="n">4</td><td>非正定</td><td class="n">1.40–21.45</td><td><span class="tag ok">正定</span></td></tr>
+          <tr><td>2（8）</td><td class="n">5</td><td>非正定</td><td class="n">同上</td><td><span class="tag ok">正定</span></td></tr>
+          <tr><td>3（32）</td><td class="n">4</td><td>非正定</td><td class="n">同上</td><td><span class="tag ok">正定</span></td></tr>
+          <tr><td>4（120）</td><td class="n">4</td><td>非正定</td><td class="n">同上</td><td><span class="tag ok">正定</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">M-T1 的 ELPD 与 ΔELPD <b>一律不可引用</b>：不是「M-T3 更好」，而是「M-T1 的参数根本没被约束住」。</p>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="card" style="padding:16px 18px">
+        <h3>同一份数据，两种检验</h3>
+        <svg width="420" height="180" viewBox="0 0 420 180">
+          <line x1="52" y1="146" x2="404" y2="146" class="axis"/>
+          <line x1="52" y1="146" x2="52" y2="22" class="axis"/>
+          <rect x="96" y="40" width="82" height="106" fill="#2A4E6E"/>
+          <rect x="248" y="118" width="82" height="28" fill="#8C1D1D" opacity=".85"/>
+          <text x="137" y="32" class="lbl b" text-anchor="middle">28.1</text>
+          <text x="289" y="110" class="lbl b" text-anchor="middle">5.95</text>
+          <text x="137" y="164" class="lbl m" text-anchor="middle">oracle（真值处）</text>
+          <text x="289" y="164" class="lbl m" text-anchor="middle">自由拟合</text>
+          <line x1="52" y1="128" x2="404" y2="128" stroke="#A8842C" stroke-dasharray="5 4"/>
+          <text x="404" y="122" class="lbl m" text-anchor="end">χ²(1) = 3.84</text>
+        </svg>
+        <p class="small" style="margin-top:6px">ρ = 0.6 时，单人 576 试次在真值处已有 28.1 的似然比；自由拟合只剩 5.95。
+        差额被 β<sub>T</sub> 与 β<sub>ST</sub> 的参数互换吃掉。</p>
+      </div>
+      <div class="card soft" style="margin-top:12px">
+        <h3>所以结论是参数化问题，不是样本量问题</h3>
+        <p class="small" style="color:#3A352C">补足 55 人只会缩窄组层区间，不会让 ρ 可估。可行的方向是<b>正交化</b>（固定 β<sub>ST</sub> 或加先验），而不是继续招人。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 结果</span><span class="pg">10 / 14</span></div>
+</section>
+
+<!-- ============ 11 匹配专属性 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">结果 · 行为层</span><span class="brand">SPE 的结构</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">10</span>SPE 存在，但只在匹配试次上兑现</h1>
+  <div class="sub anim" style="--i:1">把「身份 × 匹配」拆开后，+33 ms 的混合效应变成 +59 ms 与 +16 ms 两块。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <div class="svgwrap" style="padding:12px">
+        <svg width="540" height="300" viewBox="0 0 540 300">
+          <line x1="70" y1="250" x2="510" y2="250" class="axis"/>
+          <text x="62" y="256" class="lbl m" text-anchor="end">0</text>
+          <text x="300" y="286" class="lbl m" text-anchor="middle">RT 中位（ms）</text>
+          <g>
+            <rect x="120" y="70" width="54" height="180" fill="#8C1D1D" opacity=".85"/>
+            <rect x="186" y="150" width="54" height="100" fill="#C9B39A"/>
+            <rect x="290" y="133" width="54" height="117" fill="#8C1D1D" opacity=".45"/>
+            <rect x="356" y="159" width="54" height="91" fill="#C9B39A" opacity=".7"/>
+            <text x="147" y="60" class="lbl b" text-anchor="middle">643</text>
+            <text x="213" y="140" class="lbl b" text-anchor="middle">732</text>
+            <text x="317" y="123" class="lbl b" text-anchor="middle">724</text>
+            <text x="383" y="149" class="lbl b" text-anchor="middle">750</text>
+            <text x="147" y="266" class="lbl m" text-anchor="middle">自我·匹配</text>
+            <text x="213" y="266" class="lbl m" text-anchor="middle">自我·非匹配</text>
+            <text x="317" y="266" class="lbl m" text-anchor="middle">他人·匹配</text>
+            <text x="383" y="266" class="lbl m" text-anchor="middle">他人·非匹配</text>
+          </g>
+          <text x="270" y="26" class="lbl a" text-anchor="middle">匹配　ΔRT +59.3 ms（t = 5.59）</text>
+          <text x="270" y="46" class="lbl m" text-anchor="middle">非匹配　ΔRT +16.3 ms（p = .055）</text>
+        </svg>
+      </div>
+      <p class="note" style="padding:4px 8px 6px">柱高按池化中位绘制；差值按逐被试配对差值再取均值，故与柱差不必相等。</p>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="stats" style="margin-bottom:12px">
+        <div class="stat"><div class="v">+14.4</div><div class="k">匹配 ΔACC（百分点）</div></div>
+        <div class="stat"><div class="v">−0.9</div><div class="k">非匹配 ΔACC</div></div>
+      </div>
+      <table>
+        <caption>表 4　信号检测分解（17 人）</caption>
+        <thead><tr><th>指标</th><th class="n">变化</th><th class="n">t</th><th class="n">同向人数</th></tr></thead>
+        <tbody>
+          <tr><td>辨别力 d′</td><td class="n">+0.50</td><td class="n">2.95</td><td class="n">13/17</td></tr>
+          <tr class="emp"><td>判据 c</td><td class="n">−0.29</td><td class="n">−6.15</td><td class="n">15/17</td></tr>
+        </tbody>
+      </table>
+      <div class="card blue" style="margin-top:12px">
+        <h3>两个成分同时变化</h3>
+        <p class="small" style="color:#3A352C">虚报率几乎不变（.230 vs .221），命中率大幅提高（.862 vs .718）⇒ 不是单纯的「更敢说一样」，也不是单纯的「看得更清」。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 结果</span><span class="pg">11 / 14</span></div>
+</section>
+
+<!-- ============ 12 通道归因 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">结果 · 参数层</span><span class="brand">归因到哪条通道</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">11</span>匹配专属性由判据通道产生</h1>
+  <div class="sub anim" style="--i:1">漂移通道的方向在四组间翻转；判据通道四组同号——这是「归因」而非「解释」的关键差别。</div>
+  <div class="cols c2w">
+    <div class="anim" style="--i:2">
+      <table>
+        <caption>表 5　身份通道参数（M-T3，按练习量分组）</caption>
+        <thead><tr><th>组（P）</th><th class="n">β<sub>S</sub>（漂移）</th><th class="n">dz<sub>S</sub>（判据）</th><th>判据方向</th></tr></thead>
+        <tbody>
+          <tr><td>1（0）</td><td class="n">+0.275</td><td class="n">+0.007</td><td><span class="tag ok">正</span></td></tr>
+          <tr><td>2（8）</td><td class="n">+0.043</td><td class="n">+0.038</td><td><span class="tag ok">正</span></td></tr>
+          <tr><td>3（32）</td><td class="n">−0.152</td><td class="n">+0.032</td><td><span class="tag ok">正</span></td></tr>
+          <tr><td>4（120）</td><td class="n">−0.332</td><td class="n">+0.056</td><td><span class="tag ok">正</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note">β<sub>S</sub> 两组为正、两组为负；dz<sub>S</sub> 四组全为正。方向一致性比量级更能说明机制归属。</p>
+      <div class="card gold" style="margin-top:12px">
+        <h3>通道关闭模拟（组 2 组均值参数）</h3>
+        <p class="small" style="color:#3A352C">全部通道：匹配 +19 ms / 非匹配 −18 ms；<b>关掉 dz<sub>S</b>：+9 / −2，交互消失；
+        关掉 β<sub>S</sub> 或 β<sub>ST</sub>：交互几乎不变。⇒ 匹配专属性由判据通道产生。</p>
+      </div>
+    </div>
+    <div class="anim" style="--i:3">
+      <div class="svgwrap" style="padding:12px">
+        <svg width="480" height="250" viewBox="0 0 480 250">
+          <line x1="210" y1="26" x2="210" y2="206" stroke="#C9C1B1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="30" y1="206" x2="450" y2="206" class="axis"/>
+          <!-- 匹配·全通道 +19 -->
+          <rect x="210" y="40" width="76" height="18" fill="#2A4E6E"/>
+          <text x="90" y="54" class="lbl" text-anchor="end">匹配 · 全通道</text>
+          <text x="294" y="54" class="lbl b">+19</text>
+          <!-- 非匹配·全通道 −18 -->
+          <rect x="138" y="80" width="72" height="18" fill="#2A4E6E" opacity=".55"/>
+          <text x="90" y="94" class="lbl" text-anchor="end">非匹配 · 全通道</text>
+          <text x="130" y="94" class="lbl m" text-anchor="end">−18</text>
+          <!-- 匹配·关 dz_S +9 -->
+          <rect x="210" y="120" width="36" height="18" fill="#8C1D1D"/>
+          <text x="90" y="134" class="lbl" text-anchor="end">匹配 · 关 dz<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+          <text x="254" y="134" class="lbl b">+9</text>
+          <!-- 非匹配·关 dz_S −2 -->
+          <rect x="202" y="160" width="8" height="18" fill="#8C1D1D" opacity=".55"/>
+          <text x="90" y="174" class="lbl" text-anchor="end">非匹配 · 关 dz<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+          <text x="194" y="174" class="lbl m" text-anchor="end">−2</text>
+          <text x="210" y="228" class="lbl m" text-anchor="middle">自我 − 他人（ms）</text>
+        </svg>
+      </div>
+      <p class="note" style="padding:4px 8px 6px">关掉 dz<sub>S</sub> 后，匹配与非匹配的自我—他人差异都退到 ±10 ms 以内（+9 / −2），
+      而关掉漂移通道两项几乎不变。</p>
+      <div class="card soft" style="margin-top:12px">
+        <h3>必须一起说的不一致</h3>
+        <p class="small" style="color:#3A352C">行为层 d′ 有实打实的提高，但参数层没有落到 β<sub>S</sub> 上。
+        真值校准在 (β<sub>S</sub>, dz<sub>S</sub>) 网格上<b>无解</b>：找不到同时命中 (+33 ms, +0.067) 的组合。
+        ⇒ 这一族模型缺第三个自由度（如漂移的跨试次变异），而它在当前设计下同样不可估。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>研究四 · 结果</span><span class="pg">12 / 14</span></div>
+</section>
+
+<!-- ============ 13 必要性 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">讨论</span><span class="brand">要不要做「生成 vs 真实」比较</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">12</span>这种做法必要吗：三种用途，三种结论</h1>
+  <div class="sub anim" style="--i:1">结论先给：用于证伪与定位是必要的；用于宣称「模型正确」或「生成逼真」是不必要且危险的。</div>
+  <div class="anim" style="--i:2">
+    <table style="margin-bottom:16px">
+      <thead><tr><th style="width:24%">用途</th><th style="width:16%">必要性</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>判断绝对拟合（PPC）</td><td><span class="tag ok">必要</span></td>
+          <td>ELPD 只保证「相对更好」，不保证「写得像」。没有 PPC，就无法知道模型缺的是哪个结构。</td></tr>
+        <tr><td>为参数解释设界限</td><td><span class="tag ok">必要</span></td>
+          <td>PPC 失败 ⇒ 只允许排序与机制归因，不允许断言绝对参数值。这条界限必须写在结果里。</td></tr>
+        <tr><td>生成「逼真数据」</td><td><span class="tag gray">不必要</span></td>
+          <td>旧生成器把漂移比开到 4.17 倍，ΔACC 达 26 个百分点——真实数据里从未出现。图上的「分离」不是质量指标。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cols c2" style="flex:0 0 auto">
+    <div class="anim" style="--i:3">
+      <div class="card ok" style="height:100%">
+        <h3>优　势</h3>
+        <ul class="clean" style="margin-top:8px">
+          <li>能发现聚合指标掩盖的结构性失配（本研究的「双侧过散」就是 PPC 才看见的）</li>
+          <li>能定位失配到具体维度与具体单元，而不只是给一个总分</li>
+          <li>可与跨研究基准对接：同一套统计量能直接比较不同研究</li>
+        </ul>
+      </div>
+    </div>
+    <div class="anim" style="--i:4">
+      <div class="card soft" style="height:100%">
+        <h3>代　价</h3>
+        <ul class="clean" style="margin-top:8px">
+          <li>依赖统计量选择：选错了会「通过」，选多了会过度保守</li>
+          <li>只能证伪：通过不等于模型对；失败也不能指出正确的模型</li>
+          <li>计算昂贵：每份预测数据都要重跑一次 576 试次 × 17 人</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="anim" style="--i:5">
+    <p class="note" style="margin-top:10px">替代或补充的三条：<b>交叉验证</b>（比预测）、<b>模型恢复</b>（能不能认出自己生成的模型）、
+    <b>跨研究基准</b>（预测出的效应量是否落在人类行为的分布内）。三者与 PPC 一起，才构成「生成—验证」的闭环。</p>
+  </div>
+  <div class="foot"><span>研究四 · 讨论</span><span class="pg">13 / 14</span></div>
+</section>
+
+<!-- ============ 14 结论 ============ -->
+<section class="slide">
+  <div class="topline"><span class="kicker">小结</span><span class="brand">结论与下一步</span></div>
+  <h1 class="anim" style="--i:0"><span class="num">13</span>研究四给出的三句话</h1>
+  <div class="cols c3" style="margin-top:6px">
+    <div class="card anim" style="--i:1">
+      <div class="tag">结论一</div>
+      <h3 style="margin-top:10px">可识别性先于模型比较</h3>
+      <p class="small" style="color:#3A352C">ρ 在四组中四组不可估。若只看拟合优度就宣称「两阶段更好」，
+      得到的结论无法复现。负结果本身是有效的结构信息。</p>
+      <p class="note" style="margin-top:10px">证据：表 3 · 图 10 的 oracle 对照</p>
+    </div>
+    <div class="card anim" style="--i:2">
+      <div class="tag">结论二</div>
+      <h3 style="margin-top:10px">SPE 匹配专属，由判据通道产生</h3>
+      <p class="small" style="color:#3A352C">ΔRT +59 ms、ΔACC +14.4 pt 只出现在匹配试次；dz<sub>S</sub> 四组全正，
+      关掉它交互即消失。理论问题从「多少」变成「哪里」。</p>
+      <p class="note" style="margin-top:10px">证据：表 4、表 5 · 通道关闭模拟</p>
+    </div>
+    <div class="card anim" style="--i:3">
+      <div class="tag">结论三</div>
+      <h3 style="margin-top:10px">模型只说到「排序」为止</h3>
+      <p class="small" style="color:#3A352C">PPC 显示 RT 过散、正确率高估；三种修补均被证否。
+      因此绝对参数值不作解释，只用相对量与方向。</p>
+      <p class="note" style="margin-top:10px">证据：表 7-3 · PPC 12 项统计量</p>
+    </div>
+  </div>
+  <div class="anim" style="--i:4">
+    <div class="card blue" style="margin-top:16px">
+      <h3>下一步三件事（按优先级）</h3>
+      <div class="kv" style="margin-top:8px">
+        <div class="k">1</div><div>补足 55 人：买的是组层精度，不解决 ρ（ρ 需参数正交化：固定 β<sub>ST</sub> 或加先验）。</div>
+        <div class="k">2</div><div>引入跨试次变异（sv、st0），修复「双侧过散」，并以模型比较检验其增量价值。</div>
+        <div class="k">3</div><div>独立操纵匹配／非匹配比例，检验双成分理论的第一条推论。</div>
+      </div>
+    </div>
+  </div>
+  <div class="anim" style="--i:5">
+    <p style="margin-top:16px;font-family:'Source Han Serif SC',SimSun,serif;font-size:19px;line-height:1.6">
+      一句话：<b class="hl">先问「能不能估」，再问「等于多少」，最后问「说不说得通」</b>。</p>
+  </div>
+  <div class="foot"><span>研究四 · 小结</span><span class="pg">14 / 14</span></div>
+</section>
+
+</div></div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar');
+  var idx = 0, lock = false;
+
+  function fit(){
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + k + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function show(n, dir){
+    if (n < 0 || n >= slides.length || n === idx) return;
+    var prev = idx >= 0 ? slides[idx] : null;
+    if (prev){
+      prev.classList.remove('active');
+      prev.querySelectorAll('.anim, .step, .flow .box, table tr').forEach(function(el){
+        el.style.opacity = ''; el.style.transform = '';
+      });
+    }
+    idx = n;
+    var cur = slides[idx];
+    cur.classList.add('active');
+    var items = cur.querySelectorAll('.anim');
+    items.forEach(function(el, i){
+      if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', i);
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(18px)';
+    });
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        items.forEach(function(el){ el.style.opacity = ''; el.style.transform = ''; });
+      });
+    });
+    bar.style.width = ((idx + 1) / slides.length * 100) + '%';
+  }
+
+  function next(){ show(idx + 1, 1); }
+  function prev(){ show(idx - 1, -1); }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    if (e.key === 'Home'){ show(0, -1); }
+    if (e.key === 'End'){ show(slides.length - 1, 1); }
+  });
+
+  var wheelLock = false;
+  document.addEventListener('wheel', function(e){
+    if (wheelLock) return;
+    if (Math.abs(e.deltaY) < 24 && Math.abs(e.deltaX) < 24) return;
+    wheelLock = true;
+    if (e.deltaY > 0 || e.deltaX > 0) next(); else prev();
+    setTimeout(function(){ wheelLock = false; }, 620);
+  }, {passive:true});
+
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a')) return;
+    if (e.clientX > window.innerWidth * 0.5) next(); else prev();
+  });
+
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (dx > 50) prev(); else if (dx < -50) next();
+    x0 = null;
+  }, {passive:true});
+
+  bar.style.width = (1 / slides.length * 100) + '%';
+
+  // 支持 URL 直达：?static=1 关闭入场动画，#N 直达第 N 页（便于截图与快速跳页）
+  if (location.search.indexOf('static=1') >= 0) document.documentElement.classList.add('static');
+  var start = 0;
+  var h = parseInt((location.hash || '').replace('#', ''), 10);
+  if (h >= 1 && h <= slides.length) start = h - 1;
+  slides.forEach(function(s){ s.classList.remove('active'); });
+  idx = start - 1;
+  show(start, 1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>研究路线全景草图 v1</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink2:#4a4a4a; --ink3:#7a7a7a; --line:#d2d2d2; --line2:#bcbcbc;
+    --bg:#ededed; --card:#fdfdfd;
+    --ok:#2f6b4f; --no:#8b3a3a; --todo:#868686;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+       font-size:13px;line-height:1.7;}
+  .sheet{max-width:1200px;margin:0 auto;background:#fff;
+         border-left:1px solid var(--line2);border-right:1px solid var(--line2);
+         padding:38px 44px 28px;}
+  .mono{font-family:Consolas,"Courier New",monospace;word-break:break-all;}
+
+  /* 头部 */
+  .kicker{font-size:11px;color:var(--ink3);letter-spacing:.12em;}
+  h1{font-size:22px;font-weight:600;margin:6px 0 8px;}
+  .lead{font-size:13px;color:var(--ink2);margin:0;max-width:900px;}
+  .legend{margin-top:14px;padding:10px 12px;border:1px solid var(--line);
+          display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--ink3);}
+  .chip{display:inline-block;font-size:11px;line-height:1.6;padding:0 6px;
+        border:1px solid currentColor;border-radius:2px;white-space:nowrap;}
+  .c-ok{color:var(--ok)} .c-no{color:var(--no)} .c-todo{color:var(--todo)}
+
+  /* 区块 */
+  section{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);}
+  .sec-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+  .sec-no{font-size:11px;color:var(--ink3);letter-spacing:.12em;}
+  h2{font-size:15px;font-weight:600;margin:0;}
+  h3{font-size:15px;font-weight:600;margin:22px 0 4px;}
+  .sec-note{font-size:11px;color:var(--ink3);margin:0 0 16px;}
+
+  /* 主链 */
+  .flow{display:flex;align-items:stretch;gap:0;}
+  .chainbox{flex:1;border:1px solid var(--line2);background:var(--card);padding:14px 16px;}
+  .chainbox .ttl{font-size:15px;font-weight:600;margin-bottom:2px;}
+  .chainbox .sub{font-size:11px;color:var(--ink3);margin-bottom:8px;}
+  .chainbox ul{margin:0;padding-left:16px;font-size:13px;color:var(--ink2);}
+  .arrow{width:52px;display:flex;align-items:center;justify-content:center;
+         font-size:15px;color:var(--ink3);}
+  .chain-cap{margin:12px 0 0;font-size:13px;color:var(--ink);border-left:2px solid var(--ink);
+             padding-left:10px;}
+  .foot-note{font-size:11px;color:var(--ink3);margin:8px 0 0;}
+
+  /* 四道关口 */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;grid-auto-rows:1fr;}
+  .gate{border:1px solid var(--line2);background:var(--card);padding:12px 14px;}
+  .gate .gno{font-size:11px;color:var(--ink3);letter-spacing:.1em;}
+  .gate .gname{font-size:15px;font-weight:600;margin:0 0 8px;}
+  .gate .qa{font-size:13px;color:var(--ink2);margin:0 0 6px;}
+  .gate .qa b{font-weight:600;color:var(--ink);}
+  .gate .st{font-size:13px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
+
+  /* 关口① 三轴 */
+  .coreline{margin:10px 0 12px;padding-left:10px;border-left:2px solid var(--ink);
+            font-size:13px;color:var(--ink);}
+  .axisgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .axis{border:1px solid var(--line2);background:var(--card);padding:12px 14px;
+        display:flex;flex-direction:column;gap:7px;}
+  .axis .ano{font-size:11px;color:var(--ink3);letter-spacing:.1em;}
+  .axis .aname{font-size:15px;font-weight:600;}
+  .axis .arow{font-size:13px;color:var(--ink2);}
+  .axis .arow b{display:block;font-size:11px;font-weight:400;color:var(--ink3);letter-spacing:.06em;}
+
+  /* 关口③ 谱系 */
+  .spectrum{margin-top:12px;}
+  .sp{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);
+      background:var(--card);padding:10px 12px;}
+  .sp .pos{font-size:11px;color:var(--ink3);width:22px;flex:none;}
+  .sp .name{font-size:13px;font-weight:600;width:150px;flex:none;}
+  .sp .verdict{font-size:13px;color:var(--ink2);flex:1;}
+  .sparrow{height:18px;display:flex;align-items:center;padding-left:34px;
+           font-size:11px;color:var(--ink3);}
+
+  /* 三个判据 */
+  .flow3{display:flex;align-items:stretch;}
+  .crit{flex:1;border:1px solid var(--line2);background:var(--card);padding:12px 14px;}
+  .crit .cno{font-size:11px;color:var(--ink3);letter-spacing:.1em;}
+  .crit .cname{font-size:15px;font-weight:600;margin:2px 0 6px;}
+  .crit .cline{font-size:13px;color:var(--ink2);}
+  .verdict{margin-top:14px;border:1px solid var(--ink);border-left:4px solid var(--ink);
+           padding:10px 14px;font-size:15px;}
+
+  /* 三带 */
+  .band{margin-top:22px;}
+  .band-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;}
+  .band-hd .bn{font-size:15px;font-weight:600;}
+  .band-hd .bd{font-size:11px;color:var(--ink3);}
+  .grid3band{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;grid-auto-rows:1fr;}
+  .card{border:1px solid var(--line2);background:var(--card);padding:12px 14px;
+        display:flex;flex-direction:column;gap:8px;text-align:left;}
+  .card .ct{font-size:13px;font-weight:600;text-align:left;}
+  .card .ct .cno{font-size:11px;color:var(--ink3);letter-spacing:.08em;font-weight:400;margin-right:6px;}
+  .card .ct .chip{display:block;width:max-content;margin-top:4px;font-weight:400;}
+  .frow{display:flex;flex-direction:column;gap:1px;}
+  .fk{font-size:11px;color:var(--ink3);letter-spacing:.06em;}
+  .fv{font-size:13px;color:var(--ink2);}
+  .fv.mono{font-size:11px;color:#3f3f3f;}
+  .dead{background:#f3f3f3;border-color:#c6c6c6;}
+  .dead .ct{color:#6f6f6f;text-decoration:line-through;}
+  .dead .fv{color:#5f5f5f;}
+  .todo{border-style:dashed;background:#fff;}
+  .ph{color:var(--ink3);}
+
+  /* M-T2 论证支线 */
+  .arm{border:1px dashed var(--line2);background:#f7f7f7;padding:14px 16px;margin-top:12px;
+       display:flex;flex-direction:column;gap:7px;}
+  .arm .at{font-size:15px;font-weight:600;}
+  .arm .ar{font-size:13px;color:var(--ink2);}
+  .arm .ar b{color:var(--ink3);font-weight:400;font-size:11px;letter-spacing:.06em;}
+
+  /* 55 人 */
+  .fifty{display:grid;grid-template-columns:1fr 1.55fr 1.55fr;gap:12px;align-items:stretch;}
+  .fnum{border:1px solid var(--ink);background:var(--card);padding:14px 16px;
+        display:flex;flex-direction:column;gap:4px;}
+  .fnum .big{font-size:22px;font-weight:600;line-height:1.3;}
+  .fnum .fs{font-size:13px;color:var(--ink2);}
+  .fnum .fnote{font-size:11px;color:var(--ink3);}
+  .fcol{border:1px solid var(--line2);background:var(--card);padding:12px 14px;}
+  .fcol .ft{font-size:15px;font-weight:600;margin-bottom:6px;}
+  .fcol ul{margin:0;padding-left:16px;font-size:13px;color:var(--ink2);}
+  .pending{margin-top:12px;border:1px dashed var(--line2);padding:10px 12px;
+           font-size:13px;color:var(--ink2);}
+
+  /* 路线 */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;grid-auto-rows:1fr;}
+  .route{border:1px solid var(--line2);background:var(--card);padding:14px 16px;
+         display:flex;flex-direction:column;gap:8px;}
+  .route .rt{font-size:15px;font-weight:600;margin-bottom:2px;}
+  .route .rsub{font-size:11px;color:var(--ink3);margin-bottom:4px;}
+  .route.fixed{border:1px solid var(--ink);border-left:4px solid var(--ink);}
+  footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);
+         font-size:11px;color:var(--ink3);}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header>
+    <div class="kicker">低保真全景草图 · v1 · 2026-11-07 · 方法论主线</div>
+    <h1>研究路线全景草图 v1</h1>
+    <p class="lead">方法论论文：先问这套设计能估出什么，再问能读出什么、能与谁比较。预测只作边界讨论，不作判据。</p>
+    <div class="legend">
+      <span><span class="chip c-ok">已证实</span> 有已核对证据</span>
+      <span><span class="chip c-no">已否证</span> 被证据排除</span>
+      <span><span class="chip c-todo">未做</span> 可走未走 / 尚无证据</span>
+      <span class="ph">「论证支线」= 无似然、只造数据（灰）；「待确认」= 未核对到具体文件</span>
+    </div>
+  </header>
+
+  <!-- 一、主链 -->
+  <section id="s1">
+    <div class="sec-hd"><span class="sec-no">一</span><h2>主链</h2></div>
+    <p class="sec-note">生成方向（θ→行为，PPC 未通过）、推断方向（行为→θ，可估性）、设计方向（Ω→θ 是否可估）都挂在这条链上。论文主张后两个。</p>
+
+    <div class="flow">
+      <div class="chainbox">
+        <div class="ttl">Ω · 设计空间</div>
+        <div class="sub">实验者能选的三个维度</div>
+        <ul>
+          <li>P · 练习量（4 个固定水平）</li>
+          <li>T · 呈现时长 / 掩蔽</li>
+          <li>W · 反应窗（3 block）</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="chainbox">
+        <div class="ttl">θ · DDM 参数</div>
+        <div class="sub">潜在决策过程的五个量</div>
+        <ul>
+          <li>v · 漂移率</li>
+          <li>a · 边界</li>
+          <li>z · 起点</li>
+          <li>t0 · 非决策时间</li>
+          <li>ρ · 掩蔽后证据保留</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="chainbox">
+        <div class="ttl">行为 · 可观测量</div>
+        <div class="sub">逐试次记录到的四列</div>
+        <ul>
+          <li>RT · 反应时</li>
+          <li>Choice · 选择</li>
+          <li>ACC · 正确率</li>
+          <li>Omission · 遗漏</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="chain-cap">这条链是方法学组织，不是被联合操纵检验的因果模型。</p>
+    <p class="foot-note">注：生成方向的绝对拟合（PPC）未通过；论文只主张推断方向与设计方向。Ω 的三个维度是实验者可操纵项；θ 的五个量是对行为的参数化读法；行为是似然里实际进入的数据。</p>
+  </section>
+
+  <!-- 二、四道关口 -->
+  <section id="s2">
+    <div class="sec-hd"><span class="sec-no">二</span><h2>四道关口</h2></div>
+    <p class="sec-note">串行关系：前一道没锁死，后一道的结论会被前一道的自由度解释掉。四关依次问「三个轴各自可辨识吗 → 超时怎么用 → 模型收敛到哪里 → 数字能不能比」。</p>
+
+    <div class="grid4">
+      <div class="gate">
+        <div class="gno">01</div>
+        <div class="gname">设计层</div>
+        <div class="qa"><b>问：</b>P/T/W 三个维度各自的可辨识性</div>
+        <div class="qa"><b>守：</b>研究一</div>
+        <div class="st"><span class="chip c-ok">已证实</span> 三种失效方式：P 4 固定水平｜T P(RT&lt;T)=0.0000｜W=300 约 86% 超时</div>
+      </div>
+      <div class="gate">
+        <div class="gno">02</div>
+        <div class="gname">似然层</div>
+        <div class="qa"><b>问：</b>超时删掉、删失还是当信息</div>
+        <div class="qa"><b>守：</b>研究二</div>
+        <div class="st"><span class="chip c-ok">已证实</span> 精确 deadline 存活；&gt;15% 开始分离；MAE 0.121→0.072</div>
+      </div>
+      <div class="gate">
+        <div class="gno">03</div>
+        <div class="gname">模型层</div>
+        <div class="qa"><b>问：</b>模型复杂度该收敛到哪里</div>
+        <div class="qa"><b>守：</b>研究三、四</div>
+        <div class="st"><span class="chip c-ok">已证实</span> GP 0/40 → 形状族不可裁定 → lin → M-T1/M-T3（LOO 无效）→ M-T2</div>
+      </div>
+      <div class="gate">
+        <div class="gno">04</div>
+        <div class="gname">基准层</div>
+        <div class="qa"><b>问：</b>跨研究数字能不能比</div>
+        <div class="qa"><b>守：</b>研究五</div>
+        <div class="st">部分：只到描述性（87 可用/8,634；71 可算 ΔRT）</div>
+      </div>
+    </div>
+
+    <h3>关口①｜三条轴、三种约束、三种失效方式</h3>
+    <p class="sec-note">Ω(P,T,W) 是自变量；关口① 问的不是设计空间本身，而是这三个维度各自的可辨识性。</p>
+    <p class="coreline">核心对照：同一组三个轴，温佳慧当自变量去预测，本工作当约束去检验。</p>
+
+    <div class="axisgrid">
+      <div class="axis">
+        <div class="ano">轴 P</div>
+        <div class="aname">练习量</div>
+        <div class="arow"><b>温佳慧那边</b>连续自变量，驱动 v 的饱和曲线</div>
+        <div class="arow"><b>本工作</b>4 个固定水平（0/8/32/120），组间因子</div>
+        <div class="arow"><b>失效方式</b>每组 4–5 人 &lt; <span class="mono">MIN_N_HIER=10</span>，<span class="mono">beta_P</span> 不可估</div>
+      </div>
+      <div class="axis">
+        <div class="ano">轴 T</div>
+        <div class="aname">呈现 / 掩蔽</div>
+        <div class="arow"><b>温佳慧那边</b>全部 100 ms，全空间只采一个平面</div>
+        <div class="arow"><b>本工作</b>100 ms 呈现 + 掩蔽</div>
+        <div class="arow"><b>失效方式</b><span class="mono">P(RT&lt;T)=0.0000</span>，刺激期内按键试次几乎不存在，T 通道不可分离</div>
+      </div>
+      <div class="axis">
+        <div class="ano">轴 W</div>
+        <div class="aname">反应窗</div>
+        <div class="arow"><b>温佳慧那边</b>众数 1000 ms</div>
+        <div class="arow"><b>本工作</b>300–1500 ms</div>
+        <div class="arow"><b>失效方式</b>W=300 时约 86% 超时，截断吃掉信息量</div>
+      </div>
+    </div>
+
+    <p class="foot-note">必须如实标注：P 是 4 个固定水平，<b>不是连续轴</b>；禁止画成曲面、梯度线或连续映射。W=300 的 86% 是 v0 口径，正文另有 72.3%/85.8% 两套，按 §8 风险 4 先收口。</p>
+    <p class="foot-note">温佳慧基线：生成器把 (P,T,W) 只压到 v/a，α/k/γ/β 手调；无似然/参数恢复/PPC；超时重抽凑满有效试次，产生不了遗漏率变化。</p>
+
+    <h3>关口③｜模型层是收敛谱系，不是并列菜单</h3>
+    <p class="sec-note">并列会引出「为什么不用 GP」的追问；GP 在 40 个数据集中全败。谱系让每个位置自带判决。</p>
+
+    <div class="spectrum">
+      <div class="sp"><span class="pos">01</span><span class="name">GP</span><span class="verdict">0/40 已排除</span><span class="chip c-no">已否证</span></div>
+      <div class="sparrow">↓</div>
+      <div class="sp"><span class="pos">02</span><span class="name">形状族</span><span class="verdict">不可裁定：最大差 8.8 ms &lt; 2 SE（16 ms）</span><span class="chip c-todo">不可裁定</span></div>
+      <div class="sparrow">↓</div>
+      <div class="sp"><span class="pos">03</span><span class="name">lin</span><span class="verdict">采用：v5.1 的线性参数化</span><span class="chip c-ok">采用</span></div>
+      <div class="sparrow">↓</div>
+      <div class="sp"><span class="pos">04</span><span class="name">M-T1 / M-T3</span><span class="verdict">嵌套检验；四组 <span class="mono">n_flipped</span> 全=1，ΔELPD 与 <span class="mono">p_loo</span> 不可引用</span><span class="chip c-todo">当前不可引</span></div>
+      <div class="sparrow">↓</div>
+      <div class="sp"><span class="pos">05</span><span class="name">M-T2</span><span class="verdict">无似然，仅作论证支线</span><span class="chip c-todo">论证支线</span></div>
+    </div>
+    <p class="foot-note">§5 三模型索引与这条路径同一口径；GP 的 0/40 是硬排除，「不可裁定」不是「随便选一个」。</p>
+
+    <p class="chain-cap">串联逻辑：设计决定数据里有什么 → 似然决定信息如何使用 → 模型决定归因到哪里 → 基准决定相对谁。</p>
+  </section>
+
+  <!-- 三、三个判据 -->
+  <section id="s3">
+    <div class="sec-hd"><span class="sec-no">三</span><h2>三个判据（顺序即结论）</h2></div>
+    <p class="sec-note">先问估不估得出，再问能不能读出机制，最后问能不能比。三项不是并列清单，是一条依次收紧的验收线。</p>
+
+    <div class="flow3">
+      <div class="crit">
+        <div class="cno">判据 1</div>
+        <div class="cname"><span class="c-ok">可估 ✅</span> 已做</div>
+        <div class="cline">研究一、二、三：设计层、似然层、模型层。参数恢复、模型恢复、Hessian／CRLB 均已做；「不可估」本身写成结论。</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="crit">
+        <div class="cno">判据 2</div>
+        <div class="cname"><span class="c-todo">可读 ⚠️</span> 部分</div>
+        <div class="cline">研究四：行为层匹配 ΔRT +59.3、ΔACC +14.4；参数层 Δz_S 仅趋势；PPC 失败。参数通道只到方向。</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="crit">
+        <div class="cno">判据 3</div>
+        <div class="cname"><span class="c-todo">可比 ⚠️</span> 仅描述层</div>
+        <div class="cline">研究五：87 可用/8,634；71 可算 ΔRT；本项目 P18.3/P46.5；只报位置，不做显著性。</div>
+      </div>
+    </div>
+
+    <div class="verdict">论文证明了「可估」，部分兑现「可读」，只做到「可比」的描述层；预测不属判据。</div>
+    <p class="foot-note">注：「可读」替代旧稿的「可用」；「可用」= 能绝对预测新数据，未通过。可估覆盖前三道关口；可比对应第四道。</p>
+  </section>
+
+  <!-- 四、三带路线 -->
+  <section id="s4">
+    <div class="sec-hd"><span class="sec-no">四</span><h2>三带路线</h2></div>
+    <p class="sec-note">A 带是已经站得住的结论；B 带是走过并已否证的死路；C 带是可走但还没走的路。M-T2 单列为「论证支线」，不混进 B 带。</p>
+
+    <div class="band">
+      <div class="band-hd"><span class="bn">A 带 ｜ 站得住</span><span class="bd">八条已证实</span></div>
+      <div class="grid3band">
+
+        <article class="card">
+          <div class="ct"><span class="cno">A1</span>设计层三轴约束 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/DDM_Core/mapping.py；1_Code/Experiment/run_pipeline.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">2_Data/Real_Data/New_Design/_pipeline/stage8_d123/；5_Reference/02_方法学审查/假设_模型_参数_对照_v1.md §2.2</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">P 4 固定水平、每组 4–5 人 &lt; <span class="mono">MIN_N_HIER=10</span>，<span class="mono">beta_P</span> 不可估；T <span class="mono">P(RT&lt;T)=0.0000</span>；W 300→1500，ΔRT −3.3→+62.6 ms，W=300 约 86% 超时。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A2</span>遗漏进似然 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/DDM_Core/wfpt.py；1_Code/DDM_Core/twophase.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/Omission_Sensitivity</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">超时是带 deadline 精确似然里的可观测事件；&gt;15% 开始分离；遗漏进似然后 MAE 0.121→0.072。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A3</span>线性被排除 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/Python_for_Check/Cross-validation/locv_validation.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/_compare/fig11_spe_families.png</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">线性形式 LOCV 8.535，被排除；映射改用纯 Sigmoid 基底 1.135。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A4</span>GP 0/40 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/Python_HDDM/GP+Sigmoid/run_frozen6_20260902.py；1_Code/DDM_Core/recover_group.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/_compare/fig7_model_compare.png</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">纯 Sigmoid 1.135 优于 Sigmoid+GP 1.232；模型恢复对角率 0/40，即使数据由 GP 自己生成。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A5</span>形状族不可裁定 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/Experiment/spe_families.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/_compare/fig11_spe_families.png</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">形状族最大差 8.8 ms，小于 2 SE（16 ms），不可裁定；模型层只剩降级主张。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A6</span>ρ 不可估 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/DDM_Core/twophase.py；1_Code/DDM_Core/recover_single.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/M-T1；Stage8 二轮报告</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">四组 Hessian 全非正定；SE 1.40–21.45；约束 ρ=1 后正定；oracle LRT 28.1 vs 自由 5.95。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A7</span>匹配专属性行为层 <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/Experiment/check_manipulation.py</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/Match_Bias_Analysis</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">17 人/7,144：匹配 ΔRT +59.3（t=5.59）、ΔACC +14.4（t=4.21）；非匹配 +16.3（p=.055）、−0.9（p=.67）；交互 t=4.40/5.90。</div></div>
+        </article>
+
+        <article class="card">
+          <div class="ct"><span class="cno">A8</span>跨研究定位（描述性） <span class="chip c-ok">已证实</span></div>
+          <div class="frow"><div class="fk">代码位置</div><div class="fv mono">1_Code/Python_for_Check/External_verification/</div></div>
+          <div class="frow"><div class="fk">证据文件</div><div class="fv mono">3_Figures/External_Verification</div></div>
+          <div class="frow"><div class="fk">结论</div><div class="fv">87 可用/8,634 单元；71 个可算 ΔRT；中位 75.9 ms；本项目 P18.3/P46.5；95.8% 为正（68/71）。</div></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="band-hd"><span class="bn">B 带 ｜ 已否证</span><span class="bd">五条；每条写否证理由；灰底＋删除线</span></div>
+      <div class="grid3band">
+
+        <article class="card dead">
+          <div class="ct"><span class="cno">B1</span>被试间变异解释 <span class="chip c-no">已否证</span></div>
+          <div class="frow"><div class="fk">否证理由</div><div class="fv">加被试间变异后，正确率 0.111→0.068、遗漏率 0.126→0.122；缺口仍在。</div></div>
+        </article>
+
+        <article class="card dead">
+          <div class="ct"><span class="cno">B2</span>跨试次漂移变异 sv <span class="chip c-no">已否证</span></div>
+          <div class="frow"><div class="fk">否证理由</div><div class="fv">加入 sv 后遗漏 MAE 0.121→0.115，改善不足以解释缺口。</div></div>
+        </article>
+
+        <article class="card dead">
+          <div class="ct"><span class="cno">B3</span>机制化 lapse（v←0） <span class="chip c-no">已否证</span></div>
+          <div class="frow"><div class="fk">否证理由</div><div class="fv">遗漏率 0.076→0.043，但已作答正确率 0.096→0.146（更差）；lapse 解释「答错」，不解释「没答」。</div></div>
+        </article>
+
+        <article class="card dead">
+          <div class="ct"><span class="cno">B4</span>AutoRA／BO 闭环 <span class="chip c-no">已否证</span></div>
+          <div class="frow"><div class="fk">否证理由</div><div class="fv">BO ΔA=0.1003，超出判据带 0.0211；四臂最优 J：grid 0.4673 &lt; manual 0.5112 &lt; random 0.5405 &lt; bo 0.6382。</div></div>
+        </article>
+
+        <article class="card dead">
+          <div class="ct"><span class="cno">B5</span>exp 形状 <span class="chip c-no">已否证</span></div>
+          <div class="frow"><div class="fk">否证理由</div><div class="fv">时间尺度参数被推到边界、不可估；v5.1 采用 lin-only。</div></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="arm">
+      <div class="at">论证支线 ｜ M-T2（不是死路，也不进比较）</div>
+      <div class="ar"><b>定义</b>刺激期内 <span class="mono">d_stim·(1−e^{−t/τ_T})</span>；掩蔽后 <span class="mono">ρ·d_stim·g(T)</span>。</div>
+      <div class="ar"><b>证据</b><span class="mono">ramp.py</span> 无似然，只能造数据；假设对照 §2.2 第 84 行 <span class="mono">P(RT&lt;T)=0.0000</span>、<span class="mono">P(τ&lt;T)=0.052</span>。</div>
+      <div class="ar"><b>结论</b>斜坡签名没有数据可依；保留为生成性假设与未来方向，不占论文主张。不是「M-T2 错了」，是当前设计下无法用数据裁决。</div>
+    </div>
+
+    <div class="band">
+      <div class="band-hd"><span class="bn">C 带 ｜ 可走未走</span><span class="bd">六条，虚线框</span></div>
+      <div class="grid3band">
+
+        <article class="card todo">
+          <div class="ct"><span class="cno">C1</span>55 人扩样 <span class="chip c-todo">采集中</span></div>
+          <div class="frow"><div class="fk">现状</div><div class="fv">17/55（4/5/4/4）；组层可估需每组 ≥ <span class="mono">MIN_N_HIER=10</span>，当前 4–5 人/组只够报趋势。</div></div>
+        </article>
+
+        <article class="card todo">
+          <div class="ct"><span class="cno">C2</span>ρ 参数正交化 <span class="chip c-todo">未做</span></div>
+          <div class="frow"><div class="fk">现状</div><div class="fv">未做；要固定的是 <span class="mono">β_ST</span>（Self×T），不是 <span class="mono">β_SP</span>。</div></div>
+        </article>
+
+        <article class="card todo">
+          <div class="ct"><span class="cno">C3</span>第三自由度 sv/st0 <span class="chip c-todo">未做</span></div>
+          <div class="frow"><div class="fk">现状</div><div class="fv">未做；7.3.6 真值校准提示可能需要；当前参数化没有它，无对应开关。</div></div>
+        </article>
+
+        <article class="card todo">
+          <div class="ct"><span class="cno">C4</span>独立操纵匹配比例 <span class="chip c-todo">未做</span></div>
+          <div class="frow"><div class="fk">现状</div><div class="fv">未做；现有匹配证据来自观测条件，不是独立操纵实验。</div></div>
+        </article>
+
+        <article class="card todo">
+          <div class="ct"><span class="cno">C5</span>外部数据库验证 <span class="chip c-todo">未做</span></div>
+          <div class="frow"><div class="fk">现状</div><div class="fv">只做描述性重算，不作独立外部验证；要升级「可比」需预注册口径与留出集。</div></div>
+        </article>
+
+        <article class="card todo">
+          <div class="ct"><span class="cno">C6</span>W0/W1 时变边界 <span class="chip c-todo">未接线</span></div>
+          <div class="frow"><div class="fk">现状</div><div class="fv"><span class="mono">mapping.py</span> 有 W0 切换，但 Stage8 生产模型没有把它做成模型项；不是被否证，是没走。</div></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、55 人 -->
+  <section id="s5">
+    <div class="sec-hd"><span class="sec-no">五</span><h2>55 人补齐：预期改变 / 不改变</h2></div>
+    <p class="sec-note">采集中，目标 55；当前 17（4/5/4/4）。组层可估需每组 ≥ <span class="mono">MIN_N_HIER=10</span>，不是总人数 55。</p>
+
+    <div class="fifty">
+      <div class="fnum">
+        <div class="big">17 / 55</div>
+        <div class="fs">采集中｜4 组：4 / 5 / 4 / 4</div>
+        <div class="fnote">目标 55 人；组层门槛按每组 ≥10 人算，不按总人数算。</div>
+      </div>
+      <div class="fcol">
+        <div class="ft">会改变</div>
+        <ul>
+          <li>每组 ≥10 后，组层「样本量不足」横幅不再触发，组层 μ/σ 原则上可估。</li>
+          <li>组间回归 SE 下降；审计登记 <span class="mono">β_P</span> 12 人/组 ±15%、40 人/组 ±10%。</li>
+          <li>若 M-T1 超参 Hessian 转正，M-T1 的 LOO 才能进入模型比较。</li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <div class="ft">不改变</div>
+        <ul>
+          <li>每人 576 试次不变；<span class="mono">Δz_S</span>、<span class="mono">β_T</span>、<span class="mono">β_S</span> 的逐人 SE 不会因加人明显下降。</li>
+          <li>两处 Stage8 代码缺陷仍在：<span class="mono">beta_P=1.50</span> 固定、组键→P 错位。</li>
+          <li>PPC 结构性失配仍在；模型比较不补图；<span class="mono">stage8_d123/</span> 只有 g3/g4 模型级 JSON。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pending">待验证（不得写成已解决）：55 人后 M-T1 四组 <span class="mono">n_flipped</span> 能否转正；组间 P 效应能否给出可解释区间；<span class="mono">Δz_S</span> 能否给出区间。当前只有四组点估计 +0.007/+0.038/+0.032/+0.056。</div>
+  </section>
+
+  <!-- 六、已定路线与两个次级选择 -->
+  <section id="s6">
+    <div class="sec-hd"><span class="sec-no">六</span><h2>已定路线与两个次级选择</h2></div>
+    <p class="sec-note">已定项不再讨论；两张待拍板卡只列取舍，不替你选。</p>
+
+    <div class="grid3">
+      <article class="route fixed">
+        <div class="rt">已定 ｜ 方法论路线</div>
+        <div class="rsub">题名 / 摘要 / §10 统一</div>
+        <div class="frow"><div class="fk">主张</div><div class="fv">可估→可读→可比；预测只作边界；负结果做主线，不承诺「已验证的参数预测器」。</div></div>
+        <div class="frow"><div class="fk">代价</div><div class="fv">贡献收在方法学层；不再把 AutoRA/exp/ρ 写成成功探索。</div></div>
+        <div class="frow"><div class="fk">依据</div><div class="fv mono">研究方法学主线_总纲_v1.md §0/§3</div></div>
+      </article>
+
+      <article class="route">
+        <div class="rt">需你拍板 ① ｜ 预测边界：单列一章还是并入 §9.5</div>
+        <div class="rsub">次级选择，不影响已定主线</div>
+        <div class="frow"><div class="fk">单列一章</div><div class="fv">把 AutoRA／exp／ρ 三条否证独立成章，边界更清楚；篇幅增加，易被读成贡献。</div></div>
+        <div class="frow"><div class="fk">并入 §9.5</div><div class="fv">省篇幅、主线更紧；可能显得回避「预测」问题。</div></div>
+        <div class="frow"><div class="fk">判断依据</div><div class="fv">答辩委员会是否要求「预测」必须有正证据。</div></div>
+      </article>
+
+      <article class="route">
+        <div class="rt">需你拍板 ② ｜ 55 人后的 formal 重跑：等齐再跑还是先出中间稿</div>
+        <div class="rsub">次级选择，影响交稿节奏</div>
+        <div class="frow"><div class="fk">等齐再跑</div><div class="fv">一次出正式读数，口径最干净；周期长，答辩前时间紧。</div></div>
+        <div class="frow"><div class="fk">先出中间稿</div><div class="fv">先按 17 人交框架，55 人后再补；要写两版数字，口径风险高。</div></div>
+        <div class="frow"><div class="fk">判断依据</div><div class="fv">55 人采集完成时间与 formal 档（12/50/81/10）重跑所需时间。</div></div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    全景_研究路线草图_v1 · 2026-11-07 · 单文件、零外部依赖 · 低保真：灰阶为主、只三态用色、字号 4 档、无动效 · 数字取自已核对底稿，未新增；仍未收口或待确认：G2 +17.05 来源、72.3/85.8 与 96/87/71 口径收口、§3.4「8 个参数均可估」与 CRLB 冲突。
+  </footer>
+
+</main>
+</body>
+</html>

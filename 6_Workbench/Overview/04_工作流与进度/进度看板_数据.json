@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "title": "毕设进度看板数据",
+    "project": "Guassion-Process-Experiment-Design",
+    "generated_at": "2026-11-10",
+    "language": "zh-CN",
+    "source_of_truth": [
+      "5_Reference/00_索引与思路历程/研究方法学主线_总纲_v1.md",
+      "5_Reference/00_索引与思路历程/_底稿/论文思路评估_v3.1-v5.1_20261107.md",
+      "_交接/当前交接.md",
+      "_交接/工作台纪律.md"
+    ],
+    "note": "本文件供单页 HTML 看板读取；只做现状快照，不裁定数字冲突，不替代一手报告。",
+    "schema": {
+      "summary": "总览：当前阶段、整体百分比、采集状态、最紧三项",
+      "pipeline": "8 环管线，每环含 status（跑通/半通/未通/未开始）、config、artifacts、defects、evidence",
+      "milestones": "里程碑表，progress 为 0-100 整数，evidence 为完成依据",
+      "todos": "待办，tier 取 P0/P1/P2，person_days 为 [下限, 上限]",
+      "abandoned": "已放弃/已否证路线，不进入 todos 工时",
+      "conflicts": "三处数字冲突，status 固定为 待确认",
+      "time_estimate": "人日与日历汇总、关键路径"
+    }
+  },
+  "summary": {
+    "current_stage": "初稿已完成 + 采集收尾中 + 定量重跑未做",
+    "overall_percent": 65,
+    "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5；加权得分 66.4，取约 65%",
+    "collection": {
+      "collected": 34,
+      "target": 55,
+      "remaining": 21,
+      "percent": 62,
+      "by_group": [
+        { "group": "条件1(P=0)", "collected": 10, "min_needed": 10 },
+        { "group": "条件2(P=8)", "collected": 8, "min_needed": 10 },
+        { "group": "条件3(P=32)", "collected": 9, "min_needed": 10 },
+        { "group": "条件4(P=120)", "collected": 7, "min_needed": 10 }
+      ],
+      "screening_warning": "按论文三段遗漏率规则，34 人中仅 5 人进主分析层，9 人应排除，中位遗漏率 29.3%",
+      "source": "核验_第二批数据体检_20261108.md；Condition 1..4 目录实数"
+    },
+    "counts": {
+      "must_do": 8,
+      "should_do": 6,
+      "can_do": 5,
+      "total": 19
+    },
+    "person_days": {
+      "must_do": [10.5, 17],
+      "should_do": [4.5, 8],
+      "can_do": [13, 25],
+      "total": [28, 50],
+      "total_excluding_new_experiment": [23, 40]
+    },
+    "top3_risks": [
+      {
+        "rank": 1,
+        "title": "采集与筛查口径",
+        "detail": "34/55；按现有规则主分析层只剩 5 人；即使采到 55 人也未必凑出每组 10 人"
+      },
+      {
+        "rank": 2,
+        "title": "formal 重跑 + M-T1 诊断",
+        "detail": "现有为 quick 档（3/12/21/1），自述不用于论文定量；M-T1 四组 n_flipped=1，ΔELPD 不可引用"
+      },
+      {
+        "rank": 3,
+        "title": "三处数字收口 + docx 重建",
+        "detail": "N1/N2/N3 未裁定；16 处超时率未改；docx 为 11-03 旧版且只能宿主重建"
+      }
+    ]
+  },
+  "pipeline": [
+    {
+      "stage": 1,
+      "name": "设计定稿",
+      "status": "跑通",
+      "config": "新设计 P=0/8/32/120 × T=33.3/83.3/150/250ms × W=800/1200/1800ms；旧设计 8 组冻结",
+      "artifacts": [
+        "5_Reference/01_选题与方案/正式采集_候选设计_v2_定稿.md",
+        "_v51_正文.md §3.2"
+      ],
+      "defects": [
+        "P 每组 4-5 人 < MIN_N_HIER=10，beta_P 不可估",
+        "T 100ms 呈现使 P(RT<T)=0.0000，T 通道不可分离",
+        "W=300 时约 86% 超时，截断吃掉信息量"
+      ],
+      "evidence": "总纲_v1 §2、§4 A1；三轴都是约束而非连续外推变量"
+    },
+    {
+      "stage": 2,
+      "name": "采集",
+      "status": "半通",
+      "config": "旧批 88 人已入库；新批 34/55",
+      "artifacts": [
+        "2_Data/Real_Data/New_Design/Condition 1..4/（34 CSV）",
+        "2_Data/Real_Data/EXP_data_combined.csv（87 人可用）"
+      ],
+      "defects": [
+        "34/55，剩 21 人",
+        "按现有遗漏率规则主分析层仅 5 人",
+        "11 月新收 14 人无一人进主分析层"
+      ],
+      "evidence": "_交接/当前交接.md §〇；核验_第二批数据体检_20261108.md"
+    },
+    {
+      "stage": 3,
+      "name": "预处理/入库",
+      "status": "半通",
+      "config": "read_formal_data.py / intake.py / qc_batch2.py / verify_thesis_tables.py / locv_design_holdout.py",
+      "artifacts": [
+        "2_Data/Real_Data/New_Design/_pipeline/intake_report.md",
+        "_pipeline/stage6_report.md",
+        "5_Reference/03_论文写作/核验_第二批数据体检_20261108.md"
+      ],
+      "defects": [
+        "遗漏率规则从未真正执行",
+        "P(RT<T) 两套口径（原始 0.6-4.4% vs 模型 0.0000）不可互证",
+        "练习段原样写入文件，行数=576+P，分析必须按 stage 过滤",
+        "deadline 存在 T+W 与 W 两代",
+        "抢按型被试规则抓不到（cond3/被试1：遗漏 2.8%、已答正确 0.520）"
+      ],
+      "evidence": "34/34 结构一致性通过；核验报告 §〇/§三/§四"
+    },
+    {
+      "stage": 4,
+      "name": "拟合",
+      "status": "半通",
+      "config": "quick: n_em=3/n_draws=12/n_x=21/n_ppc=1；formal 未跑（12/50/81/10）",
+      "artifacts": [
+        "2_Data/Real_Data/New_Design/_pipeline/stage8_d123/",
+        "1_Code/DDM_Core/twophase.py、hier.py、wfpt.py",
+        "1_Code/Experiment/stage8_run.py、run_pipeline.py"
+      ],
+      "defects": [
+        "quick 档自述不用于论文定量",
+        "g1/g2 无模型级 JSON",
+        "mapping.py:105 beta_P 固定 1.50",
+        "manuscript.py:193 组号当 P",
+        "M-T2 无似然（ramp.py 只造数据）"
+      ],
+      "evidence": "Stage8_真实数据二轮_20261026.md 第 4/24 行；stage8_d123/stage8_report.md"
+    },
+    {
+      "stage": 5,
+      "name": "诊断",
+      "status": "半通",
+      "config": "quick 输出上的完整诊断（rho / Hessian / PPC / health）",
+      "artifacts": [
+        "Stage8_真实数据二轮_20261026.md",
+        "1_Code/DDM_Core/stage8_health.py",
+        "_scratch/check_rho_power.py"
+      ],
+      "defects": [
+        "rho 四组 Hessian 非正定，SE 1.40-21.45，不可估",
+        "M-T1 四组 n_flipped=1，ELPD/ΔELPD/p_loo 不可引用",
+        "PPC：RT 过散 1.7-2.2 倍、正确率高估 4-5pt",
+        "M-T3 四组干净（k_max=0，p_loo/n_obs<=0.00173）"
+      ],
+      "evidence": "Stage8_真实数据二轮_20261026.md §二/§三"
+    },
+    {
+      "stage": 6,
+      "name": "模型比较",
+      "status": "半通",
+      "config": "GP→形状族→lin→M-T1/M-T3→M-T2 收敛谱系 + LOCV 留出预测",
+      "artifacts": [
+        "3_Figures/_compare/fig7_model_compare.png",
+        "3_Figures/_compare/fig11_spe_families.png",
+        "5_Reference/03_论文写作/核验_设计点留出预测_20261108.md"
+      ],
+      "defects": [
+        "GP 0/40 已排除；形状族 8.8ms<2SE 不可裁定",
+        "M-T1/M-T3 嵌套检验因 n_flipped=1 不可引用",
+        "差异通道不可由设计面预测（ΔRT r_win +0.015/+0.08/-0.21）",
+        "W 外推 RMSE 达噪声 9.6-11.5 倍；T 二次项 80.92→210.53"
+      ],
+      "evidence": "总纲_v1 §5；核验_设计点留出预测_20261108.md"
+    },
+    {
+      "stage": 7,
+      "name": "论文写作",
+      "status": "半通",
+      "config": "v5.1 初稿 10 章；题名/摘要/§3.4 已在 md 改为方法论口径",
+      "artifacts": [
+        "5_Reference/03_论文写作/_v51_正文.md",
+        "5_Reference/05_交付件/毕业论文_蔡振辛_初稿v5.1_图版_20261103.docx"
+      ],
+      "defects": [
+        "docx 为 11-03 旧版，md 已改但未重建",
+        "超时率 16 处未逐处改",
+        "96/92/87/71 漏斗漂移",
+        "表 8-4 表头名实不符",
+        "第 9 章 9.5/9.6、第 10 章落点未写",
+        "三处数字冲突待确认"
+      ],
+      "evidence": "_v51_正文.md 关键词计数（超时率16、96个6、87个7、71个4、8个参数2）；_build_docx_v51.py"
+    },
+    {
+      "stage": 8,
+      "name": "答辩材料",
+      "status": "未通",
+      "config": "仅研究四专题 HTML，无整篇 PPT",
+      "artifacts": [
+        "5_Reference/05_交付件/研究四_两阶段模型与判据_20261103.html"
+      ],
+      "defects": [
+        "仓库无 .pptx",
+        "HTML 只覆盖研究四 14 页",
+        "三轴三约束卡片图与收敛谱系图未进答辩版"
+      ],
+      "evidence": "目录无 pptx；HTML 单文件 14 页"
+    }
+  ],
+  "milestones": [
+    { "id": "M1", "name": "设计空间定稿（P/T/W 三轴）", "status": "已完成", "progress": 100, "evidence": "正式采集_候选设计_v2_定稿.md；_v51_正文.md §3.2", "planned": "2026-10（已过）" },
+    { "id": "M2", "name": "首批 88 人数据入库与清洗", "status": "已完成", "progress": 100, "evidence": "EXP_data_combined.csv 87 人/45,240 试次；verify_thesis_tables.py", "planned": "2026-10-24（已过）" },
+    { "id": "M3", "name": "第二批采集至 55 人", "status": "进行中", "progress": 62, "evidence": "Condition 1..4 共 34 CSV（10/8/9/7）；34/55=61.8%", "planned": "2026-12 中旬" },
+    { "id": "M4", "name": "筛查口径定稿", "status": "进行中", "progress": 20, "evidence": "qc_batch2.py 只出描述统计；正文无数据质量节（5 项建议完成 1 项）", "planned": "2026-11 下旬" },
+    { "id": "M5", "name": "Stage8 quick 流程跑通（17 人）", "status": "已完成", "progress": 100, "evidence": "stage8_d123/stage8_results.json + stage8_report.md；pipeline_report.md", "planned": "2026-10-26（已过）" },
+    { "id": "M6", "name": "Stage8 formal 重跑", "status": "未开始", "progress": 0, "evidence": "PROFILES.formal 未执行；stage8_d123 为 quick 3/12/21", "planned": "2026-12 上旬" },
+    { "id": "M7", "name": "M-T1 诊断转正（n_flipped=0）", "status": "未开始", "progress": 0, "evidence": "四组 M-T1 n_flipped 全=1", "planned": "2026-12 上旬" },
+    { "id": "M8", "name": "M-T3 参数估计可引", "status": "进行中", "progress": 50, "evidence": "quick 四组干净；formal 未跑", "planned": "2026-12 上旬" },
+    { "id": "M9", "name": "模型比较谱系判决", "status": "已完成", "progress": 100, "evidence": "GP 0/40、形状族 8.8ms<2SE、M-T1/M-T3 不可引用", "planned": "2026-11-07（已过）" },
+    { "id": "M10", "name": "研究四行为层匹配专属性", "status": "已完成", "progress": 100, "evidence": "ΔRT +59.3 t=5.59；ΔACC +14.4 t=4.21；17/17 同向", "planned": "2026-10（已过）" },
+    { "id": "M11", "name": "研究五跨研究基准重算", "status": "已完成", "progress": 100, "evidence": "87 可用/8,634 单元；71 个可算 ΔRT；中位 75.9ms", "planned": "2026-10（已过）" },
+    { "id": "M12", "name": "设计点留出预测（34 人）", "status": "已完成", "progress": 100, "evidence": "核验_设计点留出预测_20261108.md；遗漏 0.705、RT 0.809（31/34）", "planned": "2026-11-08（已过）" },
+    { "id": "M13", "name": "论文 v5.1 正文初稿", "status": "已完成", "progress": 100, "evidence": "docx 77 页/26 图/27 表/58 文献；自检全过", "planned": "2026-11-03（已过）" },
+    { "id": "M14", "name": "数字与术语收口", "status": "进行中", "progress": 31, "evidence": "13 项清单完成 4 项；16 处超时率未改", "planned": "2026-11 下旬" },
+    { "id": "M15", "name": "docx 重建（宿主）", "status": "未开始", "progress": 0, "evidence": "docx mtime 2026-11-03 早于 md；需宿主执行", "planned": "2026-12 上旬" },
+    { "id": "M16", "name": "三对最小配对补证", "status": "未开始", "progress": 0, "evidence": "§3.2 承诺，正文无报告", "planned": "2026-11 下旬" },
+    { "id": "M17", "name": "答辩 PPT（整篇）", "status": "未开始", "progress": 0, "evidence": "仓库无 pptx；仅研究四 HTML", "planned": "2026-12 下旬" },
+    { "id": "M18", "name": "已放弃路线归档", "status": "已完成", "progress": 100, "evidence": "总纲_v1 §4 B1-B5；待办清单.md §五", "planned": "2026-11-07（已过）" }
+  ],
+  "todos": [
+    {
+      "id": "P0-1",
+      "tier": "P0",
+      "task": "采集补齐至 55 人，并满足每组 >= MIN_N_HIER=10",
+      "why": "组层可估经验下限是每组 10 人；55 是 D130 硬上限",
+      "depends_on": ["被试招募/排期", "P0-2 筛查口径"],
+      "person_days": [2, 3],
+      "calendar": "3-6 周",
+      "can_parallel": false,
+      "risk": "高：即使 55 人，主分析层也未必凑出每组 10 人"
+    },
+    {
+      "id": "P0-2",
+      "tier": "P0",
+      "task": "筛查口径定稿：遗漏率改分层变量+协变量，补抢按第二线，补数据质量节",
+      "why": "现有规则若执行，主分析层只剩 5 人，自证规则从未执行",
+      "depends_on": ["核验_第二批数据体检_20261108.md", "导师拍板"],
+      "person_days": [1, 2],
+      "calendar": "可与采集并行",
+      "can_parallel": true,
+      "risk": "高：规则一改，N、表、图、结论连锁重算"
+    },
+    {
+      "id": "P0-3",
+      "tier": "P0",
+      "task": "formal 档重跑（n_em/n_draws/n_x/n_ppc=12/50/81/10）",
+      "why": "现有 stage8_d123 是 quick，自述不用于论文定量",
+      "depends_on": ["P0-1 数据定编", "P0-2 口径", "P0-4", "P0-5"],
+      "person_days": [2, 4],
+      "calendar": "计算 30-40h，过夜 2-3 天",
+      "can_parallel": false,
+      "risk": "中高：M-T1 可能仍 n_flipped=1；计算中断"
+    },
+    {
+      "id": "P0-4",
+      "tier": "P0",
+      "task": "修 mapping.py:105 beta_P 固定 1.50",
+      "why": "不修则 H1 真实数据通路的 P 效应是假值",
+      "depends_on": [],
+      "person_days": [0.5, 1],
+      "calendar": "可与采集并行",
+      "can_parallel": true,
+      "risk": "中：影响所有组，需重跑验证"
+    },
+    {
+      "id": "P0-5",
+      "tier": "P0",
+      "task": "修 manuscript.py:193 组号当 P（1->0/2->8/3->32/4->120）",
+      "why": "不修则跨组回归 x 轴错误，beta_P 与组间结论全错",
+      "depends_on": [],
+      "person_days": [0.5, 0.5],
+      "calendar": "可与采集并行",
+      "can_parallel": true,
+      "risk": "低-中：映射需与 groupID 对齐"
+    },
+    {
+      "id": "P0-6",
+      "tier": "P0",
+      "task": "三处数字冲突核定（N1/N2/N3）",
+      "why": "答辩一问即穿；§3.5 改写优先级第②步",
+      "depends_on": ["核验_表3-1_4-1_8-4_20261107.md", "导师拍板"],
+      "person_days": [2, 3],
+      "calendar": "可与采集并行",
+      "can_parallel": true,
+      "risk": "高：N2 可能查不到源；裁定后多处连锁改"
+    },
+    {
+      "id": "P0-7",
+      "tier": "P0",
+      "task": "docx 重建（宿主执行 _build_docx_v51.py）",
+      "why": "提交件是 docx；md 改了 docx 没改=交旧版",
+      "depends_on": ["P0-6", "P0-8"],
+      "person_days": [0.5, 0.5],
+      "calendar": "0.5 天",
+      "can_parallel": false,
+      "risk": "中：沙箱禁写，需宿主；重排/PDF 导出可能失败"
+    },
+    {
+      "id": "P0-8",
+      "tier": "P0",
+      "task": "论文正文收口：16 处超时率+96/87/71+表8-4表头+第9/10章落点",
+      "why": "题名已回退方法论，正文落点必须跟着回退",
+      "depends_on": ["P0-6"],
+      "person_days": [2, 3],
+      "calendar": "可与 P1 并行",
+      "can_parallel": true,
+      "risk": "中：漏改；图表编号连锁"
+    },
+    {
+      "id": "P1-1",
+      "tier": "P1",
+      "task": "M-T1 诊断转正",
+      "why": "第 7 章模型比较核心；当前只有 M-T3 可引",
+      "depends_on": ["P0-3", "P0-1"],
+      "person_days": [1, 2],
+      "calendar": "formal 后",
+      "can_parallel": true,
+      "risk": "中高：仍不正定只能写「给不出结论」"
+    },
+    {
+      "id": "P1-2",
+      "tier": "P1",
+      "task": "三对最小配对补证（G1/G2、G3/G7、G4/G8）",
+      "why": "§3.2 承诺未报告；研究一最省力的补证",
+      "depends_on": ["旧批 87 人数据"],
+      "person_days": [0.5, 1],
+      "calendar": "可立即",
+      "can_parallel": true,
+      "risk": "中：样本小、功效低；G2 自身不稳"
+    },
+    {
+      "id": "P1-3",
+      "tier": "P1",
+      "task": "第 9 章 9.5+9.6 三条边界落点",
+      "why": "方法论主张的正面落点；答辩第一问的答案",
+      "depends_on": ["核验_设计点留出预测_20261108.md"],
+      "person_days": [1, 1],
+      "calendar": "可立即",
+      "can_parallel": true,
+      "risk": "低"
+    },
+    {
+      "id": "P1-4",
+      "tier": "P1",
+      "task": "摘要/贡献一降级为 T/W 二维 + P 组间趋势",
+      "why": "与 §3.4 beta_P 不可识别一致，堵 B4/C9",
+      "depends_on": ["P0-6"],
+      "person_days": [0.5, 1],
+      "calendar": "可与 P0-8 同做",
+      "can_parallel": true,
+      "risk": "低-中：与题名/第 10 章一致性"
+    },
+    {
+      "id": "P1-5",
+      "tier": "P1",
+      "task": "图：三轴三约束卡片 + 收敛谱系",
+      "why": "与总纲同口径；避免 P 被画成连续轴",
+      "depends_on": [],
+      "person_days": [1, 2],
+      "calendar": "可立即",
+      "can_parallel": true,
+      "risk": "低"
+    },
+    {
+      "id": "P1-6",
+      "tier": "P1",
+      "task": "附录 A 数字锁定表 + 附录 B 脚本清单",
+      "why": "防同一篇论文 p=.019 与 p=.145 并存",
+      "depends_on": ["正文定稿"],
+      "person_days": [0.5, 1],
+      "calendar": "收口后",
+      "can_parallel": true,
+      "risk": "低"
+    },
+    {
+      "id": "P2-1",
+      "tier": "P2",
+      "task": "独立操纵匹配比例（C4）",
+      "why": "匹配专属性升级为机制结论的唯一缺口",
+      "depends_on": ["新采集"],
+      "person_days": [5, 10],
+      "calendar": "超出毕业周期",
+      "can_parallel": false,
+      "risk": "高：建议列为未来方向，不进答辩主线"
+    },
+    {
+      "id": "P2-2",
+      "tier": "P2",
+      "task": "rho 参数正交化（C2）",
+      "why": "rho 不可估的根因是参数化正交性，不是人数",
+      "depends_on": [],
+      "person_days": [3, 5],
+      "calendar": "可仿真",
+      "can_parallel": true,
+      "risk": "中：可能仍不可估"
+    },
+    {
+      "id": "P2-3",
+      "tier": "P2",
+      "task": "外部数据库验证（C5）",
+      "why": "研究五目前只做描述性重算",
+      "depends_on": [],
+      "person_days": [2, 4],
+      "calendar": "可立即",
+      "can_parallel": true,
+      "risk": "中：口径漂移"
+    },
+    {
+      "id": "P2-4",
+      "tier": "P2",
+      "task": "答辩 PPT（整篇 15-20 页）",
+      "why": "仓库无 pptx；HTML 只覆盖研究四",
+      "depends_on": ["P0-6", "P0-8"],
+      "person_days": [2, 4],
+      "calendar": "数字定稿后",
+      "can_parallel": false,
+      "risk": "中：数字未定即返工"
+    },
+    {
+      "id": "P2-5",
+      "tier": "P2",
+      "task": "研究四 HTML 扩成整篇作答版",
+      "why": "已有单文件骨架，复用成本低；可替代 PPT",
+      "depends_on": [],
+      "person_days": [1, 2],
+      "calendar": "可立即",
+      "can_parallel": true,
+      "risk": "低"
+    }
+  ],
+  "abandoned": [
+    {
+      "route": "AutoRA / 贝叶斯优化闭环",
+      "status": "已否证",
+      "reason": "BO ΔA=0.1003 超判据带 0.0211；四臂最优 J：grid 0.4673 < manual 0.5112 < random 0.5405 < bo 0.6382",
+      "evidence": "总纲_v1 §4 B4；stage9_inner.py"
+    },
+    {
+      "route": "exp 时间尺度作为形状参数",
+      "status": "已放弃",
+      "reason": "时间尺度参数被推到边界、不可估；v5.1 采用 lin-only",
+      "evidence": "总纲_v1 §4 B5；论文思路评估 §一.2"
+    },
+    {
+      "route": "被试间变异解释遗漏缺口",
+      "status": "已否证",
+      "reason": "加被试间变异后正确率 0.111→0.068、遗漏率 0.126→0.122，缺口仍在",
+      "evidence": "总纲_v1 §4 B1"
+    },
+    {
+      "route": "跨试次 sv 解释遗漏缺口",
+      "status": "已否证",
+      "reason": "遗漏 MAE 0.121→0.115，改善不足以解释缺口",
+      "evidence": "总纲_v1 §4 B2"
+    },
+    {
+      "route": "机制化 lapse 救回遗漏试次",
+      "status": "已否证",
+      "reason": "遗漏 0.076→0.043，但已答正确 0.096→0.146（更差）；lapse 不解释「没答」",
+      "evidence": "总纲_v1 §4 B3"
+    },
+    {
+      "route": "GP 残差层",
+      "status": "已否证",
+      "reason": "1.232 > 纯 Sigmoid 1.135；参数恢复 0/40",
+      "evidence": "总纲_v1 §4 A4；fig7_model_compare.png"
+    },
+    {
+      "route": "M-T2 进似然比较",
+      "status": "不推进（成本>收益）",
+      "reason": "ramp.py 无似然；P(RT<T)=0.0000 使斜坡签名无数据可依",
+      "evidence": "总纲_v1 §5、§6"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "N1",
+      "topic": "W=300 遗漏率 72.3% vs 85.8%（W=1500：6.7% vs 12.9%）",
+      "status": "待确认",
+      "values": ["72.3%/6.7%（表 3-1/4-1）", "85.8%/12.9%（摘要/§4.3.1/§10.1）", "重算真遗漏 71.6%/5.2%；1-ACC 85.8%/10.9%"],
+      "evidence": "根因定位到 _spe_baseline_load.py:186：变量名 timeout 实算 (Correct==0).sum()；正文未改、处置未拍板",
+      "blocks": ["摘要", "§4.3.1", "§10.1", "表 8-4 表头", "研究一截断结论", "docx 重建", "答辩口径"]
+    },
+    {
+      "id": "N2",
+      "topic": "表 4-1 的 G2 = +17.05",
+      "status": "待确认",
+      "values": ["+17.05（表 4-1）", "合并 -12.9", "被试均 +9.7", "仅匹配 -8.0"],
+      "evidence": "87 人任何口径都复现不出；SPE_Bayesian_Analysis.ipynb:1529 有 -17.050831/n=12，翻号仍对不上；G2 逐被试有效试次极不对称",
+      "blocks": ["表 4-1", "研究一 W=600 档", "三对最小配对", "表 8-4「独立复现」表述"]
+    },
+    {
+      "id": "N3",
+      "topic": "§3.4「8 个参数」与 CRLB 判死 beta_ST / Delta_a",
+      "status": "待确认",
+      "values": ["正文：8 个被试内自由参数", "CRLB：beta_ST 2248/2281 组，Delta_a 658/661", "审计：beta_P 12人/组 ±15%、40人/组 ±10%"],
+      "evidence": "md 已删「均可估」但未写 CRLB 分级；docx 仍旧版",
+      "blocks": ["§3.4", "§7 参数表", "摘要贡献一", "答辩「哪些参数可估」追问"]
+    }
+  ],
+  "time_estimate": {
+    "person_days": {
+      "P0": [10.5, 17],
+      "P0_P1": [15, 25],
+      "all_excluding_new_experiment": [23, 40],
+      "all": [28, 50]
+    },
+    "calendar_lower_bound": "5-8 周（与采集 3-6 周强绑定）",
+    "basis": {
+      "collection": "日历约束，3-6 周，加 AI 投入压不动",
+      "formal": "计算 30-40h，可过夜；人日 2-4",
+      "writing": "纯投入，可并行，区间窄",
+      "conflict": "上限取决于 N2 能否查到源"
+    },
+    "critical_path": [
+      "P0-1 采集补齐",
+      "P0-2 筛查口径",
+      "P0-4/P0-5 代码修",
+      "P0-3 formal 重跑",
+      "P1-1 诊断/比较",
+      "P0-6 冲突裁定",
+      "P0-8 正文收口",
+      "P0-7 docx 重建",
+      "P2-4 PPT"
+    ],
+    "parallelizable": [
+      "P0-4/P0-5 与 P0-1 并行",
+      "P1-3/P1-5 与 formal 等待期并行",
+      "P0-6 证据梳理可在采集期先做"
+    ]
+  }
+}

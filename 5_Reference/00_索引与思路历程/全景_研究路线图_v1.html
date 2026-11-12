@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全景·研究路线图 v1｜自我优势效应的设计空间</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --panel:#ffffff; --ink:#1c1c1e; --ink2:#4a4a4f; --ink3:#7a7a80;
+    --line:#e2e2de; --accent:#1f5fa8; --accent2:#0d7f6f;
+    --a:#1f7a4d; --b:#b07a12; --c:#a8482b; --d:#8a3b52;
+    --soft:#f0f0ec;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{display:flex;max-width:1320px;margin:0 auto;gap:0}
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;
+    width:236px;flex:0 0 236px;padding:26px 16px 40px;border-right:1px solid var(--line);
+    background:var(--bg);
+  }
+  nav h1{font-size:13px;letter-spacing:.12em;color:var(--ink3);margin:0 0 14px;font-weight:600}
+  nav a{display:block;padding:5px 9px;border-radius:6px;color:var(--ink2);font-size:13.5px;line-height:1.5}
+  nav a:hover{background:var(--soft);text-decoration:none;color:var(--ink)}
+  nav a.sub{padding-left:20px;font-size:12.5px;color:var(--ink3)}
+  nav .tag{font-size:11px;color:var(--ink3);display:block;margin:16px 0 6px;padding-left:9px;letter-spacing:.06em}
+  main{flex:1;min-width:0;padding:34px 40px 120px}
+  /* ---------- typography ---------- */
+  .doc-title{font-size:29px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;line-height:1.25}
+  .doc-sub{color:var(--ink3);font-size:13.5px;margin:0 0 8px}
+  .lead{font-size:16.5px;color:var(--ink2);margin:18px 0 8px}
+  h2{font-size:21px;font-weight:700;margin:56px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+  h2 .num{color:var(--ink3);font-weight:500;margin-right:10px;font-variant-numeric:tabular-nums}
+  h3{font-size:16.5px;font-weight:650;margin:30px 0 6px}
+  h4{font-size:14px;font-weight:650;margin:20px 0 4px;color:var(--ink2)}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0;padding-left:22px}
+  li{margin:4px 0}
+  code{font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:12.5px;background:var(--soft);padding:1.5px 5px;border-radius:4px;color:#2b2b30}
+  small{color:var(--ink3)}
+  hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  /* ---------- components ---------- */
+  .callout{border-left:3px solid var(--accent);background:var(--panel);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+  .callout.warn{border-left-color:var(--c)}
+  .callout.ok{border-left-color:var(--a)}
+  .callout p:first-child{margin-top:0}
+  .callout p:last-child{margin-bottom:0}
+  .grid{display:grid;gap:14px;margin:18px 0}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1100px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}nav{display:none}main{padding:20px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+  .card h4{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+  .card p{margin:5px 0;font-size:13.5px;color:var(--ink2)}
+  .card .ev{font-size:12.5px;color:var(--ink3);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:650;padding:1px 8px;border-radius:99px;letter-spacing:.02em;vertical-align:1px}
+  .bA{background:#e2f2e9;color:var(--a)} .bB{background:#f8eed6;color:var(--b)}
+  .bC{background:#f8e3dc;color:var(--c)} .bD{background:#f5e2e8;color:var(--d)}
+  .bN{background:#e6eef9;color:var(--accent)} .bG{background:var(--soft);color:var(--ink3)}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;background:var(--panel)}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:650;font-size:13px;color:var(--ink2);white-space:nowrap}
+  td code{font-size:12px;background:#f4f4f0}
+  tr:hover td{background:#fafaf7}
+  /* ---------- chain diagram ---------- */
+  .chain{display:flex;align-items:stretch;gap:0;margin:20px 0;flex-wrap:wrap}
+  .chain .box{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 15px;flex:1;min-width:150px}
+  .chain .box b{display:block;font-size:14px;margin-bottom:3px}
+  .chain .box span{font-size:12.5px;color:var(--ink3);line-height:1.5;display:block}
+  .chain .arw{display:flex;align-items:center;justify-content:center;padding:0 7px;color:var(--ink3);font-size:17px;flex:0 0 auto}
+  /* ---------- gate ---------- */
+  .gates{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .gate{padding:15px 16px;border-right:1px solid var(--line);position:relative}
+  .gate:last-child{border-right:0}
+  .gate .gno{font-size:11.5px;color:var(--ink3);letter-spacing:.1em;font-weight:600}
+  .gate b{display:block;font-size:14.5px;margin:3px 0 6px}
+  .gate .q{font-size:12.5px;color:var(--ink2);line-height:1.55}
+  .gate .k{font-size:12px;color:var(--ink3);margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);line-height:1.5}
+  @media(max-width:1000px){.gates{grid-template-columns:repeat(2,1fr)}.gate{border-bottom:1px solid var(--line)}}
+  /* ---------- bands ---------- */
+  .band{margin:26px 0}
+  .band-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+  .band-head .letter{font-size:26px;font-weight:800;line-height:1}
+  .band-head .t{font-size:15px;font-weight:650}
+  .band-head .d{font-size:12.5px;color:var(--ink3)}
+  .band .grid{gap:11px}
+  .band .card{padding:12px 14px}
+  .band .card h4{font-size:13.5px;margin-bottom:5px}
+  .band .card p{font-size:12.5px;margin:3px 0}
+  .mono{font-family:"JetBrains Mono",Consolas,monospace;font-size:11.5px;color:var(--ink3);word-break:break-all}
+  /* ---------- routes ---------- */
+  .route{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel);position:relative}
+  .route.pick{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(13,127,111,.10)}
+  .route h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+  .route .pick-tag{position:absolute;top:-10px;right:14px;background:var(--accent2);color:#fff;font-size:11.5px;font-weight:650;padding:2px 10px;border-radius:99px}
+  .route dl{margin:8px 0 0;font-size:13px}
+  .route dt{color:var(--ink3);font-size:12px;margin-top:6px}
+  .route dd{margin:1px 0 0;color:var(--ink2)}
+  /* ---------- toc numbering ---------- */
+  .footnote{font-size:12.5px;color:var(--ink3);margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+  .kpi{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);margin:18px 0;flex-wrap:wrap}
+  .kpi div{flex:1;min-width:130px;padding:13px 15px;border-right:1px solid var(--line)}
+  .kpi div:last-child{border-right:0}
+  .kpi b{display:block;font-size:20px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi span{font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <h1>全景·研究路线图 v1</h1>
+  <a href="#s0">0　一页速览</a>
+  <a href="#s1">1　主链与三判据</a>
+  <a href="#s2">2　四道关口</a>
+  <a href="#s3">3　三带路线（已证／死路／未走）</a>
+  <a href="#s3a" class="sub">A 带：已证实</a>
+  <a href="#s3b" class="sub">B 带：走不通</a>
+  <a href="#s3c" class="sub">C 带：还没走</a>
+  <a href="#s4">4　三条论文路线与选定落点</a>
+  <a href="#s5">5　代码四条产线</a>
+  <a href="#s6">6　假设演化与承接链</a>
+  <a href="#s7">7　四问结论</a>
+  <a href="#s8">8　一致性问题清单</a>
+  <a href="#s9">9　修复时间线</a>
+  <span class="tag">配套文件</span>
+  <a href="假设演化与承接对照_v1.md" class="sub">假设演化与承接对照</a>
+  <a href="代码项目汇总_v1.md" class="sub">代码项目汇总</a>
+  <a href="研究思路审计_四问与答辩风险_20261107.md" class="sub">四问审计与答辩风险</a>
+</nav>
+
+<main>
+  <p class="doc-sub">2026-11-07　｜　蔡振辛毕设·思路审计　｜　配套：假设演化对照 / 代码汇总 / 四问审计</p>
+  <h1 class="doc-title">自我优势效应的设计空间：从「能算」到「能估」</h1>
+  <p class="lead">学姐把设计空间 → DDM 参数写成了<b>可计算</b>的映射；你把同一件事推进到<b>可估计</b>，并在推进过程中发现：多数参数在这套设计下<b>根本估不出来</b>。这份文件把全部路线摊开，标出哪些已经站住、哪些是死路、哪些还没走。</p>
+
+  <!-- ============ 0 ============ -->
+  <h2 id="s0"><span class="num">0</span>一页速览</h2>
+
+  <div class="kpi">
+    <div><b>88 → 87</b><span>历史数据（同 8 个设计点）</span></div>
+    <div><b>17 / 55</b><span>新采集（目标 55）</span></div>
+    <div><b>8,634</b><span>可用单元</span></div>
+    <div><b>71</b><span>可算 ΔRT 的设计—条件</span></div>
+    <div><b>0</b><span>A 级（过全部闸门）假设</span></div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card">
+      <h4>可估 <span class="badge bA">✅ 做实</span></h4>
+      <p>研究一、二、三把「设计层—似然层—模型层」三道关口的后果逐一演示。含负面结论：线性被排除、GP 无增益、ρ 不可估。</p>
+      <div class="ev">最硬：W 截断改符号 · 遗漏 MAE 0.121→0.072 · LOCV 8.535</div>
+    </div>
+    <div class="card">
+      <h4>可用 <span class="badge bC">❌ 未通过</span></h4>
+      <p>研究四：行为层强（匹配 ΔRT +59.3、ΔACC +14.4、17/17 同向），参数层只有方向（每组 4–5 人），PPC 覆盖失败。</p>
+      <div class="ev">LOCV：v_self r=−.10、SPE_v r=−.36</div>
+    </div>
+    <div class="card">
+      <h4>可比 <span class="badge bB">⚠️ 仅描述层</span></h4>
+      <p>研究五：96 分片→87 可用→8,634 单元，中位 ΔRT 75.9 ms、95.8% 为正。只到描述性，未做正式元分析。</p>
+      <div class="ev">本项目 P18.3 / P46.5</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><b>一句话主干</b>：先证明这套设计<b>能估出什么</b>，再谈估出来的 SPE 是什么。</p>
+  </div>
+
+  <div class="callout warn">
+    <p><b>现在最大的风险不是数据，是说法</b>：题名承诺「预测与验证」，而所有预测检验都是负的；摘要写「三个维度都可估」，而登记表自己写着 Δa 要 658 人/组、β_ST 要 2248 人/组。这两句必须先改。</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <h2 id="s1"><span class="num">1</span>主链与三判据</h2>
+
+  <div class="chain">
+    <div class="box"><b>Ω　设计空间</b><span>P 练习量（组间）<br>T 掩蔽时长（组内）<br>W 反应窗（组内分块）</span></div>
+    <div class="arw">→</div>
+    <div class="box"><b>θ　决策参数</b><span>v 漂移 ／ a 边界<br>z 起点 ／ t0 非决策<br>ρ 掩蔽后保留率</span></div>
+    <div class="arw">→</div>
+    <div class="box"><b>行为</b><span>RT ／ 选择<br>正确率 ／ 遗漏</span></div>
+    <div class="arw">→</div>
+    <div class="box"><b>三判据</b><span>可估 → 可用 → 可比<br>顺序即结论</span></div>
+  </div>
+
+  <p>三条箭头的方向都能走通，但只有把每一条的<b>可信度</b>分别标出来，这张图才是论文而不是示意图：</p>
+  <table>
+    <tr><th>环节</th><th>做了什么</th><th>可信度</th></tr>
+    <tr><td>Ω → θ（推断）</td><td>层级似然 + 参数恢复 + 恢复混淆矩阵 + 解析 Hessian</td><td><span class="badge bB">中</span>　T/W 方向可信；Δa、β_ST 只到方向；H1 通路有偏</td></tr>
+    <tr><td>θ → 行为（生成）</td><td>WFPT 两阶段 + deadline 存活似然，逐试次仿 RT/选择/遗漏</td><td><span class="badge bA">高</span>　机制明确，数值有独立校验</td></tr>
+    <tr><td>行为 → 基准（比较）</td><td>统一口径重算 96 分片 → 87 可用 / 8,634 单元</td><td><span class="badge bB">描述性</span>　可作定位，不可作结论</td></tr>
+    <tr><td>θ → 新设计预测</td><td>LOCV 留一设计点、设计点外推</td><td><span class="badge bC">失败</span>　全部负相关，这是「预测的边界」的来源</td></tr>
+  </table>
+
+  <!-- ============ 2 ============ -->
+  <h2 id="s2"><span class="num">2</span>四道关口（串行，缺一即失效）</h2>
+  <p>前一道没锁死后一道的结果会被解释掉——所以顺序不能换，也不能只做其中几道。</p>
+
+  <div class="gates">
+    <div class="gate">
+      <div class="gno">GATE 1</div>
+      <b>设计层</b>
+      <div class="q">W 与 T 实际呈现了什么？反应窗太短会剪掉右尾，使 ΔRT 由正变负。</div>
+      <div class="k"><span class="badge bA">已证实</span><br>W 300→1500：ΔRT <b>−3.3→+62.6 ms</b>，超时 <b>85.8%→12.9%</b><br>处方：W≥800 ms，掩蔽后窗口≥350 ms</div>
+    </div>
+    <div class="gate">
+      <div class="gno">GATE 2</div>
+      <b>似然层</b>
+      <div class="q">遗漏怎么进模型？当成缺失、当成响应、还是当成可观测事件？</div>
+      <div class="k"><span class="badge bA">已证实</span><br>MAE <b>0.121→0.072</b>；丢/删方案使 v 偏移 1.6–3.2<br>遗漏 &gt;15% 开始分离，&gt;35% 区间不重叠；v 绝对值不可恢复，<b>SPE_v 覆盖率 100%</b></div>
+    </div>
+    <div class="gate">
+      <div class="gno">GATE 3</div>
+      <b>模型层</b>
+      <div class="q">这些参数真的可识别吗？还是模型把效应吸收进了某个自由度？</div>
+      <div class="k"><span class="badge bA">已证实（负）</span><br>线性被排除 LOCV <b>8.535</b>；GP 恢复 <b>0/40</b>；SIG 1.135 &lt; SIG+GP 1.232；形状族差 <b>8.8 ms &lt; 2 SE</b>；ρ 四组 Hessian 全非正定</div>
+    </div>
+    <div class="gate">
+      <div class="gno">GATE 4</div>
+      <b>基准层</b>
+      <div class="q">相对谁比较？身份、试次组成、修剪口径不同，量级就不同。</div>
+      <div class="k"><span class="badge bB">部分</span><br>96 分片→92 逻辑→<b>87 可用</b>/8,634 单元；中位 ΔRT <b>75.9 ms</b>、95.8% 为正（分母 71）；本项目 P18.3/P46.5</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <p><b>这张图比论文那张示意图多一道卡</b>：论文的 <code>fig_overall_logic_flow_v1.png</code> 只有三张卡（设计/似然/模型），把基准层降成最底部一块；而正文写的是「四道关口缺一即失效」。<b>图上少一道 = 自相矛盾。</b></p>
+  </div>
+
+  <!-- ============ 3 ============ -->
+  <h2 id="s3"><span class="num">3</span>三带路线：已证实 / 走不通 / 还没走</h2>
+  <p>每条卡固定四行：<span class="mono">代码 / 证据 / 结论 / 状态</span>。这是把「做过什么」变成可检索库存的最小格式。</p>
+
+  <div class="band" id="s3a">
+    <div class="band-head"><span class="letter" style="color:var(--a)">A</span><span class="t">已证实（7 条）</span><span class="d">可以直接写进论文的结论</span></div>
+    <div class="grid g3">
+      <div class="card"><h4>A1　设计截断决定符号 <span class="badge bA">强</span></h4>
+        <p class="mono">Experiment/read_formal_data.py · analyze_rt_baseline.py</p><p>W=300 约 86% 超时；W 300→1500 使 ΔRT 从 −3.3 变 +62.6 ms。<b>短 W 下的「无 SPE」是测不出，不是不存在。</b></p>
+        <div class="ev">SPE_真实分布_基准_20261027.md · 8 组 87 人重算</div></div>
+      <div class="card"><h4>A2　遗漏进似然 <span class="badge bA">强</span></h4>
+        <p class="mono">DDM_Core/likelihood.py · Python_for_Check/Omission/</p><p>MAE 0.121→0.072；v 绝对值强烈依赖方案，但 <b>SPE_v 相对量稳定</b>（覆盖率 100%）。</p>
+        <div class="ev">run_censor_fit.py · run_drop_fit.py</div></div>
+      <div class="card"><h4>A3　线性被排除 <span class="badge bA">强</span></h4>
+        <p class="mono">Python_for_Check/Cross-validation/locv_validation.py</p><p>LOCV 1.269 / <b>8.535</b> / 1.135 / 1.232。线性形式在留一设计点上彻底出局。</p>
+        <div class="ev">与 A4 同一批设计点，互为对照</div></div>
+      <div class="card"><h4>A4　GP 无增益 <span class="badge bA">强</span></h4>
+        <p class="mono">Python_HDDM/GP+Sigmoid/ · DDM_Core/recover_group.py</p><p>纯 Sigmoid <b>1.135</b> 优于 Sigmoid+GP 1.232；GP 参数恢复 <b>0/40</b>。<b>GP 只能当代理模型与不确定性量化，不能说提升预测精度。</b></p>
+        <div class="ev">run_frozen6_20260902.py</div></div>
+      <div class="card"><h4>A5　形状族不可裁定 <span class="badge bB">中</span></h4>
+        <p class="mono">Experiment/spe_families.py</p><p>7 个候选机制最大差 <b>8.8 ms &lt; 2 SE</b>——现有设计中数据无法区分函数形式。</p>
+        <div class="ev">D117</div></div>
+      <div class="card"><h4>A6　ρ 不可估 <span class="badge bA">强</span></h4>
+        <p class="mono">DDM_Core/twophase.py · recover_single.py</p><p>四组 M-T1 超参 Hessian 全非正定；约束 ρ=1 后才正定。<b>两阶段优于单阶段＝不主张。</b></p>
+        <div class="ev">oracle LRT 28.1 vs 自由 5.95</div></div>
+      <div class="card"><h4>A7　匹配专属性（行为层） <span class="badge bA">最硬</span></h4>
+        <p class="mono">Experiment/check_manipulation.py</p><p>匹配 ΔRT <b>+59.3</b>(t=5.59)、ΔACC <b>+14.4</b>(t=4.21)；非匹配 <b>−0.9 ms</b>(p=.67)。交互 t=4.40/5.90。</p>
+        <div class="ev">17/17 同向</div></div>
+      <div class="card"><h4>附　可识别性先行 <span class="badge bA">元结论</span></h4>
+        <p class="mono">DDM_Core/design_fim.py · oracle_power.py</p><p>解析 CRLB 先判死再做实验：β_T 41 人/组、β_S 51、Δa <b>658</b>、τ_T 169、τ_a 1307、β_ST <b>2248</b>。</p>
+        <div class="ev">这是全项目最硬的元证据</div></div>
+    </div>
+  </div>
+
+  <div class="band" id="s3b">
+    <div class="band-head"><span class="letter" style="color:var(--c)">B</span><span class="t">走不通（6 条）</span><span class="d">负结果是资产，但必须写清楚"为什么走不通"</span></div>
+    <div class="grid g3">
+      <div class="card"><h4>B1　被试间变异解释量级分歧 <span class="badge bC">否证</span></h4>
+        <p>加入被试间变异后遗漏率 0.126→0.122，几乎不动。量级差异不是个体差异造成的。</p></div>
+      <div class="card"><h4>B2　跨试次漂移漂移 sv <span class="badge bC">未闭合</span></h4>
+        <p>0.121→0.115，改善不足。sv 不能解释残差。</p></div>
+      <div class="card"><h4>B3　机制化 lapse <span class="badge bC">反向</span></h4>
+        <p>把遗漏建模为 v→0 的 lapse：已响应试次正确率反而从 0.096 升到 0.146。<b>lapse 不建模</b>是结论，不是偷懒。</p></div>
+      <div class="card"><h4>B4　AutoRA + 贝叶斯优化闭环 <span class="badge bC">否证</span></h4>
+        <p>BO 臂 <b>ΔA=0.1003 &gt; 判据带 0.0211</b>（更差）；四臂 best J：grid .4673 &lt; manual .5112 &lt; random .5405 &lt; <b>bo .6382</b>。</p>
+        <div class="ev">⚠ 旧示意图把这条写成了"增益 0.0221"，方向读反</div></div>
+      <div class="card"><h4>B5　exp 形状 <span class="badge bC">不可估</span></h4>
+        <p>时标参数 τ_T/τ_a 推边界，τ_a 需 1307 人/组。</p></div>
+      <div class="card"><h4>B6　时变边界 W0/W1 与 M-T2 斜坡 <span class="badge bG">未进主张</span></h4>
+        <p>M-T2 无似然，只能生成不能拟合；正文只比 M-T1 与 M-T3。W0/W1 切换接近死代码。</p></div>
+    </div>
+  </div>
+
+  <div class="band" id="s3c">
+    <div class="band-head"><span class="letter" style="color:var(--accent)">C</span><span class="t">还没走（5 条）</span><span class="d">这些是"下一步"，不是"没做完"</span></div>
+    <div class="grid g3">
+      <div class="card"><h4>C1　扩到 55 人 <span class="badge bN">进行中</span></h4>
+        <p>第二批 17/55（31%）。作用是把 H2/H4a 的 CI 变窄；<b>不改变结论方向</b>。</p></div>
+      <div class="card"><h4>C2　ρ 正交化 <span class="badge bN">设计级</span></h4>
+        <p>固定 β_ST 或加先验，让 ρ 不再与 β_ST 纠缠。约束 ρ=1 后 Hessian 才正定，就是证据。</p></div>
+      <div class="card"><h4>C3　第三自由度 sv / st0 <span class="badge bN">未实现</span></h4>
+        <p>为"优势落在加工速率上"提供备择落点。目前无代码。</p></div>
+      <div class="card"><h4>C4　独立操纵匹配比例 <span class="badge bN">新实验</span></h4>
+        <p>现有匹配专属性是事后分解，因果性未证。要证就得操纵匹配比例。</p></div>
+      <div class="card"><h4>C5　外部数据库独立验证 <span class="badge bG">部分</span></h4>
+        <p>研究五已做统一重算，但只到描述层。</p></div>
+    </div>
+  </div>
+
+  <!-- ============ 4 ============ -->
+  <h2 id="s4"><span class="num">4</span>三条论文路线与选定落点</h2>
+
+  <div class="grid g3">
+    <div class="route">
+      <h4>路线一　纯方法论</h4>
+      <dl>
+        <dt>主张</dt><dd>测量口径、可识别性、可比性；负结果做主线</dd>
+        <dt>成本</dt><dd>最低（不补数据）</dd>
+        <dt>风险</dt><dd>贡献显得"只是排雷"，设计空间的味道淡了</dd>
+      </dl>
+    </div>
+    <div class="route pick">
+      <span class="pick-tag">已选</span>
+      <h4>路线二　折中：主体方法论 + 预测的边界</h4>
+      <dl>
+        <dt>主张</dt><dd>设计空间的可估映射 + 一项「预测的边界」</dd>
+        <dt>成本</dt><dd>居中（不改数据，改题名/摘要/第 9 章一节）</dd>
+        <dt>风险</dt><dd>把探索写成贡献 —— 用"三条否证"来对冲</dd>
+      </dl>
+    </div>
+    <div class="route">
+      <h4>路线三　硬补预测</h4>
+      <dl>
+        <dt>主张</dt><dd>保留"预测与验证"，补留出预测 + 扩样</dd>
+        <dt>成本</dt><dd>最高（数周采集 + 重跑）</dd>
+        <dt>风险</dt><dd>扩样后仍可能不通过；周期不允许</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3>选定路线（二）的落点</h3>
+  <div class="callout">
+    <p><b>硬约束</b>：<code>5_Reference/AGENTS.md</code> 规定章节 10 章 → <b>不能新增章</b>。所以"另设一章"落地为：<b>第 9 章新设 9.5 一节 + 摘要独立一段</b>。</p>
+  </div>
+  <table>
+    <tr><th>位置</th><th>改什么</th><th>解决哪个风险</th></tr>
+    <tr><td>题名</td><td>「…设计空间优化：基于Ω的 DDM 参数预测与验证」→「…设计空间：测量口径、可识别性与可比性——兼论参数预测的边界」</td><td>①题目承诺预测</td></tr>
+    <tr><td>摘要</td><td>贡献一"三个维度"→"T/W 二维 + P 趋势"；去掉"由判据通道产生"的因果措辞；新增一句报告三项否证</td><td>①⑨</td></tr>
+    <tr><td>第 9 章 9.5</td><td>新设「参数预测的三条边界」：9.5.1 GP / 9.5.2 ρ / 9.5.3 AutoRA / 9.5.4 真做预测的最小条件</td><td>把负结果变成贡献</td></tr>
+    <tr><td>第 9 章 9.6</td><td>新增「承接与自我定位」：不是替代温佳慧（2025），而是把可算推进到可估</td><td>⑥"续做"质疑</td></tr>
+    <tr><td>第 3 章 3.4</td><td>t 明确为决策时间；t0 改称合并项；删「8 个参数均可估」</td><td>②④</td></tr>
+    <tr><td>第 10 章</td><td>三条贡献按 5.6 改写，判据通道降为讨论</td><td>①③</td></tr>
+  </table>
+
+  <!-- ============ 5 ============ -->
+  <h2 id="s5"><span class="num">5</span>代码四条产线</h2>
+  <p>四条线各自都跑得通，但<b>结果不能互相印证</b>——这是当前最大的技术债。</p>
+  <table>
+    <tr><th>产线</th><th>位置</th><th>估计方式</th><th>数据</th><th>状态</th></tr>
+    <tr><td><b>A 旧线</b></td><td><code>Python_HDDM/</code>、<code>Python_for_Check/Omission</code>、<code>Cross-validation</code></td><td>HDDM 层级 MCMC，4 链，有 R-hat/ESS</td><td>88 人 / 520 试次</td><td><span class="badge bA">已跑通</span> 研究一–三</td></tr>
+    <tr><td><b>B 新线</b></td><td><code>DDM_Core/</code>（21 个模块）</td><td>经验贝叶斯 MAP + 拉普拉斯 + EM，<b>无 R-hat/ESS</b></td><td>17 人 / 576 试次</td><td><span class="badge bB">受样本限制</span> 研究四–五</td></tr>
+    <tr><td><b>C 设计与仿真</b></td><td><code>design_fim</code>、<code>oracle_power</code>、<code>recover_*</code>、<code>simulate</code>、<code>AutoRA_SPE/</code></td><td>解析 CRLB、参数恢复、前向仿真、贝叶斯优化</td><td>模拟</td><td><span class="badge bA">部分</span> AutoRA 已否证</td></tr>
+    <tr><td><b>D 观测与预处理</b></td><td><code>Experiment/read_formal_data</code>、<code>intake</code>、<code>qc_group</code>、<code>analyze_rt_baseline</code></td><td>原始 → 试次表 → 质检 → 基准</td><td>原始实验输出</td><td><span class="badge bC">含删关键试次</span></td></tr>
+  </table>
+
+  <div class="callout warn">
+    <p><b>同一个词，两条线含义相反</b>：旧线把遗漏记成 <code>RT=deadline</code> 的"响应"（<code>step1_prepare_data.py:55-63</code>）；新线把遗漏当<b>精确存活事件</b>（<code>twophase.py:101-110</code>）。跨线引用任何数字前必须先声明产线。</p>
+  </div>
+
+  <h3>三处必须知道的实现级缺陷</h3>
+  <table>
+    <tr><th>#</th><th>缺陷</th><th>后果</th></tr>
+    <tr><td>A</td><td><code>beta_P=1.50</code> 当常数（<code>mapping.py:105</code>）+ <code>manuscript.py:193</code> 把组键 1–4 当 P</td><td>真实组回归斜率 = <code>β_P_true − 1.50</code>；<b>H1 现在不可报</b></td></tr>
+    <tr><td>B</td><td>模型切在决策时间 t=T，论文写 <code>min(T,RT)</code></td><td>差一个 t0≈0.22 s 的带状区；写作须声明</td></tr>
+    <tr><td>C</td><td><code>fit_ready</code> 删掉 RT&lt;T 试次，而论证靠它</td><td>登记表已证 <code>P(RT&lt;T)=0.0000</code> → 应<b>承认判别线不存在</b>，降级为 ρ 组层检验</td></tr>
+  </table>
+
+  <!-- ============ 6 ============ -->
+  <h2 id="s6"><span class="num">6</span>假设演化与承接链</h2>
+  <p>四层：<b>她（2025）</b> → <b>研究计划（2026-10）</b> → <b>登记表 H1–H6（权威）</b> → <b>代码与可估性</b>。</p>
+
+  <table>
+    <tr><th>假设</th><th>温佳慧 2025</th><th>登记表（权威）</th><th>需要 N</th><th>等级</th></tr>
+    <tr><td><b>H1</b> 练习→漂移</td><td>P 经饱和 S 曲线进 v，k_min/k_max/γ 全手设</td><td>β_P&gt;0，组间</td><td>12–40 人/组</td><td><span class="badge bD">D</span> 通路有偏</td></tr>
+    <tr><td><b>H2</b> 时长→漂移</td><td>T 经 S 曲线进 v，T0=100 ms</td><td>β_T&gt;0，被试内</td><td>41 人/组</td><td><span class="badge bB">B</span></td></tr>
+    <tr><td><b>H3</b> 期限→边界</td><td>M=T+W 经 S 曲线进 a，含 0.3 阶跃</td><td>Δa&gt;0，自变量改为 W</td><td>658 人/组</td><td><span class="badge bC">C</span></td></tr>
+    <tr><td><b>H4a</b> 自我→漂移</td><td>v 上乘手设增益 ×2.5 / ×0.6（比 4.17）</td><td>β_S&gt;0</td><td>51 人/组</td><td><span class="badge bB">B</span></td></tr>
+    <tr><td><b>H4b</b> 自我→起点</td><td><b>无</b>（z=a/2 与条件无关）</td><td>Δz_S&gt;0（判据通道）</td><td>相对 SE 12.5%</td><td><span class="badge bB">B+ 唯一够功率</span></td></tr>
+    <tr><td><b>H5</b> 掩蔽截断</td><td><b>无这一层</b></td><td>ρ&lt;1，组层 ΣLRT</td><td>组层 n≈30/档</td><td><span class="badge bC">B−</span> 检验未接线</td></tr>
+    <tr><td><b>H6</b> 饱和</td><td>核心形式主张，但 τ 从未被估</td><td>τ_P/τ_T/τ_a</td><td>169 / 1307 人/组</td><td><span class="badge bD">D</span></td></tr>
+  </table>
+
+  <h3>承接与增量（四行）</h3>
+  <div class="grid g2">
+    <div class="card"><h4>她做了</h4><p>(P,T,W) 三维形式化；文献编码证明 T=100 ms 单平面采样；手设参数 DDM 生成器扫 SPE 曲面；6+2 设计点行为实验；「模拟→选点→实证→反例→再选点」闭环。</p></div>
+    <div class="card"><h4>她没做</h4><p>无似然（逐试次模拟）、无参数恢复、无模型比较/PPC、映射参数全手设、<b>遗漏未被生成</b>（重抽凑满有效试次）、跨设计是被试间。</p></div>
+    <div class="card"><h4>你做了</h4><p>映射参数进似然联合估计；遗漏做成可观测事件；参数/模型恢复 + LOCV + PPC + 解析 Hessian；新增判据通道与两阶段；88 人统一重算成基准；新采 17 人。</p></div>
+    <div class="card"><h4>你的增量</h4><p><b>不是"做得更多"，是"把不可估变成可判定"</b>：她的 α 从未被估计（自我优势=漂移优势是设定不是发现）；你明确报告了 Δa 658、β_ST 2248、ρ 不可估——<b>"报告估不出来"就是她那条路走不到的结论。</b></p></div>
+  </div>
+
+  <div class="callout warn">
+    <p><b>承接写法要改</b>：正文只在 §3.3（<code>_v51_正文.md:280</code>）说了一句"与温佳慧（2025）使用部分相同数据、实质区别"，口径偏撇清；第 1 章绪论没把她写成直接前身；第 8 章用她的生成器（×2.5 / ×0.6 / 4.17）却叫"旧版生成器"且无引用。三段可直接用的措辞见《假设演化与承接对照 v1》§6。</p>
+  </div>
+
+  <!-- ============ 7 ============ -->
+  <h2 id="s7"><span class="num">7</span>四问结论</h2>
+  <div class="grid g2">
+    <div class="card"><h4>Q1　思路 vs 示意图</h4><p>主干一致；图有<b>三层冲突</b>（三关口 vs 四关口、口径→结构 vs Ω→θ→行为、素材混代）+ <b>一处方向读反</b>（AutoRA）。→ 不能当答辩主图，改用 <code>F3-1_framework.png</code>。</p></div>
+    <div class="card"><h4>Q2　代码 vs 更新假设</h4><p>支撑「<b>T/W 二维 + 起点通道的方向性结论</b>」；不支撑"三个维度都可估"。A 级 0 条，原因是样本与参数化，不是实现写错。</p></div>
+    <div class="card"><h4>Q3　几版论文</h4><p>排雷部分可靠、是真正贡献；题名与贡献一不成立（主张三次转向，v5.1 回摆）；13 处内部矛盾，C1–C4 最险。</p></div>
+    <div class="card"><h4>Q4　可视化与汇总</h4><p>本页 + 三份配套 MD：假设演化、代码汇总、四问审计（含修复清单与答辩口径）。</p></div>
+  </div>
+
+  <!-- ============ 8 ============ -->
+  <h2 id="s8"><span class="num">8</span>一致性问题清单（13 处）</h2>
+  <p>这不是文笔问题，是<b>同一批数据三套数字</b>。评委只要翻两张表就会发现。</p>
+  <table>
+    <tr><th>#</th><th>矛盾</th><th>危险度</th></tr>
+    <tr><td>C1</td><td>W=300 遗漏率：表 3-1/4-1 的 <b>72.3%</b> vs 摘要/§4.3.1/§10.1 的 <b>85.8%</b></td><td><span class="badge bD">🔴 一问即穿</span></td></tr>
+    <tr><td>C2</td><td>W=1500 遗漏率：<b>6.7%</b> vs <b>12.9%</b></td><td><span class="badge bD">🔴</span></td></tr>
+    <tr><td>C3</td><td>8 组 ΔRT：表 4-1（+17.05 / +0.98 / +10.16 / +11.62）vs 表 8-4（+9.7 / <b>−0.7</b> / +17.8 / +21.9，符号反转）</td><td><span class="badge bD">🔴</span></td></tr>
+    <tr><td>C4</td><td>§4.3.1 标题"单调" vs 同节正文"非单调、强条件依赖"</td><td><span class="badge bD">🔴</span></td></tr>
+    <tr><td>C6</td><td>数据集 96（摘要）vs 87 可用 vs 71 可算</td><td><span class="badge bC">🟠 动摇贡献</span></td></tr>
+    <tr><td>C8</td><td>研究三"线性被排除" vs 研究四"采用 lin"（未声明两个对象）</td><td><span class="badge bC">🟠</span></td></tr>
+    <tr><td>C9</td><td>摘要贡献一"三维护" vs §3.4 明说不可识别</td><td><span class="badge bC">🟠</span></td></tr>
+    <tr><td>C10</td><td>研究四遗漏率 27%（9,792→7,144）从未报告</td><td><span class="badge bC">🟠 违反自定规则</span></td></tr>
+    <tr><td colspan="3"><small>C5 / C7 / C11 / C12 / C13 为阈值口径与表号问题，详见《四问审计》§3.3。</small></td></tr>
+  </table>
+
+  <div class="callout warn">
+    <p><b>处置原则</b>：C1–C4 不许手改。先跑一条核验脚本（从 87 人重算各 W 档遗漏率与 8 组 ΔRT），拿到唯一真值再改；核验前只把两套数字里的一套降为脚注并标"口径待统一"。</p>
+  </div>
+
+  <!-- ============ 9 ============ -->
+  <h2 id="s9"><span class="num">9</span>修复时间线（按 收益/成本 排序）</h2>
+  <table>
+    <tr><th>优先</th><th>动作</th><th>成本</th><th>收益</th></tr>
+    <tr><td>P0</td><td>跑核验脚本，定死 C1–C4 唯一真值</td><td>半天</td><td>拆最危险的地雷</td></tr>
+    <tr><td>P0</td><td>题名 + 摘要三处</td><td>2 小时</td><td>拆第一致命风险</td></tr>
+    <tr><td>P1</td><td>§3.4 三处修正（含删"8 个参数均可估"）</td><td>半天</td><td>拆第二致命风险</td></tr>
+    <tr><td>P1</td><td>第 9 章新设 9.5 三条边界</td><td>1 天</td><td>把负结果变成贡献</td></tr>
+    <tr><td>P1</td><td>补研究四遗漏率 27% + 统一漏斗</td><td>2 小时</td><td>内部一致性</td></tr>
+    <tr><td>P2</td><td>第 1 章承接段 + 第 8 章引用她的生成器</td><td>3 小时</td><td>拆"续做"质疑</td></tr>
+    <tr><td>P2</td><td>修 <code>beta_P=1.50</code> 与组键→P，重跑组间回归</td><td>1 天</td><td>H1 从 D 变可报趋势</td></tr>
+    <tr><td>P3</td><td>研究一改三对最小配对重报</td><td>1–2 天</td><td>拆第五风险</td></tr>
+    <tr><td>—</td><td>扩到 55 人</td><td>数周</td><td>只把 CI 变窄，不改结论方向</td></tr>
+  </table>
+
+  <div class="callout ok">
+    <p><b>答辩背这三句</b><br>
+    ①「我不是在验证一个预测模型，我是在证明这套设计能估出什么、估不出什么。」<br>
+    ②「凡涉及预测的检验都是负的，这是结果，不是缺陷——所以题目从『预测与验证』改成了『预测的边界』。」<br>
+    ③「行为层的证据是硬的（17/17 同向、交互 t=4.40/5.90），参数层的证据是方向性的（每组 4–5 人）；我分开说。」</p>
+  </div>
+
+  <div class="footnote">
+    <p><b>证据来源与核验边界</b>　本页所有数字取自论文 v5.1 正文与表格原文、源码行号、以及 2026-11-07 同批只读底稿（<code>_底稿/</code> 下 5 份）。本轮<b>未重跑任何拟合、未重新统计原始 CSV</b>，因此只能判断"至少有一套数字错或口径未声明"，不能判断哪一套为真。C1–C13 为文本内部比对。</p>
+    <p>配套：<a href="假设演化与承接对照_v1.md">假设演化与承接对照_v1.md</a>　·　<a href="代码项目汇总_v1.md">代码项目汇总_v1.md</a>　·　<a href="研究思路审计_四问与答辩风险_20261107.md">研究思路审计_四问与答辩风险_20261107.md</a>　·　<a href="全景_研究路线草图_v0.html">上一版 v0</a></p>
+  </div>
+
+</main>
+</div>
+</body>
+</html>

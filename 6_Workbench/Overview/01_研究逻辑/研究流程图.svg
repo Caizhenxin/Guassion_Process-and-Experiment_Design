@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1120" viewBox="0 0 1720 1120" role="img" aria-labelledby="figTitle figDesc">
+  <title id="figTitle">研究流程图：Ω→θ→行为，四道关口与三个判据</title>
+  <desc id="figDesc">主链为设计空间、过程参数与行为三段；四道关口依次为设计层、似然层、模型层、基准层，分别由研究一至研究五把守；三个判据为可估、可读、可比；右侧列出否证、未闭合与三处待确认。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b78"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2b5f8a"/>
+    </marker>
+    <style>
+      .t-title{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:29px;font-weight:700;fill:#1f2a33}
+      .t-sub{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:13.5px;fill:#5c6b78}
+      .box-title{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;font-weight:700;fill:#1f2a33}
+      .gate-title{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:16px;font-weight:700;fill:#2b5f8a}
+      .gate-sub{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:12px;fill:#4a5a68}
+      .study{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:14.5px;font-weight:700;fill:#2b5f8a}
+      .study-sub{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11px;fill:#5c6b78}
+      .label{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11px;fill:#7a8896}
+      .body{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:12.5px;fill:#2b3742}
+      .body-s{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11.5px;fill:#2b3742}
+      .status-ok{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11px;font-weight:700;fill:#2f6b4f}
+      .status-bad{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11px;font-weight:700;fill:#a33a3a}
+      .status-mid{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11px;font-weight:700;fill:#a06a1f}
+      .panel-h{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:14px;font-weight:700;fill:#1f2a33}
+      .note{font-family:'Source Han Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:11.5px;fill:#5c6b78}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1720" height="1120" fill="#ffffff"/>
+
+  <text class="t-title" x="60" y="46">研究流程图：Ω → θ → 行为，四道关口与三个判据</text>
+  <text class="t-sub" x="60" y="74">先估、后读、再比；预测只作边界。数字均转引自《研究方法学主线_总纲_v1》、假设对照 v1、论文 v5.1 正文。</text>
+
+  <!-- ============ 主链 ============ -->
+  <g data-node="omega">
+    <rect x="60" y="100" width="350" height="126" rx="8" fill="#eef4f9" stroke="#9fb8cc" stroke-width="1.4"/>
+    <text class="box-title" x="76" y="128">Ω 设计空间（三轴三约束）</text>
+    <text class="body-s" x="76" y="152">P：0 / 8 / 32 / 120，被试间，4 个固定水平</text>
+    <text class="body-s" x="76" y="171">T：33.3 / 83.3 / 150 / 250 ms，被试内</text>
+    <text class="body-s" x="76" y="190">W：800 / 1200 / 1800 ms，block</text>
+    <text class="body-s" x="76" y="209">P 不是连续轴：不得画成曲面或梯度线</text>
+  </g>
+
+  <line x1="410" y1="163" x2="463" y2="163" stroke="#2b5f8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <g data-node="theta">
+    <rect x="465" y="100" width="350" height="126" rx="8" fill="#eef4f9" stroke="#9fb8cc" stroke-width="1.4"/>
+    <text class="box-title" x="481" y="128">θ 过程参数（lin，8 个被试内）</text>
+    <text class="body-s" x="481" y="152">d_ref、β_S、β_T、β_ST、β_P</text>
+    <text class="body-s" x="481" y="171">Δz_S、Δa、t0</text>
+    <text class="body-s" x="481" y="190">ρ（M-T1；ρ=1 退化为 M-T3）</text>
+    <text class="body-s" x="481" y="209">CRLB：β_T 41 / β_S 51 / Δa 658 / β_ST 2248</text>
+  </g>
+
+  <line x1="815" y1="163" x2="868" y2="163" stroke="#2b5f8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <g data-node="behavior">
+    <rect x="870" y="100" width="350" height="126" rx="8" fill="#eef4f9" stroke="#9fb8cc" stroke-width="1.4"/>
+    <text class="box-title" x="886" y="128">行为（17 人 × 576 试次）</text>
+    <text class="body-s" x="886" y="152">RT：仅正确且已反应，修剪 150–3000 ms</text>
+    <text class="body-s" x="886" y="171">Choice：匹配 / 非匹配</text>
+    <text class="body-s" x="886" y="190">ACC；遗漏（deadline 事件）</text>
+    <text class="body-s" x="886" y="209">有效 7,144；非响应 2,648（27%）</text>
+  </g>
+
+  <rect x="60" y="240" width="1220" height="38" rx="6" fill="#f8fafc" stroke="#dbe5ee"/>
+  <text class="body-s" x="76" y="264">推断（主张）：行为 → θ　│　设计（主张）：给定 Ω，θ 是否可估　│　生成（仅作 PPC，未通过）：θ → 行为</text>
+
+  <!-- ============ 关口 1 ============ -->
+  <g data-node="gate1">
+    <rect x="60" y="292" width="1200" height="104" rx="8" fill="#f6f9fb" stroke="#ccd9e4"/>
+  </g>
+  <g>
+    <rect x="72" y="302" width="112" height="84" rx="6" fill="#e3edf5" stroke="#b6cbdb"/>
+    <text class="gate-title" x="128" y="334" text-anchor="middle">关口①</text>
+    <text class="gate-sub" x="128" y="356" text-anchor="middle">设计层</text>
+    <text class="gate-sub" x="128" y="372" text-anchor="middle">可观测性</text>
+  </g>
+  <g data-node="s1">
+    <rect x="196" y="302" width="88" height="84" rx="6" fill="#eaf2f7" stroke="#a9c2d5"/>
+    <text class="study" x="240" y="338" text-anchor="middle">研究一</text>
+    <text class="study-sub" x="240" y="360" text-anchor="middle">W 截断</text>
+    <text class="study-sub" x="240" y="376" text-anchor="middle">88/87 人</text>
+  </g>
+  <text class="label" x="300" y="316">把守什么</text>
+  <text class="body" x="300" y="340">P：四固定水平，被试间；每组 4–5 人 &lt; MIN_N_HIER=10</text>
+  <text class="body" x="300" y="360">T：四档被试内，P(RT&lt;T)=0.0000</text>
+  <text class="body" x="300" y="380">W：三档 block；旧数据 300–1500 ms</text>
+  <line x1="826" y1="302" x2="826" y2="386" stroke="#dbe5ee"/>
+  <text class="status-ok" x="840" y="316">R1 支持（行为层）</text>
+  <text class="body-s" x="840" y="338">W 300→1500：ΔRT −3.3 → +62.6 ms</text>
+  <text class="body-s" x="840" y="358">按 W 分块单调、逐组不单调</text>
+  <text class="body-s" x="840" y="378">超时/遗漏 85.8%↔72.3% 待确认</text>
+
+  <!-- 关口 2 -->
+  <g data-node="gate2">
+    <rect x="60" y="404" width="1200" height="104" rx="8" fill="#f6f9fb" stroke="#ccd9e4"/>
+    <rect x="72" y="414" width="112" height="84" rx="6" fill="#e3edf5" stroke="#b6cbdb"/>
+    <text class="gate-title" x="128" y="446" text-anchor="middle">关口②</text>
+    <text class="gate-sub" x="128" y="468" text-anchor="middle">似然层</text>
+    <text class="gate-sub" x="128" y="484" text-anchor="middle">未观测事件</text>
+  </g>
+  <g data-node="s2">
+    <rect x="196" y="414" width="88" height="84" rx="6" fill="#eaf2f7" stroke="#a9c2d5"/>
+    <text class="study" x="240" y="450" text-anchor="middle">研究二</text>
+    <text class="study-sub" x="240" y="472" text-anchor="middle">遗漏进</text>
+    <text class="study-sub" x="240" y="488" text-anchor="middle">似然</text>
+  </g>
+  <text class="label" x="300" y="428">把守什么</text>
+  <text class="body" x="300" y="452">响应项 log f(RT−t0) + 遗漏项 log S(W−t0)</text>
+  <text class="body" x="300" y="472">Drop / Censor / 精确 deadline 三方案</text>
+  <text class="body" x="300" y="492">遗漏 &gt;15% 开始分离，&gt;35% 区间不重叠</text>
+  <line x1="826" y1="414" x2="826" y2="498" stroke="#dbe5ee"/>
+  <text class="status-ok" x="840" y="428">R2 支持</text>
+  <text class="body-s" x="840" y="450">v 偏移 1.6–3.2；MAE 0.121→0.072</text>
+  <text class="body-s" x="840" y="470">覆盖率 0–28%；SPE_v 覆盖率 100%</text>
+  <text class="body-s" x="840" y="490">G1：Censor −4.86 vs Drop +1.95</text>
+
+  <!-- 关口 3 -->
+  <g data-node="gate3">
+    <rect x="60" y="516" width="1200" height="104" rx="8" fill="#f6f9fb" stroke="#ccd9e4"/>
+    <rect x="72" y="526" width="112" height="84" rx="6" fill="#e3edf5" stroke="#b6cbdb"/>
+    <text class="gate-title" x="128" y="558" text-anchor="middle">关口③</text>
+    <text class="gate-sub" x="128" y="580" text-anchor="middle">模型层</text>
+    <text class="gate-sub" x="128" y="596" text-anchor="middle">复杂度上限</text>
+  </g>
+  <g data-node="s3">
+    <rect x="196" y="526" width="86" height="84" rx="6" fill="#eaf2f7" stroke="#a9c2d5"/>
+    <text class="study" x="239" y="562" text-anchor="middle">研究三</text>
+    <text class="study-sub" x="239" y="584" text-anchor="middle">谱系</text>
+    <text class="study-sub" x="239" y="600" text-anchor="middle">形状族</text>
+  </g>
+  <g data-node="s4">
+    <rect x="288" y="526" width="86" height="84" rx="6" fill="#eaf2f7" stroke="#a9c2d5"/>
+    <text class="study" x="331" y="562" text-anchor="middle">研究四</text>
+    <text class="study-sub" x="331" y="584" text-anchor="middle">ρ / Δz_S</text>
+    <text class="study-sub" x="331" y="600" text-anchor="middle">匹配</text>
+  </g>
+  <text class="label" x="392" y="540">把守什么</text>
+  <text class="body" x="392" y="564">LOCV 四候选；GP 恢复；形状族 2 SE</text>
+  <text class="body" x="392" y="584">ρ 的 Hessian/SE；W0 vs W1 比较</text>
+  <text class="body" x="392" y="604">M-T1 四组诊断；两通道真值校准</text>
+  <line x1="826" y1="526" x2="826" y2="610" stroke="#dbe5ee"/>
+  <text class="status-mid" x="840" y="540">部分否证</text>
+  <text class="body-s" x="840" y="562">1.232 &gt; 1.135；恢复 0/40；8.8 &lt; 16 ms</text>
+  <text class="body-s" x="840" y="582">ρ：n_flipped 全=1、SE 1.40–21.45</text>
+  <text class="body-s" x="840" y="602">Δz_S 四组全正；β_S 组间反号</text>
+
+  <!-- 关口 4 -->
+  <g data-node="gate4">
+    <rect x="60" y="628" width="1200" height="104" rx="8" fill="#f6f9fb" stroke="#ccd9e4"/>
+    <rect x="72" y="638" width="112" height="84" rx="6" fill="#e3edf5" stroke="#b6cbdb"/>
+    <text class="gate-title" x="128" y="670" text-anchor="middle">关口④</text>
+    <text class="gate-sub" x="128" y="692" text-anchor="middle">基准层</text>
+    <text class="gate-sub" x="128" y="708" text-anchor="middle">读数的坐标</text>
+  </g>
+  <g data-node="s5">
+    <rect x="196" y="638" width="88" height="84" rx="6" fill="#eaf2f7" stroke="#a9c2d5"/>
+    <text class="study" x="240" y="674" text-anchor="middle">研究五</text>
+    <text class="study-sub" x="240" y="696" text-anchor="middle">跨研究</text>
+    <text class="study-sub" x="240" y="712" text-anchor="middle">重算</text>
+  </g>
+  <text class="label" x="300" y="652">把守什么</text>
+  <text class="body" x="300" y="676">51 目录→96 分片→92 逻辑→87 可用</text>
+  <text class="body" x="300" y="696">只保留匹配判断试次；RT 150–3000 ms</text>
+  <text class="body" x="300" y="716">8,634 个「被试 × 身份」单元</text>
+  <line x1="826" y1="638" x2="826" y2="722" stroke="#dbe5ee"/>
+  <text class="status-ok" x="840" y="652">R15 支持（仅描述性）</text>
+  <text class="body-s" x="840" y="674">71 个可算；中位 75.9 ms；95.8%</text>
+  <text class="body-s" x="840" y="694">本项目 P18.3（ΔRT）/ P46.5（ΔACC）</text>
+  <text class="body-s" x="840" y="714">亲密 42.8 &lt; 陌生人 75.9 ms</text>
+
+  <line x1="126" y1="396" x2="126" y2="404" stroke="#b6cbdb" marker-end="url(#arrow)"/>
+  <line x1="126" y1="508" x2="126" y2="516" stroke="#b6cbdb" marker-end="url(#arrow)"/>
+  <line x1="126" y1="620" x2="126" y2="628" stroke="#b6cbdb" marker-end="url(#arrow)"/>
+
+  <!-- ============ 三个判据 ============ -->
+  <text class="label" x="60" y="756">三个判据串行：只有可估的参数才进入「可读」；「可比」的分母与口径由前三关定义。</text>
+  <g data-node="est">
+    <rect x="60" y="768" width="380" height="104" rx="8" fill="#eef7f2" stroke="#9cc4ae" stroke-width="1.3"/>
+    <text class="box-title" x="76" y="796">判据一：可估</text>
+    <text class="body-s" x="76" y="820">CRLB 到 10%：β_T 41、β_S 51、Δa 658、</text>
+    <text class="body-s" x="76" y="839">β_ST 2248 人/组（重跑：52 / 661 / 2281）</text>
+    <text class="body-s" x="76" y="858">本设计 4–5 人/组 ⇒ 多数参数不可估</text>
+  </g>
+  <line x1="440" y1="820" x2="468" y2="820" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <g data-node="read">
+    <rect x="470" y="768" width="380" height="104" rx="8" fill="#eef7f2" stroke="#9cc4ae" stroke-width="1.3"/>
+    <text class="box-title" x="486" y="796">判据二：可读</text>
+    <text class="body-s" x="486" y="820">Δz_S 相对 SE 12.5% → 可读方向</text>
+    <text class="body-s" x="486" y="839">β_S 点估计反号，但无判定力 → 不可读</text>
+    <text class="body-s" x="486" y="858">ρ 不可估 ⇒ 只能写「不可裁定」</text>
+  </g>
+  <line x1="850" y1="820" x2="878" y2="820" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <g data-node="comp">
+    <rect x="880" y="768" width="380" height="104" rx="8" fill="#eef7f2" stroke="#9cc4ae" stroke-width="1.3"/>
+    <text class="box-title" x="896" y="796">判据三：可比</text>
+    <text class="body-s" x="896" y="820">71 个可算数据集；中位 75.9 ms</text>
+    <text class="body-s" x="896" y="839">本项目 P18.3（ΔRT）/ P46.5（ΔACC）</text>
+    <text class="body-s" x="896" y="858">仅描述性：不作显著性、不作成功判据</text>
+  </g>
+
+  <!-- 预测边界 -->
+  <g data-node="pred">
+    <rect x="60" y="888" width="1200" height="60" rx="8" fill="#fdfbf5" stroke="#c8a866" stroke-dasharray="6 4"/>
+    <text class="box-title" x="76" y="912" font-size="14">预测（不属判据，只作边界）</text>
+    <text class="body-s" x="76" y="934">LOCV v_self r=−.10、SPE_v r=−.36；PPC 相对离散度差 1.7–2.2 倍；BO ΔA 0.1003 &gt; 判据带 0.0211；无真正留出设计点</text>
+  </g>
+
+  <!-- ============ 右栏 ============ -->
+  <rect x="1290" y="100" width="370" height="848" rx="8" fill="#fbfcfd" stroke="#dbe5ee"/>
+
+  <text class="panel-h" x="1306" y="126">否证与边界</text>
+  <text class="label" x="1306" y="148">不支持（代表 3 类）</text>
+
+  <g data-node="f1">
+    <rect x="1306" y="156" width="338" height="56" rx="6" fill="#fbf0f0" stroke="#d9b0b0"/>
+    <text class="body-s" x="1318" y="176" font-weight="700">GP 残差层</text>
+    <text class="body-s" x="1318" y="196">LOCV 1.232 &gt; 1.135；恢复 0/40</text>
+  </g>
+  <g data-node="f2">
+    <rect x="1306" y="218" width="338" height="56" rx="6" fill="#fbf0f0" stroke="#d9b0b0"/>
+    <text class="body-s" x="1318" y="238" font-weight="700">行为层线性可加</text>
+    <text class="body-s" x="1318" y="258">LOCV 8.535 vs 1.135（高约 6.7 倍）</text>
+  </g>
+  <g data-node="f3">
+    <rect x="1306" y="280" width="338" height="56" rx="6" fill="#fbf0f0" stroke="#d9b0b0"/>
+    <text class="body-s" x="1318" y="300" font-weight="700">两阶段 ρ</text>
+    <text class="body-s" x="1318" y="320">四组 Hessian 非正定；SE 1.40–21.45</text>
+  </g>
+
+  <text class="label" x="1306" y="358">未闭合（5 处）</text>
+  <rect x="1306" y="366" width="338" height="182" rx="6" fill="#f8fafc" stroke="#dbe5ee"/>
+  <g data-node="gap1">
+    <text class="body-s" x="1318" y="388">①→③　W0 切换未接线（审计 C）</text>
+  </g>
+  <g data-node="gap2">
+    <text class="body-s" x="1318" y="418">②→④　研究四 27% 非响应未按</text>
+    <text class="body-s" x="1318" y="436">　　　 10%/35% 规则报告</text>
+  </g>
+  <g data-node="gap3">
+    <text class="body-s" x="1318" y="466">③→④　两个「线性」无同数据对照</text>
+  </g>
+  <g data-node="gap4">
+    <text class="body-s" x="1318" y="496">③　　 无真正留出设计点；BO 未验证</text>
+  </g>
+  <g data-node="gap5">
+    <text class="body-s" x="1318" y="526">④　　 基准口径与研究四互为前提</text>
+  </g>
+
+  <text class="label" x="1306" y="572">待确认（3 处，不择一）</text>
+  <rect x="1306" y="580" width="338" height="176" rx="6" fill="#fdf2f2" stroke="#c98a8a" stroke-dasharray="5 3"/>
+  <g data-node="c1">
+    <text class="body-s" x="1318" y="602" font-weight="700">① W=300 ms 遗漏率</text>
+    <text class="body-s" x="1318" y="620">72.3%（表 3-1/4-1）与 85.8%（摘要）</text>
+  </g>
+  <g data-node="c2">
+    <text class="body-s" x="1318" y="650" font-weight="700">② G2 +17.05 的出处</text>
+    <text class="body-s" x="1318" y="668">表 4-1 +17.05　表 8-4 D2 +9.7</text>
+  </g>
+  <g data-node="c3">
+    <text class="body-s" x="1318" y="698" font-weight="700">③ §3.4「8 参数均可估」</text>
+    <text class="body-s" x="1318" y="716">与 β_ST 2248 / Δa 658 人/组冲突</text>
+  </g>
+
+  <text class="label" x="1306" y="784">判定（26 行假设）</text>
+  <rect x="1306" y="792" width="100" height="52" rx="6" fill="#eef7f2" stroke="#9cc4ae"/>
+  <text class="status-ok" x="1318" y="814">支持</text>
+  <text class="body-s" x="1356" y="830" font-size="18" font-weight="700">6</text>
+  <rect x="1416" y="792" width="100" height="52" rx="6" fill="#fbf0f0" stroke="#d9b0b0"/>
+  <text class="status-bad" x="1428" y="814">不支持</text>
+  <text class="body-s" x="1466" y="830" font-size="18" font-weight="700">12</text>
+  <rect x="1526" y="792" width="100" height="52" rx="6" fill="#fdf7ec" stroke="#d6bd8c"/>
+  <text class="status-mid" x="1538" y="814">未检验</text>
+  <text class="body-s" x="1576" y="830" font-size="18" font-weight="700">8</text>
+
+  <text class="note" x="1306" y="872">支持：H4b、R1、R2、R11a、R12、R15</text>
+  <text class="note" x="1306" y="892">未检验：H1–H3、H4a、H4c、H4d、H5、H6</text>
+  <text class="note" x="1306" y="912">不支持：R3–R10、R11b、R13、R14、R16</text>
+  <text class="note" x="1306" y="932">H4a 记未检验：CRLB 51 人/组，反号无反证力</text>
+
+  <!-- ============ 图例与出处 ============ -->
+  <line x1="60" y1="972" x2="1660" y2="972" stroke="#e3ebf2"/>
+
+  <rect x="60" y="986" width="18" height="12" rx="2" fill="#eef4f9" stroke="#9fb8cc"/>
+  <text class="note" x="84" y="997">主链</text>
+  <rect x="150" y="986" width="18" height="12" rx="2" fill="#f6f9fb" stroke="#ccd9e4"/>
+  <text class="note" x="174" y="997">关口（串行，不可换序）</text>
+  <rect x="356" y="986" width="18" height="12" rx="2" fill="#eef7f2" stroke="#9cc4ae"/>
+  <text class="note" x="380" y="997">判据（可估→可读→可比）</text>
+  <rect x="592" y="986" width="18" height="12" rx="2" fill="#fbf0f0" stroke="#d9b0b0"/>
+  <text class="note" x="616" y="997">否证 / 不支持</text>
+  <rect x="726" y="986" width="18" height="12" rx="2" fill="#fdf2f2" stroke="#c98a8a" stroke-dasharray="4 2"/>
+  <text class="note" x="750" y="997">待确认（不择一）</text>
+  <rect x="876" y="986" width="18" height="12" rx="2" fill="#fdfbf5" stroke="#c8a866" stroke-dasharray="4 2"/>
+  <text class="note" x="900" y="997">预测边界（不属判据）</text>
+
+  <text class="note" x="60" y="1026">口径：④ 的百分位分母为 71 个可算 ΔRT 数据集（非 87 可用、非 96 分片）；② 的覆盖率除 SPE_v 外为 0–28%。CRLB 两套登记（假设对照 v1 / 2026-10-24 重跑）不得混用。</text>
+  <text class="note" x="60" y="1046">出处：总纲 v1 §1/§2/§3/§5/§8/§9；假设对照 v1 §2.4/§2.6/§3.1/§4；v5.1 §4.3/§4.4/§6.4/§7.3/§8.2–8.4/§9.5；代码模型审计 §4.3/§5。</text>
+  <text class="note" x="60" y="1066">本图不新增、不估算、不四舍五入任何数字；三处已知冲突仅登记、不择一。</text>
+</svg>
