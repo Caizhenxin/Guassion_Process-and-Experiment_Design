@@ -175,6 +175,12 @@ details.mod th:nth-child(2){width:6%}
 details.mod th:nth-child(3){width:45%}
 details.mod th:nth-child(4){width:20%}
 details.mod td:first-child{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:16px;color:var(--part)}
+details.mod table.gp th:nth-child(1){width:16%}
+details.mod table.gp th:nth-child(2){width:31%}
+details.mod table.gp th:nth-child(3){width:39%}
+details.mod table.gp th:nth-child(4){width:14%}
+details.mod table.gp td:first-child{font-family:inherit;font-size:16px;color:var(--text);font-weight:600}
+details.mod table.gp .mono{white-space:normal;word-break:break-word;font-size:14px}
 .modsum{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 6px}
 /* ---------- page3 ---------- */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -244,14 +250,16 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
 <section id="p1" class="page">
   <div class="hero">
     <div class="k">页一 · 项目总览</div>
-    <h2>先估、后读、再比；预测只作边界。</h2>
+    <h2>这套设计估得出参数吗？估出来的参数能读出心理过程吗？不同研究算出的数能放在一起比吗？</h2>
+    <p class="note" style="margin-top:12px">三个判据：<b>可估</b> / <b>可读</b> / <b>可比</b>。可估＝参数有没有被数据约束住；可读＝估出来的数能不能读成一个心理过程；可比＝不同研究的数能不能放在同一把尺子上。</p>
+    <p class="note">预测检验放在最后一章，作为边界讨论。</p>
   </div>
 
   <div class="grid2">
     <div class="card">
       <h3 style="font-size:20px;margin-bottom:10px">总问题</h3>
       <p style="font-size:19px">在给定的实验设计空间 Ω(P,T,W) 与给定的测量口径下，自我优势效应（SPE）能估出什么、能读成什么、能与谁比较？</p>
-      <p class="note" style="margin-top:12px">三个限定：Ω 是三个维度的约束，不是可连续外推的自变量；主链只主张推断方向（行为→θ）与设计方向（Ω→θ 是否可估）；判据顺序为 可估 → 可读 → 可比。</p>
+      <p class="note" style="margin-top:12px">三个限定：Ω 原则上连续，但受经费与现实约束只能取少数固定点；主链只主张推断方向（行为→θ）与设计方向（这几个固定点能否恢复连续的设计—参数关系）；生成方向只作 PPC。判据顺序为 可估 → 可读 → 可比。</p>
       <p class="note">26 行假设：支持 6、不支持 12、未检验 8。</p>
     </div>
     <div class="card">
@@ -298,6 +306,22 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
   </div>
 
+  <h3 class="sec">三向主张 · 本页现行口径</h3>
+  <div class="qgrid">
+    <div class="q">
+      <div><span class="id">推断（主张）</span> <span class="layer">行为 → θ</span></div>
+      <p>从反应时与选择反推参数。</p>
+    </div>
+    <div class="q">
+      <div><span class="id">设计（主张）</span> <span class="layer">稀疏点 → 连续空间</span></div>
+      <p>Ω 原则上连续，受经费与现实约束只能取少数固定点；要问的是「用这几个固定点，能否恢复连续的设计—参数关系」。GP 是对此的第一次尝试，未成功；现采用线性映射，只在已采样的设计点邻域内成立。</p>
+    </div>
+    <div class="q">
+      <div><span class="id">生成（仅作 PPC，未通过）</span> <span class="layer">θ → 行为</span></div>
+      <p>用来检查模型能否重现数据特征，未通过。</p>
+    </div>
+  </div>
+
   <h3 class="sec">研究流程图</h3>
   <figure style="margin:0">
     <a class="figban" href="01_研究逻辑/研究流程图.svg" target="_blank" style="display:block;text-decoration:none">
@@ -305,7 +329,6 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </a>
     <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。点图可在浏览器中单独打开。</figcaption>
   </figure>
-
   <h3 class="sec">研究假设 · 26 条分三层</h3>
 
   <div class="layer">
@@ -410,9 +433,9 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="grid4">
     <div class="gate">
       <h4>设计层</h4>
-      <div class="q">P/T/W 三个维度各自的可辨识性</div>
+      <div class="q">用少数固定设计点，能否恢复连续的设计—参数关系</div>
       <div class="st"><span class="pill ok">已证实（三种失效方式）</span></div>
-      <div class="ev">P：4 个固定水平，每组 4–5 人 &lt; MIN_N_HIER=10；T：P(RT&lt;T)=0.0000；W：短窗截断吃掉信息量。三轴是约束，不是可连续外推的自变量。</div>
+      <div class="ev">P：4 个固定水平，每组 4–5 人 &lt; MIN_N_HIER=10；T：P(RT&lt;T)=0.0000；W：短窗截断吃掉信息量。三轴各自失效 ⇒ 连续关系只在已采样点邻域内成立，不能外推；GP 稀疏点推断未成功。</div>
     </div>
     <div class="gate">
       <h4>似然层</h4>
@@ -540,10 +563,89 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
         <tr><td>Experiment/exp_Check</td><td>10</td><td>2,117</td><td>主线配套，机器判据</td></tr>
         <tr><td>Experiment/exp_matlab</td><td>19（8 个 .m + 11 个测试）</td><td>1,852 + 838</td><td>数据来源，MATLAB 侧</td></tr>
         <tr><td>AutoRA_SPE</td><td>15（8 核心 + 6 自测 + 1 探针）</td><td>2,889 + 2,447 + 114</td><td>研究四 / 设计层</td></tr>
-        <tr><td><b>主线小计</b></td><td><b>91</b></td><td><b>≈ 24,900</b></td><td>—</td></tr>
+        <tr><td>Python_for_Generate（不入 91）</td><td>另计</td><td>—</td><td>独立模块：设计层 / 可估，GP 探索已否证</td></tr>
+        <tr><td><b>主线小计（不含 Python_for_Generate）</b></td><td><b>91</b></td><td><b>≈ 24,900</b></td><td>—</td></tr>
       </tbody>
     </table>
   </div>
+
+  <details class="mod" open>
+    <summary>Python_for_Generate · GP 探索（独立模块 · 不入 91 主线）</summary>
+    <div style="padding:18px 20px">
+      <p class="note" style="margin-bottom:12px"><b>设计目标</b>：用高斯过程把「离散采样点 → 连续设计空间」的映射补出来，即在固定设计点上收集的数据之上，推断未采样设计点上 θ 会是多少。服务「设计层」与「可估」判据（Q3 的 Ω→θ 映射分支）。</p>
+      <p class="note" style="margin-bottom:14px"><b>实际结果</b>：GP 在 40 个数据集上的参数恢复为 <b>0/40 通过</b>（底稿 A4、§2 关口③）。该判决的实测实现是 <span class="mono">Python_HDDM/GP+Sigmoid</span>，不在本目录；本目录四代 GP 集成没有在真实被试数据上产生可用增量（审计 §2.3）。结论：GP 未成功。本目录读数：v2.4.5 的 <span class="mono">v_gp_raw</span>/<span class="mono">a_gp_raw</span> 每个条件 std=0、唯一值=1；v4 的 LOCV 为 <span class="mono">v_self r=−0.019</span>、<span class="mono">SPE_v r=−0.055</span>。</p>
+      <div class="grid2">
+        <div class="card">
+          <h4 style="font-size:18px;margin-bottom:8px">归属：继承 vs 本工作新写</h4>
+          <p class="note"><b>继承温佳慧 S2 骨架</b></p>
+          <ul class="note">
+            <li><span class="mono">S2 gen_data_jh.ipynb</span>：起点；Sigmoid + DDM，无 GP。</li>
+            <li><span class="mono">S2_gen_data_optimized_cp.ipynb</span> / <span class="mono">_v2</span>：文件头自述「original algorithm created by Jiahui Wen … improved … by HCP」。</li>
+            <li><span class="mono">Generate_Data_v2.3 / v2.4 / v2.4.2</span>–<span class="mono">v2.4.5</span>：<span class="mono">compute_v_s2</span> 部分沿用 S2 骨架；这些文件同时含本工作新写的 GP 混合（与审计 §1「线 A 无 GP」不一致，按代码记为「继承骨架 + GP 混合」）。</li>
+          </ul>
+          <p class="note" style="margin-top:10px"><b>本工作 GP 探索</b></p>
+          <ul class="note">
+            <li>Notebook：<span class="mono">Generate_Data_v1 / v2 / v2.1 / v2.2 / v2.3 / v2.4 / v2.5 / v3 / v4</span>。</li>
+            <li>脚本：<span class="mono">Py/Generate_Data_v2.4_runner.py</span>、<span class="mono">v2.4_recovery.py</span>、<span class="mono">v2.5_runner.py</span>、<span class="mono">v2.5_simple.py</span>、<span class="mono">v2.5_v2.py</span>、<span class="mono">v2.5_tuning.py</span>。</li>
+            <li>工程封装：<span class="mono">Backend/model_engine.py</span>（同一 Hybrid GP，不是独立实验）。</li>
+          </ul>
+          <p class="note" style="margin-top:10px"><span class="pill none">归属未确认</span> <span class="mono">simulation_SPE_wk.ipynb</span>、<span class="mono">Stim_Coding_sy.ipynb</span>：无 GP、无作者/来源注释。<br>非 GP 的本工作生成器：<span class="mono">M-T1/M-T2/M-T3</span>、<span class="mono">S3_两阶段DDM_模拟数据生成.ipynb</span>。</p>
+        </div>
+        <div class="card">
+          <h4 style="font-size:18px;margin-bottom:8px">核心实现</h4>
+          <ul class="note">
+            <li><b>输入/输出</b>：v1 用 4 维 (P,T,W,cond)；v2.1–v2.4 用 3 维 (P,T,W)；v2.5 回到 4 维（另加 <span class="mono">condition_key</span>）；v4 用 3 维。输出 θ 的残差（v/a，v4 再拆 v_self、v_stranger、t、z）。</li>
+            <li><b>核函数</b>：<span class="mono">ConstantKernel(1.0) * RBF(length_scale=1.0) + WhiteKernel(...)</span>；未采用 Matérn / ARD。v4 为 <span class="mono">WhiteKernel(0.1)</span>、<span class="mono">n_restarts_optimizer=10</span>；v2.4 未设 restarts（默认 0）。</li>
+            <li><b>训练/预测</b>：<span class="mono">fit(X, target)</span>；target 依次为 S2 先验残差、随机函数、合成 anchor、8 条件 HDDM 均值残差。预测走 <span class="mono">predict(X, return_std=True)</span>，再按 <span class="mono">v = w*sigmoid + (1-w)*gp</span> 或 <span class="mono">sigmoid + gp</span> 合成。</li>
+            <li><b>与 DDM 生成器接口</b>：GP 只产出 v/a/t/z，随后交给 <span class="mono">simulate_ddm_euler</span> / <span class="mono">simulate_single_trial_fast</span> 生成 RT 与选择。</li>
+          </ul>
+        </div>
+      </div>
+      <h4 style="font-size:18px;margin:18px 0 8px">为什么没成功：逐条对代码</h4>
+      <table class="gp">
+        <thead><tr><th>候选原因</th><th>代码位置</th><th>证据</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>输入点共线性 / 设计点过于集中</td>
+            <td><span class="mono">Generate_Data_v4.ipynb</span> 的 <span class="mono">GPSigmoidHybridModel.fit</span>：<span class="mono">X = self.normalize_PTW(P,T_ms,W_ms)</span>、<span class="mono">n = len(df_data)</span>；LOCV 按 <span class="mono">group_id</span> 留一。<span class="mono">Generate_Data_v2.4.ipynb</span>：<span class="mono">X_train = np.random.uniform(-1,1,size=(50,3))</span>。<span class="mono">Generate_Data_v2.5.ipynb</span>：<span class="mono">build_example_anchor_df</span> 用 6×6×6×2 网格 + <span class="mono">condition_key</span> 只取 0/1。</td>
+            <td>v4 只有 8 个条件点、3 维输入，LOCV 只能按条件留一（8 折）；不确定度前 8 名全部落在 T=500 上边界、W 取 300/385 的近边界，且并列 2.5825。v2.4 的 50 个训练点是随机点，不是设计点，覆盖不了 (P,T,W) 的设计结构；v2.5 的 <span class="mono">condition_key</span> 是二值轴（见第 3 条）。</td>
+            <td>有证据</td>
+          </tr>
+          <tr>
+            <td>样本量不足</td>
+            <td>v4 <span class="mono">GPSigmoidHybridModel.fit</span>：<span class="mono">n = len(df_data)</span>，用这 n 个点 fit 5 个 GP（<span class="mono">gp_v_self / gp_v_stranger / gp_a / gp_t / gp_z</span>）。v2.4：<span class="mono">X_train</span> 为 50 点。v2.5：合成 anchor 432 行，但真实设计只有 8 条件。</td>
+            <td>8 个样本 / 5 个 GP / 3 维输入；v4 LOCV 的 <span class="mono">v_self r=−0.019</span>、<span class="mono">a r=−0.425</span>、<span class="mono">SPE_v r=−0.055</span>（8 折）。v2.4 的 50 点训练在随机函数上，样本量没有对应设计维度。</td>
+            <td>有证据</td>
+          </tr>
+          <tr>
+            <td>核函数超参无法收敛</td>
+            <td><span class="mono">Generate_Data_v2.4.ipynb</span> 的 <span class="mono">HybridDDMParameterGenerator</span>：<span class="mono">ConstantKernel(1.0)*RBF(length_scale=1.0)+WhiteKernel(noise_level=1e-5)</span>，未设 restarts。v2.5：<span class="mono">RBF(length_scale=[0.7]*4, bounds=(1e-2,10))+WhiteKernel(1e-4)</span>。v4：<span class="mono">WhiteKernel(0.1)</span>、<span class="mono">n_restarts_optimizer=10</span>。</td>
+            <td>v1、v2.1、v2.4、v2.4.2–v2.4.5 的执行输出均报 <span class="mono">ConvergenceWarning: … length_scale … lower bound 1e-05</span>；v2.5 输出第 3 维 <span class="mono">condition_key</span> 的 length_scale 压到下界 0.01；审计复现 v2.4.5 超参坍缩为 <span class="mono">RBF(length_scale=1e-05)</span>，8 个条件预测值完全相同（<span class="mono">gp_v=−0.072</span>、<span class="mono">gp_a=1.751</span>）。</td>
+            <td>有证据</td>
+          </tr>
+          <tr>
+            <td>噪声尺度设定</td>
+            <td>同上：<span class="mono">WhiteKernel(1e-5)</span>（v2.4）、<span class="mono">1e-4</span>（v2.5）、<span class="mono">0.1</span>（v4）；<span class="mono">alpha</span> 默认 1e-10（v2.4/v2.5），v1 为 <span class="mono">alpha=1e-6</span>。</td>
+            <td>v2 输出 <span class="mono">k2__noise_level</span> 压到下界 1e-05；v1/v2.4/v2.5 的 length_scale 也压到下界。审计称 GP 退化为「常数 + 白噪声」；底稿没有对噪声初值做消融，也没有把 0/40 单独归因到噪声尺度。</td>
+            <td>归因未确认（有设定值与下界告警，无消融）</td>
+          </tr>
+          <tr>
+            <td>目标变量本身不可估</td>
+            <td>v4 <span class="mono">GPSigmoidHybridModel.fit</span>：<span class="mono">gp_t.fit(X, t_real-np.mean(t_real))</span>、<span class="mono">gp_z.fit(X, z_real-np.mean(z_real))</span>。v2.5 <span class="mono">build_example_anchor_df</span> 用公式生成 <span class="mono">v_resid/a_resid</span>。v2.4 目标为 <span class="mono">np.sin(...)</span>、<span class="mono">1.5+0.3*np.cos(...)</span>。v1 <span class="mono">make_anchor_dataset</span> 的目标由 <span class="mono">compute_v_sigmoid</span> 生成。</td>
+            <td>v4 的 t/z 目标是与自身均值之差（常数），样本内 <span class="mono">t r=0.992</span>、<span class="mono">z r=1.000</span> 是学常数，<span class="mono">a r=0.240</span>。审计 §2.3：本目录从头到尾没有把 GP 接进真实被试信息。总纲 A1：P 只有 4 个固定水平、每组 4–5 人 &lt; <span class="mono">MIN_N_HIER=10</span>，β_P 不可估。</td>
+            <td>有证据</td>
+          </tr>
+          <tr>
+            <td>主因（审计结论）</td>
+            <td>v2.4.5 <span class="mono">HybridDDMParameterGenerator.fit</span>；v4 <span class="mono">GPSigmoidHybridModel.fit</span>。</td>
+            <td>训练目标不是真实残差；v4 的设计点只有 8 个 → 边际似然把 lengthscale 压到下界，GP 退化为常数；审计 §7 的复现给出 8 点预测完全相同。</td>
+            <td>有证据</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:14px"><b>与 lin 的关系</b>：GP 被 0/40 排除（底稿 §2 关口③），这一步有证据；<span class="mono">lin</span> 是在 GP 排除、形状族不可裁定（8.8 ms &lt; 2 SE）之后采用的参数化。底稿没有给出 <span class="mono">lin</span> 优于形状族的直接对照，因此这里不写成「降级」，也不写成「被 lin 的证据支持」——它是约束下的选择，且只在已采样的设计点邻域内成立。</p>
+    </div>
+  </details>
 
   <details class="mod" open>
     <summary>DDM_Core · 21 文件 · 6,204 行</summary>

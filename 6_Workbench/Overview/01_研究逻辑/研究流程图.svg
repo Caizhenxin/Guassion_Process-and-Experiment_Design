@@ -32,7 +32,7 @@
   <rect x="0" y="0" width="1720" height="1120" fill="#ffffff"/>
 
   <text class="t-title" x="60" y="46">研究流程图：Ω → θ → 行为，四道关口与三个判据</text>
-  <text class="t-sub" x="60" y="74">先估、后读、再比；预测只作边界。数字均转引自《研究方法学主线_总纲_v1》、假设对照 v1、论文 v5.1 正文。</text>
+  <text class="t-sub" x="60" y="74">三问：估得出参数吗？读得出心理过程吗？不同研究可比吗？数字转引自《研究方法学主线_总纲_v1》、假设对照 v1、论文 v5.1 正文。</text>
 
   <!-- ============ 主链 ============ -->
   <g data-node="omega">
@@ -41,7 +41,7 @@
     <text class="body-s" x="76" y="152">P：0 / 8 / 32 / 120，被试间，4 个固定水平</text>
     <text class="body-s" x="76" y="171">T：33.3 / 83.3 / 150 / 250 ms，被试内</text>
     <text class="body-s" x="76" y="190">W：800 / 1200 / 1800 ms，block</text>
-    <text class="body-s" x="76" y="209">P 不是连续轴：不得画成曲面或梯度线</text>
+    <text class="body-s" x="76" y="209">P 只采 4 个固定点；Ω 连续，仅邻域可谈</text>
   </g>
 
   <line x1="410" y1="163" x2="463" y2="163" stroke="#2b5f8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
@@ -67,7 +67,8 @@
   </g>
 
   <rect x="60" y="240" width="1220" height="38" rx="6" fill="#f8fafc" stroke="#dbe5ee"/>
-  <text class="body-s" x="76" y="264">推断（主张）：行为 → θ　│　设计（主张）：给定 Ω，θ 是否可估　│　生成（仅作 PPC，未通过）：θ → 行为</text>
+  <text class="body-s" x="76" y="257">推断（主张）：行为 → θ　│　生成（仅作 PPC，未通过）：θ → 行为</text>
+  <text class="body-s" x="76" y="273">设计（主张）：Ω 原则上连续，只采少数固定点；现有证据仅支持局部邻域——GP 未恢复整体曲面（LOCV 负相关），线性映射仅在已采样点邻域内成立。</text>
 
   <!-- ============ 关口 1 ============ -->
   <g data-node="gate1">
