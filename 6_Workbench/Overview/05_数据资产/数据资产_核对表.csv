@@ -1,4 +1,4 @@
-类别,名称,路径,规模,状态,备注
+﻿类别,名称,路径,规模,状态,备注
 合成数据-主批次,M-T1 两阶段阶跃,2_Data/Generate_Data/M-T1,16 被试 / 9216 试次 / 5 文件,仅仿真,rho=0.8；drift_sd=0.25；有 meta.json 真值记录
 合成数据-主批次,M-T2 两阶段斜坡,2_Data/Generate_Data/M-T2,16 被试 / 9216 试次 / 5 文件,仅仿真,beta_T 真值=0；tau_ramp=0.08；无似然 不可拟合
 合成数据-主批次,M-T3 单阶段,2_Data/Generate_Data/M-T3,16 被试 / 9216 试次 / 5 文件,仅仿真,rho=1.0；M-T1 的嵌套特例
@@ -11,54 +11,83 @@
 合成数据-仿真,Notebook 演示,2_Data/Generate_Data/_synth_datasets/_SYNTHETIC_NOTEBOOK,5 文件,仅仿真,试次级模拟 + 图
 合成数据-仿真,最小样本量扫描,2_Data/Generate_Data/_synth_datasets/_SYNTHETIC_SCAN,25 文件 / 2.6MB,仅仿真,n4 n8 两套扫描
 合成数据-仿真,研究三全量仿真,2_Data/Generate_Data/TenRules_Revision_20260912,544 文件 / 166.3MB,可用,param_recovery 383 + refit 88 + holdout 9 + ppc 4
-真实数据-总览,新设计采集,2_Data/Real_Data/New_Design,34 被试 / 19584 正式试次 / 20776 行,可用,目标 55 人 缺口 21
-真实数据-分组,Condition 1 P=0,2_Data/Real_Data/New_Design/Condition 1,10 被试,可用,每人 576 行 无练习
-真实数据-分组,Condition 2 P=8,2_Data/Real_Data/New_Design/Condition 2,8 被试,可用,每人 584 行 含 8 练习
-真实数据-分组,Condition 3 P=32,2_Data/Real_Data/New_Design/Condition 3,9 被试,可用,每人 608 行 含 32 练习
-真实数据-分组,Condition 4 P=120,2_Data/Real_Data/New_Design/Condition 4,7 被试,可用,每人 696 行 含 120 练习
-真实数据-被试,G1_S1,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_1.csv,576 试次,可用,P=0；遗漏 8.9%；抢按 5.9%
-真实数据-被试,G1_S2,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_2.csv,576 试次,可用,P=0；遗漏 35.1%；抢按 16.7%
-真实数据-被试,G1_S3,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_3.csv,576 试次,可用,P=0；遗漏 43.9%；抢按 12.7%
-真实数据-被试,G1_S4,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_4.csv,576 试次,可用,P=0；遗漏 19.8%；抢按 12.7%
-真实数据-被试,G1_S5,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_5.csv,576 试次,可用,P=0；遗漏 42.7%；抢按 13.7%；Stage6 判 REVIEW 未计入 Pilot
-真实数据-被试,G1_S6,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_6.csv,576 试次,可用,P=0；遗漏 18.4%；抢按 11.6%
-真实数据-被试,G1_S7,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_7.csv,576 试次,可用,P=0；遗漏 25.2%；抢按 5.4%；未进 stage8
-真实数据-被试,G1_S8,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_8.csv,576 试次,可用,P=0；遗漏 37.7%；抢按 18.9%；未进 stage8
-真实数据-被试,G1_S9,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_9.csv,576 试次,可用,P=0；遗漏 21.7%；抢按 6.6%；未进 stage8
-真实数据-被试,G1_S10,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_10.csv,576 试次,可用,P=0；遗漏 23.3%；抢按 12.8%；未进 stage8
-真实数据-被试,G2_S1,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_1.csv,584 行/576 正式,可用,P=8；遗漏 7.6%；抢按 7.3%
-真实数据-被试,G2_S2,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_2.csv,584 行/576 正式,可用,P=8；遗漏 34.5%；抢按 11.1%
-真实数据-被试,G2_S3,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_3.csv,584 行/576 正式,可用,P=8；遗漏 5.7%；抢按 5.2%
-真实数据-被试,G2_S4,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_4.csv,584 行/576 正式,可用,P=8；遗漏 30.0%；首轮被拒 二轮回池
-真实数据-被试,G2_S5,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_5.csv,584 行/576 正式,可用,P=8；遗漏 6.9%；抢按 3.3%
-真实数据-被试,G2_S6,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_6.csv,584 行/576 正式,可用,P=8；遗漏 41.5%；抢按 20.1%；未进 stage8
-真实数据-被试,G2_S7,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_7.csv,584 行/576 正式,可用,P=8；遗漏 13.5%；未进 stage8
-真实数据-被试,G2_S8,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_8.csv,584 行/576 正式,可用,P=8；遗漏 30.0%；未进 stage8
-真实数据-被试,G3_S1,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_1.csv,608 行/576 正式,可用,P=32；遗漏 2.8%；全样本最低
-真实数据-被试,G3_S2,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_2.csv,608 行/576 正式,可用,P=32；遗漏 43.4%；全样本最高
-真实数据-被试,G3_S3,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_3.csv,608 行/576 正式,可用,P=32；遗漏 33.7%
-真实数据-被试,G3_S4,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_4.csv,608 行/576 正式,可用,P=32；遗漏 25.5%
-真实数据-被试,G3_S5,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_5.csv,608 行/576 正式,可用,P=32；遗漏 28.5%
-真实数据-被试,G3_S6,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_6.csv,608 行/576 正式,可用,P=32；遗漏 34.9%；未进 stage8
-真实数据-被试,G3_S7,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_7.csv,608 行/576 正式,可用,P=32；遗漏 35.8%；未进 stage8
-真实数据-被试,G3_S8,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_8.csv,608 行/576 正式,可用,P=32；遗漏 24.1%；未进 stage8
-真实数据-被试,G3_S9,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_9.csv,608 行/576 正式,可用,P=32；遗漏 20.7%；未进 stage8
-真实数据-被试,G4_S1,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_1.csv,696 行/576 正式,可用,P=120；遗漏 41.0%
-真实数据-被试,G4_S2,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_2.csv,696 行/576 正式,可用,P=120；遗漏 32.5%
-真实数据-被试,G4_S3,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_3.csv,696 行/576 正式,可用,P=120；遗漏 42.5%
-真实数据-被试,G4_S4,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_4.csv,696 行/576 正式,可用,P=120；遗漏 21.4%；首轮被拒 二轮回池
-真实数据-被试,G4_S5,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_5.csv,696 行/576 正式,可用,P=120；遗漏 24.0%
-真实数据-被试,G4_S6,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_6.csv,696 行/576 正式,可用,P=120；遗漏 30.2%；未进 stage8
-真实数据-被试,G4_S7,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_7.csv,696 行/576 正式,可用,P=120；遗漏 32.6%；未进 stage8
-真实数据-分析子集,Stage8 输入 17 人,2_Data/Real_Data/New_Design/_stage8_in,17 文件 / 1.3MB,可用,四组 4/5/4/4；txt 格式
-真实数据-分析子集,Stage6 输入 20 场,2_Data/Real_Data/New_Design/_stage6_in,40 文件 / 3.5MB,可用,20 CSV + 20 txt；KEEP 19
-真实数据-旧口径,旧设计 8 条件,2_Data/Real_Data/UnExtact,177 文件 / 8.9MB / 87 被试,可用,520 试次/人；剔除前 88 人 45760 试次
-真实数据-剔除,G2_S11 中途卡死,2_Data/Real_Data/Excluded/EXP_data_group2_11.csv,1 被试 / 1320 试次,已剔除,按键映射全错 KeyErr 100%；匹配标签会整体对调
-真实数据-剔除,stage8 首轮拒 2 人,2_Data/Real_Data/New_Design/_pipeline/stage8/stage8_manifest.json,2 被试,已剔除,stimulus_dur_actual 超 T+1 帧；二轮已回池
+数据设计,New_Design 设计,1_Code/Experiment/exp_matlab/Exp_Design_Formal.m,25 列 / 576 正式 / 4T×3W,可用,design_id=ND-4T3W；T 33-250 ms W 800-1800 ms；deadline=onset+W
+数据设计,UnExtact 设计,1_Code/Experiment/exp_matlab/test/experiment_formal.m,16 列 / 520 正式 / 单条件,仅对照,design_id=OLD-1cond；T 30-500 ms W 300-1500 ms；deadline=onset+T+W
+数据设计,两套可否合并,2_Data/Real_Data,2 套,不可合并,W 档位零交集 + T 层级不同 + P 与 T/W 混淆 + 试次数与列结构不同
+数据设计,43 人来源核验,2_Data/Real_Data/New_Design,43 份,通过,25 列+576 正式+4T+3W+stage 两类 五项全过；无 UnExtact 混入
+数据设计,G2_11 同名两文件,New_Design/Condition 2 与 Excluded,2 份,需隔离,新 584 行 25 列 P=8 vs 旧 520 行 16 列 P=0；建议旧文件加 __OLD_design_excluded
+真实数据-New_Design-总览,新设计采集,2_Data/Real_Data/New_Design,43 被试 / 24768 正式试次 / 26528 行,可用,目标 55 人 缺口 12；上版 34（10/8/9/7）留作历史
+真实数据-New_Design-分组,Condition 1 P=0,2_Data/Real_Data/New_Design/Condition 1,10 被试,可用,每人 576 行 无练习；上版 10 人 无增量
+真实数据-New_Design-分组,Condition 2 P=8,2_Data/Real_Data/New_Design/Condition 2,11 被试,可用,每人 584 行 含 8 练习；上版 8 人 增 3
+真实数据-New_Design-分组,Condition 3 P=32,2_Data/Real_Data/New_Design/Condition 3,11 被试,可用,每人 608 行 含 32 练习；上版 9 人 增 2
+真实数据-New_Design-分组,Condition 4 P=120,2_Data/Real_Data/New_Design/Condition 4,11 被试,可用,每人 696 行 含 120 练习；上版 7 人 增 4
+真实数据-New_Design-被试,G1_S1,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_1.csv,576 试次,主分析,P=0；遗漏 8.9%；抢按 5.9%；2026-11-21：遗漏8.9% 有效按键91.1% W1800遗漏2.6% 抢按34 刺激期按键2 正确率59.0%
+真实数据-New_Design-被试,G1_S2,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_2.csv,576 试次,敏感性,P=0；遗漏 35.1%；抢按 16.7%；2026-11-21：遗漏35.1% 有效按键64.9% W1800遗漏15.1% 抢按96 刺激期按键4 正确率79.1%
+真实数据-New_Design-被试,G1_S3,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_3.csv,576 试次,敏感性,P=0；遗漏 43.9%；抢按 12.7%；2026-11-21：遗漏43.9% 有效按键56.1% W1800遗漏28.6% 抢按73 刺激期按键5 正确率76.5%
+真实数据-New_Design-被试,G1_S4,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_4.csv,576 试次,主分析,P=0；遗漏 19.8%；抢按 12.7%；2026-11-21：遗漏19.8% 有效按键80.2% W1800遗漏1.6% 抢按73 刺激期按键4 正确率87.9%
+真实数据-New_Design-被试,G1_S5,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_5.csv,576 试次,剔除,P=0；遗漏 42.7%；抢按 13.7%；Stage6 判 REVIEW 未计入 Pilot；2026-11-21：遗漏42.7% 有效按键57.3% W1800遗漏49.5% 抢按79 刺激期按键4 正确率81.8%
+真实数据-New_Design-被试,G1_S6,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_6.csv,576 试次,主分析,P=0；遗漏 18.4%；抢按 11.6%；2026-11-21：遗漏18.4% 有效按键81.6% W1800遗漏8.3% 抢按67 刺激期按键4 正确率74.9%
+真实数据-New_Design-被试,G1_S7,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_7.csv,576 试次,敏感性,P=0；遗漏 25.2%；抢按 5.4%；未进 stage8；2026-11-21：遗漏25.2% 有效按键74.8% W1800遗漏16.1% 抢按31 刺激期按键1 正确率84.7%
+真实数据-New_Design-被试,G1_S8,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_8.csv,576 试次,敏感性,P=0；遗漏 37.7%；抢按 18.9%；未进 stage8；2026-11-21：遗漏37.7% 有效按键62.3% W1800遗漏10.9% 抢按109 刺激期按键4 正确率81.6%
+真实数据-New_Design-被试,G1_S9,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_9.csv,576 试次,主分析,P=0；遗漏 21.7%；抢按 6.6%；未进 stage8；2026-11-21：遗漏21.7% 有效按键78.3% W1800遗漏7.3% 抢按38 刺激期按键0 正确率87.4%
+真实数据-New_Design-被试,G1_S10,2_Data/Real_Data/New_Design/Condition 1/EXP_data_group1_10.csv,576 试次,主分析,P=0；遗漏 23.3%；抢按 12.8%；未进 stage8；2026-11-21：遗漏23.3% 有效按键76.7% W1800遗漏5.2% 抢按74 刺激期按键1 正确率78.1%
+真实数据-New_Design-被试,G2_S1,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_1.csv,584 行/576 正式,主分析,P=8；遗漏 7.6%；抢按 7.3%；2026-11-21：遗漏7.6% 有效按键92.4% W1800遗漏1.0% 抢按42 刺激期按键0 正确率93.2%
+真实数据-New_Design-被试,G2_S2,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_2.csv,584 行/576 正式,敏感性,P=8；遗漏 34.5%；抢按 11.1%；2026-11-21：遗漏34.5% 有效按键65.5% W1800遗漏24.0% 抢按64 刺激期按键1 正确率78.5%
+真实数据-New_Design-被试,G2_S3,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_3.csv,584 行/576 正式,主分析,P=8；遗漏 5.7%；抢按 5.2%；2026-11-21：遗漏5.7% 有效按键94.3% W1800遗漏0.0% 抢按30 刺激期按键0 正确率89.1%
+真实数据-New_Design-被试,G2_S4,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_4.csv,584 行/576 正式,敏感性,P=8；遗漏 30.0%；首轮被拒 二轮回池；2026-11-21：遗漏30.0% 有效按键70.0% W1800遗漏15.6% 抢按72 刺激期按键5 正确率77.7%
+真实数据-New_Design-被试,G2_S5,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_5.csv,584 行/576 正式,主分析,P=8；遗漏 6.9%；抢按 3.3%；2026-11-21：遗漏6.9% 有效按键93.1% W1800遗漏1.6% 抢按19 刺激期按键9 正确率66.0%
+真实数据-New_Design-被试,G2_S6,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_6.csv,584 行/576 正式,敏感性,P=8；遗漏 41.5%；抢按 20.1%；未进 stage8；2026-11-21：遗漏41.5% 有效按键58.5% W1800遗漏17.2% 抢按116 刺激期按键6 正确率72.4%
+真实数据-New_Design-被试,G2_S7,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_7.csv,584 行/576 正式,主分析,P=8；遗漏 13.5%；未进 stage8；2026-11-21：遗漏13.5% 有效按键86.5% W1800遗漏0.0% 抢按63 刺激期按键1 正确率93.0%
+真实数据-New_Design-被试,G2_S8,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_8.csv,584 行/576 正式,敏感性,P=8；遗漏 30.0%；未进 stage8；2026-11-21：遗漏30.0% 有效按键70.0% W1800遗漏30.7% 抢按73 刺激期按键4 正确率88.3%
+真实数据-New_Design-被试,G3_S1,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_1.csv,608 行/576 正式,可疑,P=32；遗漏 2.8%；全样本最低；2026-11-21：遗漏2.8% 有效按键97.2% W1800遗漏0.5% 抢按15 刺激期按键87 正确率52.0%
+真实数据-New_Design-被试,G3_S2,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_2.csv,608 行/576 正式,敏感性,P=32；遗漏 43.4%；全样本最高；2026-11-21：遗漏43.4% 有效按键56.6% W1800遗漏31.2% 抢按79 刺激期按键5 正确率76.7%
+真实数据-New_Design-被试,G3_S3,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_3.csv,608 行/576 正式,敏感性,P=32；遗漏 33.7%；2026-11-21：遗漏33.7% 有效按键66.3% W1800遗漏16.1% 抢按83 刺激期按键3 正确率82.7%
+真实数据-New_Design-被试,G3_S4,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_4.csv,608 行/576 正式,主分析,P=32；遗漏 25.5%；2026-11-21：遗漏25.5% 有效按键74.5% W1800遗漏7.3% 抢按83 刺激期按键3 正确率79.7%
+真实数据-New_Design-被试,G3_S5,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_5.csv,608 行/576 正式,敏感性,P=32；遗漏 28.5%；2026-11-21：遗漏28.5% 有效按键71.5% W1800遗漏15.1% 抢按64 刺激期按键2 正确率77.9%
+真实数据-New_Design-被试,G3_S6,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_6.csv,608 行/576 正式,敏感性,P=32；遗漏 34.9%；未进 stage8；2026-11-21：遗漏34.9% 有效按键65.1% W1800遗漏17.7% 抢按111 刺激期按键4 正确率91.7%
+真实数据-New_Design-被试,G3_S7,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_7.csv,608 行/576 正式,敏感性,P=32；遗漏 35.8%；未进 stage8；2026-11-21：遗漏35.8% 有效按键64.2% W1800遗漏22.9% 抢按53 刺激期按键1 正确率84.1%
+真实数据-New_Design-被试,G3_S8,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_8.csv,608 行/576 正式,主分析,P=32；遗漏 24.1%；未进 stage8；2026-11-21：遗漏24.1% 有效按键75.9% W1800遗漏0.0% 抢按133 刺激期按键1 正确率97.9%
+真实数据-New_Design-被试,G3_S9,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_9.csv,608 行/576 正式,主分析,P=32；遗漏 20.7%；未进 stage8；2026-11-21：遗漏20.7% 有效按键79.3% W1800遗漏5.7% 抢按63 刺激期按键1 正确率86.2%
+真实数据-New_Design-被试,G4_S1,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_1.csv,696 行/576 正式,敏感性,P=120；遗漏 41.0%；2026-11-21：遗漏41.0% 有效按键59.0% W1800遗漏30.2% 抢按38 刺激期按键3 正确率77.6%
+真实数据-New_Design-被试,G4_S2,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_2.csv,696 行/576 正式,敏感性,P=120；遗漏 32.5%；2026-11-21：遗漏32.5% 有效按键67.5% W1800遗漏19.8% 抢按59 刺激期按键5 正确率64.0%
+真实数据-New_Design-被试,G4_S3,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_3.csv,696 行/576 正式,剔除,P=120；遗漏 42.5%；2026-11-21：遗漏42.5% 有效按键57.5% W1800遗漏42.7% 抢按28 刺激期按键1 正确率37.8%
+真实数据-New_Design-被试,G4_S4,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_4.csv,696 行/576 正式,主分析,P=120；遗漏 21.4%；首轮被拒 二轮回池；2026-11-21：遗漏21.4% 有效按键78.6% W1800遗漏8.9% 抢按39 刺激期按键2 正确率73.1%
+真实数据-New_Design-被试,G4_S5,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_5.csv,696 行/576 正式,主分析,P=120；遗漏 24.0%；2026-11-21：遗漏24.0% 有效按键76.0% W1800遗漏2.6% 抢按113 刺激期按键7 正确率88.4%
+真实数据-New_Design-被试,G4_S6,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_6.csv,696 行/576 正式,主分析,P=120；遗漏 30.2%；未进 stage8；2026-11-21：遗漏30.2% 有效按键69.8% W1800遗漏6.8% 抢按102 刺激期按键2 正确率81.1%
+真实数据-New_Design-被试,G4_S7,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_7.csv,696 行/576 正式,主分析,P=120；遗漏 32.6%；未进 stage8；2026-11-21：遗漏32.6% 有效按键67.4% W1800遗漏7.3% 抢按95 刺激期按键9 正确率95.9%
+真实数据-New_Design-被试,G2_S9,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_9.csv,584 行/576 正式,主分析,2026-11-16 新增；P=8；遗漏 14.8%；抢按 12.8%；2026-11-21：遗漏14.8% 有效按键85.2% W1800遗漏0.5% 抢按74 刺激期按键1 正确率91.6%
+真实数据-New_Design-被试,G2_S10,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_10.csv,584 行/576 正式,敏感性,2026-11-16 新增；P=8；遗漏 41.1%；抢按 11.3%；2026-11-21：遗漏41.1% 有效按键58.9% W1800遗漏24.5% 抢按65 刺激期按键5 正确率79.9%
+真实数据-New_Design-被试,G2_S11,2_Data/Real_Data/New_Design/Condition 2/EXP_data_group2_11.csv,584 行/576 正式,主分析,2026-11-16 新增；P=8；遗漏 16.8%；正确率 93.7%；与 Excluded 同名旧文件不同源 需改名；2026-11-21：遗漏16.8% 有效按键83.2% W1800遗漏1.0% 抢按24 刺激期按键0 正确率93.7%
+真实数据-New_Design-被试,G3_S10,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_10.csv,608 行/576 正式,敏感性,2026-11-16 新增；P=32；遗漏 39.4%；抢按 13.2%；2026-11-21：遗漏39.4% 有效按键60.6% W1800遗漏21.4% 抢按76 刺激期按键4 正确率68.8%
+真实数据-New_Design-被试,G3_S11,2_Data/Real_Data/New_Design/Condition 3/EXP_data_group3_11.csv,608 行/576 正式,主分析,2026-11-16 新增；P=32；遗漏 9.0%；stage8 入库被拒（stimulus_dur_actual 超 T+1 帧）；2026-11-21：遗漏9.0% 有效按键91.0% W1800遗漏0.0% 抢按50 刺激期按键2 正确率73.1%
+真实数据-New_Design-被试,G4_S8,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_8.csv,696 行/576 正式,敏感性,2026-11-16 新增；P=120；遗漏 29.9%；抢按 11.5%；2026-11-21：遗漏29.9% 有效按键70.1% W1800遗漏17.2% 抢按66 刺激期按键5 正确率85.4%
+真实数据-New_Design-被试,G4_S9,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_9.csv,696 行/576 正式,主分析,2026-11-16 新增；P=120；遗漏 21.7%；抢按 13.7%；2026-11-21：遗漏21.7% 有效按键78.3% W1800遗漏0.5% 抢按79 刺激期按键4 正确率81.6%
+真实数据-New_Design-被试,G4_S10,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_10.csv,696 行/576 正式,敏感性,2026-11-16 新增；P=120；遗漏 27.3%；抢按 4.2%；2026-11-21：遗漏27.3% 有效按键72.7% W1800遗漏18.2% 抢按24 刺激期按键4 正确率67.8%
+真实数据-New_Design-被试,G4_S11,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_11.csv,696 行/576 正式,主分析,2026-11-16 新增；P=120；遗漏 12.5%；抢按 7.1%；2026-11-21：遗漏12.5% 有效按键87.5% W1800遗漏0.0% 抢按41 刺激期按键3 正确率86.3%
+真实数据-New_Design-分析子集,stage8 入库校验 41 人,2_Data/Real_Data/New_Design,43 扫 41 通过,可用,拒 G1_S7 与 G3_S11（stimulus_dur_actual 超 T+1 帧）；与首轮拒的人不同
+真实数据-New_Design-评估,新数据可用性评估,6_Workbench/Overview/05_数据资产/新数据可用性评估_20261116.md,1 文件,可用,43 人；L1-L6 分层判定 + formal 210h 预估 + 两处缺陷
+真实数据-New_Design-分析子集,Stage8 输入 17 人,2_Data/Real_Data/New_Design/_stage8_in,17 文件 / 1.3MB,可用,四组 4/5/4/4；txt 格式
+真实数据-New_Design-分析子集,Stage6 输入 20 场,2_Data/Real_Data/New_Design/_stage6_in,40 文件 / 3.5MB,可用,20 CSV + 20 txt；KEEP 19
+真实数据-UnExtact-总览,学姐旧设计采集,2_Data/Real_Data/UnExtact,87 被试 / 45240 正式试次,仅对照,raw 87 份 + emp_data 87 份；每人 520 正式；剔除前 88 人 45760
+真实数据-UnExtact-分组,旧设计条件结构,2_Data/Real_Data/UnExtact,6 正式 + 1 续做,仅对照,每人只跑一个 P/T/W 组合；T 30/80/100/500 W 300/600/1100/1500
+真实数据-UnExtact-分组,旧设计列结构,2_Data/Real_Data/UnExtact,16 列,仅对照,无 timeout 无 premature_press 无实际时刻；遗漏由 RT=NaN 推断
+真实数据-UnExtact-分组,旧设计用途边界,2_Data/Real_Data/UnExtact,87 被试,不可合并,可作跨设计参照与设计空间外部点；不进主分析 不合并算效应 不套 W 分组阈值
+真实数据-UnExtact-剔除,G2_S11 中途卡死,2_Data/Real_Data/Excluded/EXP_data_group2_11.csv,1 被试 / 520 行,已剔除,旧设计 16 列；四格映射与 mod4=3 全反 520/520；README 的 1320 分母待改；与新文件同名需隔离
+真实数据-New_Design-分析子集,stage8 首轮拒 2 人,2_Data/Real_Data/New_Design/_pipeline/stage8/stage8_manifest.json,2 被试,已剔除,stimulus_dur_actual 超 T+1 帧；二轮已回池
+真实数据-New_Design-质量控制,2026-11-21 全量复核,2_Data/Real_Data/New_Design,43 份,通过,无新增（最新 mtime 11-16 16:44）；25 列 43/43；576 正式 43/43；md5 无重复；按键映射 43/43 符合 mod4
+真实数据-New_Design-质量控制,可疑被试 2 人,2_Data/Real_Data/New_Design,2 人,单列,G3_S1 正确率 52.0% 刺激期按键 87 次（规则仍会进主分析）；G4_S3 正确率 37.8% 已被规则剔除
+真实数据-New_Design-质量控制,观察名单 4 人,2_Data/Real_Data/New_Design,4 人,保留,G1_S1 正确率 59.1；G2_S6 抢按 20.1%；G3_S8 抢按 23.1% 但正确率 97.9；G4_S2 正确率 64.0
+真实数据-New_Design-分档,主分析 22 人,2_Data/Real_Data/New_Design,22 人,主分析,G1 5 G2 6 G3 5 G4 6；剔除 G3_S1 后 21 人（5/6/4/6）
+真实数据-New_Design-分档,敏感性 19 人,2_Data/Real_Data/New_Design,19 人,敏感性,W1800 遗漏 10-35%；名单见 4_Reports 报告
+真实数据-New_Design-分档,剔除 2 人,2_Data/Real_Data/New_Design,2 人,剔除,G1_S5 W1800 49.5%；G4_S3 42.7% 且正确率 37.8%
+补收建议,目标一 每组主分析≥10,2_Data/Real_Data/New_Design,需再收 43 人,建议,G1 +10 G2 +8 G3 +17 G4 +8（剔除 G3_S1 口径）；总量约 86；纯规则口径 +37 总量 80
+补收建议,目标二 总量 55 四组均衡,2_Data/Real_Data/New_Design,需再收 12 人,建议,G1 +4 G2 +2 G3 +3 G4 +3（G2 定 13）；预计主分析仅约 27 人 每组 6-7
+补收建议,β_P CRLB 41 人/组,1_Code/DDM_Core,164 人,不可达,55 人与 86 人框架均达不到；不纳入补收缺口
+数据报告,数据质量与补收建议,4_Reports/数据质量与补收建议_20261121.md,1 文件,可用,逐人 43 行表 + 组层漏斗 + 两个目标缺口算式 + β_P 单独说明
 中间产物-拟合,Stage8 首轮,2_Data/Real_Data/New_Design/_pipeline/stage8,7 文件 / 2.5MB,待重跑,15 人入模；已被二轮取代 只作对照
-中间产物-拟合,Stage8 二轮 d123,2_Data/Real_Data/New_Design/_pipeline/stage8_d123,14 文件 / 6.5MB,可用,17 人；M-T3 可报 M-T1 的 ELPD 与 sigma 不可引用
-中间产物-拟合,Stage8 二轮报告,2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_report.md,108KB,可用,模型比较与 PPC 的唯一现行读数
-中间产物-拟合,Stage8 二轮结果,2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_results.json,1366KB,可用,参数表可估性数字由此重算
+中间产物-拟合,Stage8 二轮 d123,2_Data/Real_Data/New_Design/_pipeline/stage8_d123,14 文件 / 6.5MB,仅方向,17 人；quick 实质（n_em 3 n_draws 12 n_x 21）不作定量 M-T1 的 ELPD 与 sigma 不可引用
+中间产物-拟合,Stage8 二轮报告,2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_report.md,108KB,仅方向,模型比较与 PPC 的现行读数 但只到方向级
+中间产物-拟合,Stage8 二轮结果,2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_results.json,1366KB,仅方向,参数表可估性数字由此重算 属 quick 级拟合
 中间产物-quick,流水线总报告,2_Data/Real_Data/New_Design/_pipeline/pipeline_report.md,1 文件,待重跑,配置 quick；数值不作结论
 中间产物-quick,Stage6 Pilot 报告,2_Data/Real_Data/New_Design/_pipeline/stage6_report.md,1 文件,待重跑,quick 跑；只作入库判定
 中间产物-quick,模型章草稿,2_Data/Real_Data/New_Design/_pipeline/manuscript_model_draft.md,33288B,待重跑,18 处待数据占位

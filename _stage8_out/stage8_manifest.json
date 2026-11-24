@@ -1,17 +1,29 @@
 {
-  "rejected": [],
+  "rejected": [
+    {
+      "file": "exp_group1_subject5.txt",
+      "subject": 5,
+      "reason": "W 只出现 4 档（设计 3 档）：[np.float64(0.79994), np.float64(0.79995), np.float64(1.19993), np.float64(1.79989)]; (T,W,Self,Match) 单元计数不等：57/64 个单元出现，应各 9.21875 次，但 57 个不符（最偏：T=150.0ms W=799.9ms Self=1 Match=0 有 1 次）; (T,W) 单元计数不等：16/16 个单元出现，应各 36.875 次，但 16 个不符（最偏：T=83.3ms W=799.9ms 有 2 次）"
+    },
+    {
+      "file": "exp_group1_subject8.txt",
+      "subject": 8,
+      "reason": "T 只出现 6 档（设计 4 档）：[np.float64(0.03333), np.float64(0.08333), np.float64(0.14999), np.float64(0.15), np.float64(0.24998), np.float64(0.25)]; W 只出现 4 档（设计 3 档）：[np.float64(0.79995), np.float64(0.80001), np.float64(1.19993), np.float64(1.79989)]; (T,W,Self,Match) 单元计数不等：61/96 个单元出现，应各 6.25 次，但 61 个不符（最偏：T=150.0ms W=800.0ms Self=1 Match=1 有 1 次）"
+    }
+  ],
   "people": [
     {
       "file": "exp_group1_subject1.txt",
       "subject": 1,
       "group": 1,
-      "n_trials": 142,
+      "n_trials": 574,
       "n_dropped": 2,
-      "t0_hi": 0.291,
+      "n_dropped_dev": 2,
+      "t0_hi": 0.202,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.291
+          0.202
         ]
       }
     },
@@ -19,139 +31,14 @@
       "file": "exp_group1_subject10.txt",
       "subject": 10,
       "group": 1,
-      "n_trials": 143,
-      "n_dropped": 1,
-      "t0_hi": 0.218,
+      "n_trials": 564,
+      "n_dropped": 12,
+      "n_dropped_dev": 1,
+      "t0_hi": 0.26199999999999996,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.218
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject11.txt",
-      "subject": 11,
-      "group": 1,
-      "n_trials": 143,
-      "n_dropped": 1,
-      "t0_hi": 0.27299999999999996,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.27299999999999996
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject12.txt",
-      "subject": 12,
-      "group": 1,
-      "n_trials": 143,
-      "n_dropped": 1,
-      "t0_hi": 0.168,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.168
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject13.txt",
-      "subject": 13,
-      "group": 1,
-      "n_trials": 141,
-      "n_dropped": 3,
-      "t0_hi": 0.234,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.234
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject14.txt",
-      "subject": 14,
-      "group": 1,
-      "n_trials": 142,
-      "n_dropped": 2,
-      "t0_hi": 0.24700000000000003,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.24700000000000003
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject15.txt",
-      "subject": 15,
-      "group": 1,
-      "n_trials": 140,
-      "n_dropped": 4,
-      "t0_hi": 0.231,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.231
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject16.txt",
-      "subject": 16,
-      "group": 1,
-      "n_trials": 139,
-      "n_dropped": 5,
-      "t0_hi": 0.24800000000000003,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.24800000000000003
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject17.txt",
-      "subject": 17,
-      "group": 1,
-      "n_trials": 141,
-      "n_dropped": 3,
-      "t0_hi": 0.227,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.227
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject18.txt",
-      "subject": 18,
-      "group": 1,
-      "n_trials": 141,
-      "n_dropped": 3,
-      "t0_hi": 0.292,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.292
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject19.txt",
-      "subject": 19,
-      "group": 1,
-      "n_trials": 140,
-      "n_dropped": 4,
-      "t0_hi": 0.24800000000000003,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.24800000000000003
+          0.26199999999999996
         ]
       }
     },
@@ -159,27 +46,14 @@
       "file": "exp_group1_subject2.txt",
       "subject": 2,
       "group": 1,
-      "n_trials": 143,
-      "n_dropped": 1,
-      "t0_hi": 0.287,
+      "n_trials": 566,
+      "n_dropped": 10,
+      "n_dropped_dev": 4,
+      "t0_hi": 0.255,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.287
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject20.txt",
-      "subject": 20,
-      "group": 1,
-      "n_trials": 142,
-      "n_dropped": 2,
-      "t0_hi": 0.27899999999999997,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.27899999999999997
+          0.255
         ]
       }
     },
@@ -187,13 +61,14 @@
       "file": "exp_group1_subject3.txt",
       "subject": 3,
       "group": 1,
-      "n_trials": 141,
-      "n_dropped": 3,
-      "t0_hi": 0.259,
+      "n_trials": 570,
+      "n_dropped": 6,
+      "n_dropped_dev": 5,
+      "t0_hi": 0.20600000000000002,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.259
+          0.20600000000000002
         ]
       }
     },
@@ -201,27 +76,14 @@
       "file": "exp_group1_subject4.txt",
       "subject": 4,
       "group": 1,
-      "n_trials": 143,
-      "n_dropped": 1,
-      "t0_hi": 0.231,
+      "n_trials": 567,
+      "n_dropped": 9,
+      "n_dropped_dev": 4,
+      "t0_hi": 0.20600000000000002,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.231
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject5.txt",
-      "subject": 5,
-      "group": 1,
-      "n_trials": 141,
-      "n_dropped": 3,
-      "t0_hi": 0.226,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.226
+          0.20600000000000002
         ]
       }
     },
@@ -229,13 +91,14 @@
       "file": "exp_group1_subject6.txt",
       "subject": 6,
       "group": 1,
-      "n_trials": 142,
-      "n_dropped": 2,
-      "t0_hi": 0.193,
+      "n_trials": 572,
+      "n_dropped": 4,
+      "n_dropped_dev": 4,
+      "t0_hi": 0.283,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.193
+          0.283
         ]
       }
     },
@@ -243,27 +106,14 @@
       "file": "exp_group1_subject7.txt",
       "subject": 7,
       "group": 1,
-      "n_trials": 142,
-      "n_dropped": 2,
-      "t0_hi": 0.25,
-      "t0_bounds": {
-        "t0": [
-          0.05,
-          0.25
-        ]
-      }
-    },
-    {
-      "file": "exp_group1_subject8.txt",
-      "subject": 8,
-      "group": 1,
-      "n_trials": 143,
+      "n_trials": 575,
       "n_dropped": 1,
-      "t0_hi": 0.168,
+      "n_dropped_dev": 1,
+      "t0_hi": 0.27599999999999997,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.168
+          0.27599999999999997
         ]
       }
     },
@@ -271,13 +121,179 @@
       "file": "exp_group1_subject9.txt",
       "subject": 9,
       "group": 1,
-      "n_trials": 143,
-      "n_dropped": 1,
-      "t0_hi": 0.299,
+      "n_trials": 576,
+      "n_dropped": 0,
+      "n_dropped_dev": 0,
+      "t0_hi": 0.228,
       "t0_bounds": {
         "t0": [
           0.05,
-          0.299
+          0.228
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject1.txt",
+      "subject": 1,
+      "group": 3,
+      "n_trials": 378,
+      "n_dropped": 198,
+      "n_dropped_dev": 87,
+      "t0_hi": 0.18000000000000002,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.18000000000000002
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject10.txt",
+      "subject": 10,
+      "group": 3,
+      "n_trials": 570,
+      "n_dropped": 6,
+      "n_dropped_dev": 4,
+      "t0_hi": 0.21100000000000002,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.21100000000000002
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject11.txt",
+      "subject": 11,
+      "group": 3,
+      "n_trials": 574,
+      "n_dropped": 2,
+      "n_dropped_dev": 2,
+      "t0_hi": 0.315,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.315
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject2.txt",
+      "subject": 2,
+      "group": 3,
+      "n_trials": 566,
+      "n_dropped": 10,
+      "n_dropped_dev": 5,
+      "t0_hi": 0.185,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.185
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject3.txt",
+      "subject": 3,
+      "group": 3,
+      "n_trials": 571,
+      "n_dropped": 5,
+      "n_dropped_dev": 3,
+      "t0_hi": 0.18000000000000002,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.18000000000000002
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject4.txt",
+      "subject": 4,
+      "group": 3,
+      "n_trials": 571,
+      "n_dropped": 5,
+      "n_dropped_dev": 3,
+      "t0_hi": 0.29,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.29
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject5.txt",
+      "subject": 5,
+      "group": 3,
+      "n_trials": 573,
+      "n_dropped": 3,
+      "n_dropped_dev": 2,
+      "t0_hi": 0.282,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.282
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject6.txt",
+      "subject": 6,
+      "group": 3,
+      "n_trials": 568,
+      "n_dropped": 8,
+      "n_dropped_dev": 4,
+      "t0_hi": 0.571,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.571
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject7.txt",
+      "subject": 7,
+      "group": 3,
+      "n_trials": 574,
+      "n_dropped": 2,
+      "n_dropped_dev": 1,
+      "t0_hi": 0.225,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.225
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject8.txt",
+      "subject": 8,
+      "group": 3,
+      "n_trials": 575,
+      "n_dropped": 1,
+      "n_dropped_dev": 1,
+      "t0_hi": 0.346,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.346
+        ]
+      }
+    },
+    {
+      "file": "exp_group3_subject9.txt",
+      "subject": 9,
+      "group": 3,
+      "n_trials": 573,
+      "n_dropped": 3,
+      "n_dropped_dev": 1,
+      "t0_hi": 0.32999999999999996,
+      "t0_bounds": {
+        "t0": [
+          0.05,
+          0.32999999999999996
         ]
       }
     }

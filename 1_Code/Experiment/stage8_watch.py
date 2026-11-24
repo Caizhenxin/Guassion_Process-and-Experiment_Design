@@ -159,7 +159,8 @@ def read_pid(path: Path) -> int | None:
 # --------------------------------------------------------------------------- #
 def build_status(log_path: Path, out_dir: Path, pid_file: Path,
                  restarts: list[str], relaunch: Path | None,
-                 n_groups: int = 4) -> dict:
+                 n_groups: int = 4,
+                 prior_mean_seconds: float | None = None) -> dict:
     info = parse_log(log_path)
     # 预置组表：日志里还没出现的组也要显示成「等待」，否则进度分母会随日志变大
     for gid in [str(i) for i in range(1, n_groups + 1)]:
@@ -203,7 +204,10 @@ def build_status(log_path: Path, out_dir: Path, pid_file: Path,
     finished = (out_dir / "stage8_results.json").exists()
 
     # 进行中的那个模型已经跑了多久（用日志 mtime 与最近一次「开始」的时间差上级）
-    mean_dur = (sum(durations) / len(durations)) if durations else 1000.0
+    # 一个模型都还没完成时，用外部标定的先验均值（--prior-mean-seconds），
+    # 否则默认 1000 s 会把 22 人 8 模型的作业严重低估。
+    mean_dur = (sum(durations) / len(durations)) if durations else (
+        prior_mean_seconds if prior_mean_seconds else 1000.0)
     running = sum(1 for g in per_group for c in g["cells"] if c["state"] == "running")
     remaining = max(0.0, (total_models - done_models - 0.5 * running) * mean_dur)
     eta_seconds = remaining
@@ -224,10 +228,22 @@ def build_status(log_path: Path, out_dir: Path, pid_file: Path,
         beat = int((now - info["mtime"]).total_seconds() // 60)
     stale = beat is not None and beat > 90 and state == "running"
 
+    # 启动时间：manifest 在开跑时写一次；找不到就退回日志文件的创建时间
+    started = None
+    for cand in (out_dir / "stage8_manifest.json", log_path):
+        try:
+            started = datetime.fromtimestamp(cand.stat().st_ctime)
+            break
+        except OSError:
+            continue
+    elapsed = (now - started).total_seconds() if started else None
+
     return {
         "generated_at": now.strftime("%Y-%m-%d %H:%M:%S"),
         "state": state, "headline": headline,
         "pid": pid, "alive": alive, "finished": finished,
+        "started_at": started.strftime("%Y-%m-%d %H:%M:%S") if started else None,
+        "elapsed_seconds": elapsed,
         "done_models": done_models, "total_models": total_models,
         "progress": (done_models / total_models) if total_models else 0.0,
         "mean_model_seconds": mean_dur if durations else None,
@@ -313,11 +329,12 @@ def render_html(st: dict) -> str:
  .foot{{font-size:12px;color:#8b949e;text-align:center}}
 </style></head><body><div class="wrap">
 <div class="card">
-  <h1>Stage 8 全量拟合・实时看板（17 人 × 2 模型，quick 档）</h1>
+  <h1>Stage 8 全量拟合・实时看板（quick 档）</h1>
   <div class="big">{st['headline']}</div>
   <div class="bar"><div></div></div>
   <div class="kv">进度 <b>{st['done_models']}/{st['total_models']}</b> 个模型拟合　·　
     预计剩余 <b>{eta}</b>　·　单模型均 <b>{fmt_dur(st['mean_model_seconds'])}</b>　·　
+    已用时 <b>{fmt_dur(st.get('elapsed_seconds'))}</b>　·　
     进程 PID {st['pid'] or '—'}（{'存活' if st['alive'] else '不在'}）</div>
   <div class="kv">日志心跳：{beat}　·　日志大小 {st['log_size']:,} 字节　·　
     最近写入 {st['log_mtime'] or '—'}</div>
@@ -350,6 +367,8 @@ def render_html(st: dict) -> str:
 def render_md(st: dict) -> str:
     lines = [f"# Stage 8 进度（{st['generated_at']}）", "",
              f"**{st['headline']}**", "",
+             f"- 启动 {st.get('started_at') or '—'}，已用时 "
+             f"{fmt_dur(st.get('elapsed_seconds'))}",
              f"- 进度 {st['done_models']}/{st['total_models']}，预计剩余 "
              f"{fmt_dur(st['eta_seconds'])}，单模型均 {fmt_dur(st['mean_model_seconds'])}",
              f"- 进程 PID {st['pid']}（{'存活' if st['alive'] else '不在'}），"
@@ -444,7 +463,8 @@ def progress_from_disk(out_dir: Path) -> dict:
 
 def one_cycle(args, restarts: list[str]) -> dict:
     st = build_status(args.log, args.out_dir, args.pid_file, restarts, args.relaunch,
-                      n_groups=args.n_groups)
+                      n_groups=args.n_groups,
+                      prior_mean_seconds=args.prior_mean_seconds)
     # 日志口径会低估（换日志 / --resume 不重打），磁盘口径取大者
     disk = progress_from_disk(args.out_dir)
     if disk["n"] > st.get("done_models", 0):
@@ -480,6 +500,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="同步到「作业面板」的作业 id；传空串则不写通用 status.json")
     ap.add_argument("--n-subjects", type=int, default=17,
                     help="面板标题里显示的被试数")
+    ap.add_argument("--prior-mean-seconds", type=float, default=None,
+                    help="一个模型都没完成时的先验单模型耗时（秒）；"
+                         "按 17 人 d123 的 2624.2 s × 22/17 ≈ 3396 s")
     ap.add_argument("--every", type=int, default=30, help="轮询间隔（秒）")
     ap.add_argument("--once", action="store_true", help="只生成一次快照")
     args = ap.parse_args(argv)

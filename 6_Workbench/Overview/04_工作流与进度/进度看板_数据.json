@@ -2,15 +2,16 @@
   "meta": {
     "title": "毕设进度看板数据",
     "project": "Guassion-Process-Experiment-Design",
-    "generated_at": "2026-11-10",
+    "generated_at": "2026-11-17",
     "language": "zh-CN",
     "source_of_truth": [
+      "5_Reference/08_工作流/工作流_主计划.md",
       "5_Reference/00_索引与思路历程/研究方法学主线_总纲_v1.md",
       "5_Reference/00_索引与思路历程/_底稿/论文思路评估_v3.1-v5.1_20261107.md",
       "_交接/当前交接.md",
       "_交接/工作台纪律.md"
     ],
-    "note": "本文件供单页 HTML 看板读取；只做现状快照，不裁定数字冲突，不替代一手报告。",
+    "note": "本文件供单页 HTML 看板读取；只做现状快照，不裁定数字冲突，不替代一手报告。2026-11-17（D141）：主计划 goal 已替换为「SPE 设计空间的可估性研究」，本文件 current_stage 与 todos 同步。",
     "schema": {
       "summary": "总览：当前阶段、整体百分比、采集状态、最紧三项",
       "pipeline": "8 环管线，每环含 status（跑通/半通/未通/未开始）、config、artifacts、defects、evidence",
@@ -22,41 +23,66 @@
     }
   },
   "summary": {
-    "current_stage": "初稿已完成 + 采集收尾中 + 定量重跑未做",
-    "overall_percent": 65,
-    "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5；加权得分 66.4，取约 65%",
+    "current_stage": "goal 已替换为「设计空间的可估性研究」（D141）；初稿 v5.1 已完成 + 采集 43/55 收尾中 + 新筛规则已落地（主分析 22 人）+ formal 定量待重跑",
+    "overall_percent": 70,
+    "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5。采集完成度 62%→78%（43/55=78.2%），加权 12.4→15.6；其余七环不变 ⇒ 69.6，取约 70%",
     "collection": {
-      "collected": 34,
+      "collected": 43,
       "target": 55,
-      "remaining": 21,
-      "percent": 62,
+      "remaining": 12,
+      "percent": 78,
       "by_group": [
         { "group": "条件1(P=0)", "collected": 10, "min_needed": 10 },
-        { "group": "条件2(P=8)", "collected": 8, "min_needed": 10 },
-        { "group": "条件3(P=32)", "collected": 9, "min_needed": 10 },
-        { "group": "条件4(P=120)", "collected": 7, "min_needed": 10 }
+        { "group": "条件2(P=8)", "collected": 11, "min_needed": 10 },
+        { "group": "条件3(P=32)", "collected": 11, "min_needed": 10 },
+        { "group": "条件4(P=120)", "collected": 11, "min_needed": 10 }
       ],
-      "screening_warning": "按论文三段遗漏率规则，34 人中仅 5 人进主分析层，9 人应排除，中位遗漏率 29.3%",
-      "source": "核验_第二批数据体检_20261108.md；Condition 1..4 目录实数"
+      "inventory": {
+        "date": "2026-11-16",
+        "csv_count": 43,
+        "formal_trials": 24768,
+        "rows_with_practice": 26528,
+        "md5_duplicates": 0,
+        "intake_passed": 41
+      },
+      "screening_rule": {
+        "name": "以每名被试自身 W=1800 块作参照",
+        "bands": "三段阈值：<10% 主分析 / 10-35% 敏感性 / >35% 剔除",
+        "result_20261117": { "main_analysis": 22, "sensitivity": 19, "excluded": 2, "excluded_ids": ["1-5", "4-3"] },
+        "within_subject_best_window": { "main_analysis": 22, "sensitivity": 20, "excluded": 1 },
+        "fixed_w1200_reference_main": 13,
+        "superseded": "旧统一阈值（按全样本同一阈值切）为 6 / 26 / 11；已被 11-17 规则取代"
+      },
+      "legacy_snapshot": {
+        "date": "2026-11-10",
+        "collected": 34,
+        "by_group": { "条件1(P=0)": 10, "条件2(P=8)": 8, "条件3(P=32)": 9, "条件4(P=120)": 7 },
+        "main_analysis": 5,
+        "screening_warning": "按旧统一遗漏率规则，34 人中仅 5 人进主分析层，9 人应排除，中位遗漏率 29.3%",
+        "note": "历史快照，保留可追溯；已被 2026-11-16 清点（43）与 2026-11-17 筛选规则（22）取代"
+      },
+      "screening_warning": "新规则下主分析层 22 人（22 主分析 / 19 敏感性 / 2 剔除：1-5、4-3）；四组均分约 5-6 人/组，仍低于 MIN_N_HIER=10，组层参数仍不可估",
+      "count_note": "五个可追溯口径，引用须注明来源：43（目录实数，11-16 清点）/ 34（工作台 11-10 快照）/ 22（11-17 新筛规则主分析层）/ 17（论文 §7.2 入模 4/5/4/4）/ 15（首轮 stage8 入模，20 采 → KEEP 17）。待 intake.py 入库判定统一。",
+      "source": "2026-11-16 清点（43 份 CSV，md5 无重复）；2026-11-17 筛选规则；核验_第二批数据体检_20261108.md（历史）；工作流_主计划.md §0（D141）"
     },
     "counts": {
       "must_do": 8,
-      "should_do": 6,
+      "should_do": 10,
       "can_do": 5,
-      "total": 19
+      "total": 23
     },
     "person_days": {
       "must_do": [10.5, 17],
-      "should_do": [4.5, 8],
+      "should_do": [6.5, 10],
       "can_do": [13, 25],
-      "total": [28, 50],
-      "total_excluding_new_experiment": [23, 40]
+      "total": [30, 52],
+      "total_excluding_new_experiment": [25, 42]
     },
     "top3_risks": [
       {
         "rank": 1,
         "title": "采集与筛查口径",
-        "detail": "34/55；按现有规则主分析层只剩 5 人；即使采到 55 人也未必凑出每组 10 人"
+        "detail": "43/55（78%），剩 12 人；新规则主分析层 22 人（旧规则下仅 5 人）；四组均分 5-6 人/组仍 < MIN_N_HIER=10"
       },
       {
         "rank": 2,
@@ -91,36 +117,36 @@
       "stage": 2,
       "name": "采集",
       "status": "半通",
-      "config": "旧批 88 人已入库；新批 34/55",
+      "config": "旧批 88 人已入库；新批 43/55（11-16 清点）",
       "artifacts": [
-        "2_Data/Real_Data/New_Design/Condition 1..4/（34 CSV）",
+        "2_Data/Real_Data/New_Design/Condition 1..4/（43 CSV，10/11/11/11）",
         "2_Data/Real_Data/EXP_data_combined.csv（87 人可用）"
       ],
       "defects": [
-        "34/55，剩 21 人",
-        "按现有遗漏率规则主分析层仅 5 人",
-        "11 月新收 14 人无一人进主分析层"
+        "43/55，剩 12 人",
+        "新规则主分析层 22 人；四组均分 5-6 人/组，仍低于 MIN_N_HIER=10",
+        "43 份 CSV 中 41 人过 stage8 入库校验，2 人落在剔除线（1-5、4-3）"
       ],
-      "evidence": "_交接/当前交接.md §〇；核验_第二批数据体检_20261108.md"
+      "evidence": "2026-11-16 清点（24,768 正式试次 / 26,528 行含练习 / md5 无重复）；2026-11-17 筛选规则"
     },
     {
       "stage": 3,
       "name": "预处理/入库",
       "status": "半通",
-      "config": "read_formal_data.py / intake.py / qc_batch2.py / verify_thesis_tables.py / locv_design_holdout.py",
+      "config": "read_formal_data.py / intake.py / qc_batch2.py / verify_thesis_tables.py / locv_design_holdout.py；筛选按被试自身 W=1800 块参照（<10/10-35/>35%）",
       "artifacts": [
         "2_Data/Real_Data/New_Design/_pipeline/intake_report.md",
         "_pipeline/stage6_report.md",
         "5_Reference/03_论文写作/核验_第二批数据体检_20261108.md"
       ],
       "defects": [
-        "遗漏率规则从未真正执行",
         "P(RT<T) 两套口径（原始 0.6-4.4% vs 模型 0.0000）不可互证",
         "练习段原样写入文件，行数=576+P，分析必须按 stage 过滤",
         "deadline 存在 T+W 与 W 两代",
-        "抢按型被试规则抓不到（cond3/被试1：遗漏 2.8%、已答正确 0.520）"
+        "抢按型被试规则抓不到（cond3/被试1：遗漏 2.8%、已答正确 0.520）",
+        "新规则的正文数据质量节未写；formal 重跑仍用旧口径输出"
       ],
-      "evidence": "34/34 结构一致性通过；核验报告 §〇/§三/§四"
+      "evidence": "43/43 结构一致性通过；2026-11-17 筛选结果 22/19/2（旧统一阈值 6/26/11 已作废）；核验报告 §〇/§三/§四"
     },
     {
       "stage": 4,
@@ -215,8 +241,8 @@
   "milestones": [
     { "id": "M1", "name": "设计空间定稿（P/T/W 三轴）", "status": "已完成", "progress": 100, "evidence": "正式采集_候选设计_v2_定稿.md；_v51_正文.md §3.2", "planned": "2026-10（已过）" },
     { "id": "M2", "name": "首批 88 人数据入库与清洗", "status": "已完成", "progress": 100, "evidence": "EXP_data_combined.csv 87 人/45,240 试次；verify_thesis_tables.py", "planned": "2026-10-24（已过）" },
-    { "id": "M3", "name": "第二批采集至 55 人", "status": "进行中", "progress": 62, "evidence": "Condition 1..4 共 34 CSV（10/8/9/7）；34/55=61.8%", "planned": "2026-12 中旬" },
-    { "id": "M4", "name": "筛查口径定稿", "status": "进行中", "progress": 20, "evidence": "qc_batch2.py 只出描述统计；正文无数据质量节（5 项建议完成 1 项）", "planned": "2026-11 下旬" },
+    { "id": "M3", "name": "第二批采集至 55 人", "status": "进行中", "progress": 78, "evidence": "Condition 1..4 共 43 CSV（10/11/11/11，11-16 清点）；43/55=78.2%（旧快照 34/55=61.8% 保留于 collection.legacy_snapshot）", "planned": "2026-12 中旬" },
+    { "id": "M4", "name": "筛查口径定稿", "status": "进行中", "progress": 75, "evidence": "11-17 规则已落地：以被试自身 W=1800 块作参照，三段阈值 <10/10-35/>35%，结果 22 主分析 / 19 敏感性 / 2 剔除（1-5、4-3）；代码已改、22 人输入已生成、quick 重跑在跑；余正文数据质量节与论文口径改写", "planned": "2026-11 下旬" },
     { "id": "M5", "name": "Stage8 quick 流程跑通（17 人）", "status": "已完成", "progress": 100, "evidence": "stage8_d123/stage8_results.json + stage8_report.md；pipeline_report.md", "planned": "2026-10-26（已过）" },
     { "id": "M6", "name": "Stage8 formal 重跑", "status": "未开始", "progress": 0, "evidence": "PROFILES.formal 未执行；stage8_d123 为 quick 3/12/21", "planned": "2026-12 上旬" },
     { "id": "M7", "name": "M-T1 诊断转正（n_flipped=0）", "status": "未开始", "progress": 0, "evidence": "四组 M-T1 n_flipped 全=1", "planned": "2026-12 上旬" },
@@ -236,24 +262,26 @@
     {
       "id": "P0-1",
       "tier": "P0",
-      "task": "采集补齐至 55 人，并满足每组 >= MIN_N_HIER=10",
+      "task": "采集补齐至 55 人（现 43，剩 12），并满足每组 >= MIN_N_HIER=10",
       "why": "组层可估经验下限是每组 10 人；55 是 D130 硬上限",
-      "depends_on": ["被试招募/排期", "P0-2 筛查口径"],
+      "depends_on": ["被试招募/排期", "P0-2 筛查口径收尾"],
       "person_days": [2, 3],
       "calendar": "3-6 周",
       "can_parallel": false,
-      "risk": "高：即使 55 人，主分析层也未必凑出每组 10 人"
+      "risk": "高：43 人主分析层 22 人，四组均分 5-6 人/组，仍不足每组 10 人",
+      "status": "进行中：43/55（78%），11-16 清点 G1 10 / G2 11 / G3 11 / G4 11，剩 12 人"
     },
     {
       "id": "P0-2",
       "tier": "P0",
-      "task": "筛查口径定稿：遗漏率改分层变量+协变量，补抢按第二线，补数据质量节",
-      "why": "现有规则若执行，主分析层只剩 5 人，自证规则从未执行",
-      "depends_on": ["核验_第二批数据体检_20261108.md", "导师拍板"],
+      "task": "筛查口径收尾：规则已落地（被试自身 W=1800 块参照，<10/10-35/>35%），余正文数据质量节 + 论文口径改写",
+      "why": "旧统一阈值下主分析层只剩 5 人；新规则给出 22 人，但正文与 formal 输出仍是旧口径",
+      "depends_on": ["2026-11-17 筛选结果 22/19/2", "导师拍板"],
       "person_days": [1, 2],
       "calendar": "可与采集并行",
       "can_parallel": true,
-      "risk": "高：规则一改，N、表、图、结论连锁重算"
+      "risk": "中：规则已定、代码已改、22 人输入已生成；formal 未重跑、正文未改写，结论仍可能连锁变",
+      "status": "进行中：已落地并产出 22 人输入，quick 重跑在跑；formal 重跑与论文口径改写未做"
     },
     {
       "id": "P0-3",
@@ -388,6 +416,62 @@
       "risk": "低"
     },
     {
+      "id": "P1-7",
+      "tier": "P1",
+      "task": "写作项：D4 恒为第 4 名的跨模型稳健性",
+      "why": "唯一跨生成模型、跨参数集都稳定的设计结论，支撑「设计名次不依赖模型选择」",
+      "depends_on": ["Stage9_设计空间优化与论文整合方案.md §7.3 名次表", "正式采集_候选设计_v2_定稿.md"],
+      "person_days": [0.5, 0.5],
+      "calendar": "可立即，纯写作",
+      "can_parallel": true,
+      "risk": "低：须与 §7.3 表逐格核对，不在正文重算",
+      "target_section": "§3.2 末 或 §7.4 讨论",
+      "materials": "Stage9 方案 §7.3 名次表；D4 定稿规格",
+      "kind": "writing"
+    },
+    {
+      "id": "P1-8",
+      "tier": "P1",
+      "task": "写作项：Stage 4/5 检验力双口径（13-16 vs 33-37）上升为方法学结论",
+      "why": "三判据「可估 ≠ 可读」的唯一量化实例；目前只当样本量脚注",
+      "depends_on": ["_v51_正文.md §7.2 两句", "定编依据_N精度与N区分_20261025.md", "P0-8"],
+      "person_days": [0.5, 0.5],
+      "calendar": "可立即，纯写作",
+      "can_parallel": true,
+      "risk": "低：两条口径不得写成「矛盾」",
+      "target_section": "§9.3 方法论贡献",
+      "materials": "正文 §7.2 原话；定编依据两条口径算法",
+      "kind": "writing"
+    },
+    {
+      "id": "P1-9",
+      "tier": "P1",
+      "task": "写作项：Stage 2 的 WFPT 解析 vs 路径模拟互验",
+      "why": "「似然只有一个事实来源」的验收证据目前无落点，答辩只能报脚本名",
+      "depends_on": ["Stage 2 V1-V5 验收记录", "1_Code/DDM_Core/wfpt.py", "sim_utils 路径模拟"],
+      "person_days": [0.5, 0.5],
+      "calendar": "可立即，纯写作",
+      "can_parallel": true,
+      "risk": "低：偏差数字须回一手验收日志，找不到就只写方法",
+      "target_section": "§3.5 估计方法与诊断判据 或 附录 B",
+      "materials": "V1-V5 验收日志；两套实现的最大偏差",
+      "kind": "writing"
+    },
+    {
+      "id": "P1-10",
+      "tier": "P1",
+      "task": "写作项：Stage 6「两场试测均不计入」的判据",
+      "why": "「预登记 + 不合格即弃」的唯一实操演示，方法论可信度来源",
+      "depends_on": ["工作流_主计划.md §2 Stage 6 行", "Stage6_Pilot方案.md", "analyze_rt_baseline.py（D85）"],
+      "person_days": [0.5, 0.5],
+      "calendar": "可立即，纯写作",
+      "can_parallel": true,
+      "risk": "低：须同时写清「为什么不计入」，否则被读成挑数据",
+      "target_section": "§3.6 统计口径与预注册",
+      "materials": "主试按键 RT 中位 0.069 s、过快 56.2%；组1被试1 正确率 0.440；v4.9 修复项",
+      "kind": "writing"
+    },
+    {
       "id": "P2-1",
       "tier": "P2",
       "task": "独立操纵匹配比例（C4）",
@@ -516,9 +600,9 @@
   "time_estimate": {
     "person_days": {
       "P0": [10.5, 17],
-      "P0_P1": [15, 25],
-      "all_excluding_new_experiment": [23, 40],
-      "all": [28, 50]
+      "P0_P1": [17, 27],
+      "all_excluding_new_experiment": [25, 42],
+      "all": [30, 52]
     },
     "calendar_lower_bound": "5-8 周（与采集 3-6 周强绑定）",
     "basis": {
