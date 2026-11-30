@@ -66,7 +66,7 @@ FIG_FILES = {
     "spe_channels": (RC, "fig_spe_channels.png"),
     "spe_interaction": (RC, "fig_spe_interaction.png"),
     "spe_baseline": (RC, "fig_spe_baseline.png"),
-    "old_vs_new": (RC, "fig_spe_old_vs_new.png"),
+    "old_vs_new": (RC, "fig_spe_old_vs_new_v53.png"),
     "sliding_window": (V3, "F8-1_sliding_window.png"),
     "stimcoding_crf": (V3, "F8-2_stimcoding_crf.png"),
     "crf_overlay": (V3, "F8-3_crf_overlay.png"),
@@ -79,11 +79,13 @@ def esc(t):
 
 def runs_from_inline(text, color=None):
     out = []
-    for tk in re.split(r"(\*\*.+?\*\*|`[^`]+`)", text):
+    for tk in re.split(r"(\*\*.+?\*\*|(?<![A-Za-z0-9])\*[^*\n]+\*(?![A-Za-z0-9])|`[^`]+`)", text):
         if not tk:
             continue
         if tk.startswith("**") and tk.endswith("**"):
             out.append(("<w:b/>", tk[2:-2]))
+        elif tk.startswith("*") and tk.endswith("*"):
+            out.append(("<w:i/>", tk[1:-1]))
         elif tk.startswith("`") and tk.endswith("`"):
             out.append(("<w:rFonts w:ascii='Consolas' w:hAnsi='Consolas'/>", tk[1:-1]))
         else:
@@ -203,17 +205,29 @@ def table_xml(rows):
     rows = [r + [""] * (ncol - len(r)) for r in rows]
     # 版心宽度 = 11906 − 2 × 1800 = 8306 twips（A4，左右各 3.17 cm）
     TEXT_W = 8306
-    colw = int(TEXT_W / max(ncol, 1))
+    # 按各列最长内容分配宽度，避免附录中的长路径列被挤成逐字换行。
+    max_chars = []
+    for ci in range(ncol):
+        max_chars.append(max((len(r[ci]) for r in rows), default=1))
+    weights = [max(3, min(50, mc)) ** 0.65 for mc in max_chars]
+    min_col = 560
+    remaining = max(0, TEXT_W - min_col * ncol)
+    total_weight = sum(weights) or 1.0
+    colw = [min_col + int(remaining * w / total_weight) for w in weights]
+    colw[-1] += TEXT_W - sum(colw)
     tbl = ["<w:tbl><w:tblPr><w:tblStyle w:val='16'/>"
-           "<w:tblW w:w='5000' w:type='pct'/><w:tblLayout w:type='autofit'/></w:tblPr>"
-           "<w:tblGrid>" + "".join("<w:gridCol w:w='%d'/>" % colw for _ in range(ncol))
+           "<w:tblW w:w='8306' w:type='dxa'/><w:tblLayout w:type='fixed'/>"
+           "<w:tblCellMar><w:top w:w='85' w:type='dxa'/><w:left w:w='110' w:type='dxa'/>"
+           "<w:bottom w:w='85' w:type='dxa'/><w:right w:w='110' w:type='dxa'/></w:tblCellMar></w:tblPr>"
+           "<w:tblGrid>" + "".join("<w:gridCol w:w='%d'/>" % w for w in colw)
            + "</w:tblGrid>"]
     for ri, r in enumerate(rows):
-        tbl.append("<w:tr>")
-        for c in r:
+        tr_pr = "<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>" if ri == 0 else "<w:trPr><w:cantSplit/></w:trPr>"
+        tbl.append("<w:tr>" + tr_pr)
+        for ci, c in enumerate(r):
             run = "<w:rPr><w:b/></w:rPr>" if ri == 0 else ""
-            tbl.append("<w:tc><w:tcPr><w:tcW w:w='0' w:type='auto'/></w:tcPr><w:p>"
-                       "<w:r>%s<w:t xml:space='preserve'>%s</w:t></w:r></w:p></w:tc>" % (run, esc(c)))
+            tbl.append("<w:tc><w:tcPr><w:tcW w:w='%d' w:type='dxa'/><w:vAlign w:val='center'/></w:tcPr><w:p>"
+                       "<w:r>%s<w:t xml:space='preserve'>%s</w:t></w:r></w:p></w:tc>" % (colw[ci], run, esc(c)))
         tbl.append("</w:tr>")
     tbl.append("</w:tbl>")
     return "".join(tbl)
@@ -283,7 +297,9 @@ def md_to_xml(lines):
             s = s[2:]
         if s.startswith("- "):
             s = "• " + s[2:]
-        out.append(para(s, hang=in_refs))
+            out.append(para(s, align="left", hang=True))
+        else:
+            out.append(para(s, hang=in_refs))
         i += 1
     return "".join(out)
 
@@ -353,6 +369,7 @@ def build():
     xml.append(heading("Abstract", 1))
     xml.append("".join(para(s) for s in abstract_en if s.strip()))
     xml.append(pagebreak())
+    xml.append(heading("目录", 1))
     xml.append(toc_field())
     xml.append(pagebreak())
 

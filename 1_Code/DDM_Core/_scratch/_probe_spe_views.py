@@ -84,7 +84,8 @@ ax.text((np.median(rt[sm]) + np.median(rt[~sm])) / 2, 3.25,
         ha="center", va="bottom", fontsize=9)
 ax.set_xlabel(L("RT（秒）", "RT (s)"))
 ax.set_ylabel(L("密度", "Density"))
-ax.set_title(L("A 边缘分布：看不出分开（这是正常的）", "A Marginal: no visible split (expected)"))
+ax.set_title(L("A RT 边缘分布：总体位移小于个体内变异",
+               "A Marginal RT distribution: displacement is smaller than within-subject variability"))
 ax.legend(loc="upper right", fontsize=9)
 ax.set_xlim(0.15, 2.0)
 
@@ -120,8 +121,8 @@ ax.axvline(0, color="k", lw=1)
 ax.set_yticks(ys)
 ax.set_yticklabels([f"{g}-{s}" for g, s, _ in per], fontsize=7)
 ax.set_xlabel(L("Δ 中位（ms）", "Δ median (ms)"))
-ax.set_title(L(f"C 逐被试：{sum(1 for t in per if t[2] < 0)}/{len(per)} 方向一致（全负）",
-               f"C Per subject: {sum(1 for t in per if t[2] < 0)}/{len(per)} negative"))
+ax.set_title(L(f"C 被试级差：{sum(1 for t in per if t[2] < 0)}/{len(per)} 方向一致",
+               f"C Subject-level differences: {sum(1 for t in per if t[2] < 0)}/{len(per)} in the same direction"))
 
 # D：按掩蔽比例 P 分组的 ΔRT 与 Δacc
 ax = axes[1, 1]
@@ -133,17 +134,19 @@ for pv in Ps:
     dacc.append(corr[sm & m].mean() - corr[~sm & m].mean())
 ax.bar([p - 6 for p in Ps], drt, width=12, color="#ff7f0e", label=L("ΔRT 中位（ms）", "ΔRT median (ms)"))
 ax.axhline(0, color="k", lw=1)
-ax.set_xlabel(L("P（自我被掩蔽的比例，%）", "P (% self masked)"))
+ax.set_xlabel(L("P（额外练习试次）", "P (additional practice trials)"))
 ax.set_ylabel(L("ΔRT（ms）", "ΔRT (ms)"), color="#ff7f0e")
 ax.set_xticks(Ps)
 ax2 = ax.twinx()
 ax2.bar([p + 6 for p in Ps], dacc, width=12, color="#17becf", alpha=0.85,
         label=L("Δacc", "Δacc"))
 ax2.set_ylabel(L("Δ 正确率", "Δ accuracy"), color="#17becf")
-ax.set_title(L("D 按掩蔽比例：P=0 最强，P≥8 衰减", "D By masking level"))
+ax.set_title(L("D 按练习量：P=0 效应最强，P≥8 减弱",
+               "D By practice amount: strongest at P=0, weaker at P>=8"))
 
-fig.suptitle(L("SPE 「出没出来」：同一批数据的四种看法（17 人、7,144 响应试次）",
-               "Is SPE there? Four views of the same data"), fontsize=13)
+fig.suptitle(L("SPE 的边缘分布、分位差、被试级差与练习量分组（17 人、7,144 个响应试次）",
+               "Marginal distribution, quantile differences, subject-level differences, and practice groups"),
+             fontsize=13)
 fig.tight_layout(rect=(0, 0, 1, 0.96))
 out = OUT / "fig_spe_channels.png"
 fig.savefig(out, bbox_inches="tight")

@@ -69,7 +69,7 @@ def fig_design_space(design: pd.DataFrame):
                             (QUALITY_COLOR[3], "谨慎（遗漏率≈35–40%）"),
                             (QUALITY_COLOR[5], "主口径核心（遗漏率<16%）")]]
     axes[1].legend(handles=handles, fontsize=8, loc="upper left")
-    fig.suptitle("图4-1 实验设计空间 Ω=(P, T, W) 与 8 组取点")
+    fig.suptitle("实验设计空间 Ω=(P, T, W) 与 8 组取点")
     fig.tight_layout()
     fig.savefig(OUT / "F4-1_design_space.png", dpi=300)
     plt.close(fig)

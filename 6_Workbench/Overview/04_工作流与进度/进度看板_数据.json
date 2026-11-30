@@ -23,35 +23,42 @@
     }
   },
   "summary": {
-    "current_stage": "goal 已替换为「设计空间的可估性研究」（D141）；初稿 v5.1 已完成 + 采集 43/55 收尾中 + 新筛规则已落地（主分析 22 人）+ formal 定量待重跑",
-    "overall_percent": 70,
-    "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5。采集完成度 62%→78%（43/55=78.2%），加权 12.4→15.6；其余七环不变 ⇒ 69.6，取约 70%",
+    "current_stage": "goal 已替换为「设计空间的可估性研究」（D141）；初稿 v5.1 已完成 + 采集 55/55 完成 + 筛查口径定稿（主分析 29，8/6/8/7）+ formal 定量待重跑",
+    "overall_percent": 74,
+    "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5。采集 43→55（100%），加权 15.6→20.0；其余七环不变 ⇒ 10.0 + 20×1.00 + 8.0 + 10.0 + 7.0 + 8.0 + 10.5 + 0.5 = 74.0，取 74%",
     "collection": {
-      "collected": 43,
+      "collected": 55,
       "target": 55,
-      "remaining": 12,
-      "percent": 78,
+      "remaining": 0,
+      "percent": 100,
       "by_group": [
-        { "group": "条件1(P=0)", "collected": 10, "min_needed": 10 },
-        { "group": "条件2(P=8)", "collected": 11, "min_needed": 10 },
-        { "group": "条件3(P=32)", "collected": 11, "min_needed": 10 },
-        { "group": "条件4(P=120)", "collected": 11, "min_needed": 10 }
+        { "group": "条件1(P=0)", "collected": 14, "min_needed": 10 },
+        { "group": "条件2(P=8)", "collected": 12, "min_needed": 10 },
+        { "group": "条件3(P=32)", "collected": 16, "min_needed": 10 },
+        { "group": "条件4(P=120)", "collected": 13, "min_needed": 10 }
       ],
       "inventory": {
-        "date": "2026-11-16",
-        "csv_count": 43,
-        "formal_trials": 24768,
-        "rows_with_practice": 26528,
+        "date": "2026-11-29",
+        "csv_count": 55,
+        "formal_trials": 31680,
+        "rows_with_practice": 33848,
         "md5_duplicates": 0,
-        "intake_passed": 41
+        "intake_passed": 53,
+        "intake_note": "入库校验（53）只查结构（25 列、正式 576 行、无重复）与硬阈值，与分析排除（3 人）不是一回事：G1_S5 过入库校验，但被三档筛选按 W=1800 遗漏 >35% 排除。不沿用 49。",
+        "row_rule": "stimulus_dur_actual > T + 1 帧：只删该行、不作废被试（6 人各删 1 行，575/576，每格最少 11 试次，全部保留）"
       },
       "screening_rule": {
-        "name": "以每名被试自身 W=1800 块作参照",
-        "bands": "三段阈值：<10% 主分析 / 10-35% 敏感性 / >35% 剔除",
-        "result_20261117": { "main_analysis": 22, "sensitivity": 19, "excluded": 2, "excluded_ids": ["1-5", "4-3"] },
-        "within_subject_best_window": { "main_analysis": 22, "sensitivity": 20, "excluded": 1 },
-        "fixed_w1200_reference_main": 13,
-        "superseded": "旧统一阈值（按全样本同一阈值切）为 6 / 26 / 11；已被 11-17 规则取代"
+        "name": "事前硬阈值 + 自身 W=1800 参照",
+        "basis": "intake.py L236-L237：Q_ACC 下界 0.55、Q_RT_MED 下界 250 ms；提交 7d33cb7（2026-10-24），早于本批数据；4_Reports/筛查_New_Design_20261024.md 当日据此刻 EXCLUDE",
+        "bands": "三段遗漏率：<10% 主分析 / 10-35% 敏感性 / >35% 剔除",
+        "result": { "main_analysis": 29, "main_by_group": [8, 6, 8, 7], "sensitivity": 23, "excluded": 3, "excluded_ids": ["G1_S5", "G3_S1", "G4_S3"] },
+        "excluded_note": "最终口径：主分析 29（8/6/8/7）+ 敏感性 23 + 剔除 3 = 55。剔除 3 人：G1_S5（W=1800 遗漏 >35%）、G3_S1（触发事前硬阈值：正确率 51.96%、刺激期按键 98 次、中位 RT 228 ms，“按了但像随机”）、G4_S3（遗漏 >35% 与硬阈值同时触发）。G3_S1 不进敏感性档——放进去会被读成“认真但答得差”。30（8/6/9/7）为仅按遗漏率的敏感性口径（剔除 2：G1_S5、G4_S3）。",
+        "power": {
+          "collected_to_55": "已收 55：主分析 29（8/6/8/7）",
+          "per_group_10": "每组主分析 10 人需总量约 86，当前 55（尚差约 31）",
+          "beta_P_crlb": "需 41 人/组 = 164 人；55 与 86 框架均达不到"
+        },
+        "superseded": "30（8/6/9/7）= 仅按遗漏率的敏感性口径；旧全样本统一阈值 6 / 26 / 11 已作废"
       },
       "legacy_snapshot": {
         "date": "2026-11-10",
@@ -59,11 +66,23 @@
         "by_group": { "条件1(P=0)": 10, "条件2(P=8)": 8, "条件3(P=32)": 9, "条件4(P=120)": 7 },
         "main_analysis": 5,
         "screening_warning": "按旧统一遗漏率规则，34 人中仅 5 人进主分析层，9 人应排除，中位遗漏率 29.3%",
-        "note": "历史快照，保留可追溯；已被 2026-11-16 清点（43）与 2026-11-17 筛选规则（22）取代"
+        "note": "历史快照，保留可追溯"
       },
-      "screening_warning": "新规则下主分析层 22 人（22 主分析 / 19 敏感性 / 2 剔除：1-5、4-3）；四组均分约 5-6 人/组，仍低于 MIN_N_HIER=10，组层参数仍不可估",
-      "count_note": "五个可追溯口径，引用须注明来源：43（目录实数，11-16 清点）/ 34（工作台 11-10 快照）/ 22（11-17 新筛规则主分析层）/ 17（论文 §7.2 入模 4/5/4/4）/ 15（首轮 stage8 入模，20 采 → KEEP 17）。待 intake.py 入库判定统一。",
-      "source": "2026-11-16 清点（43 份 CSV，md5 无重复）；2026-11-17 筛选规则；核验_第二批数据体检_20261108.md（历史）；工作流_主计划.md §0（D141）"
+      "legacy_snapshot_20261117": {
+        "date": "2026-11-17",
+        "collected": 43,
+        "main_analysis": 22,
+        "main_by_group": [5, 6, 5, 6],
+        "sensitivity": 19,
+        "excluded": 2,
+        "excluded_ids": ["1-5", "4-3"],
+        "within_subject_best_window": { "main_analysis": 22, "sensitivity": 20, "excluded": 1 },
+        "fixed_w1200_reference_main": 13,
+        "note": "历史快照，保留可追溯；已被 2026-11-29 的 55 人 / N_main=29 取代"
+      },
+      "screening_warning": "总量 55 已达标，但主分析 29（8/6/8/7）四组均低于 MIN_N_HIER=10；G2 最弱（12 采 / 6 主分析）。补录能改善每组人数，但解决不了 β_P 的 164 人门槛",
+      "count_note": "口径链，引用须注明来源：55（目录实数，14/12/16/13）/ 29（当前主分析，8/6/8/7）/ 30（仅遗漏率敏感性）/ 43 与 22（11-17 快照）/ 34 与 5（11-10 快照）/ 17 与 15（10 月批、论文 §7.2 旧口径）。",
+      "source": "2026-11-29 清点（55 份 CSV，31,680 正式试次，33,848 行含练习）；intake.py L236-L237 + 7d33cb7；4_Reports/筛查_New_Design_20261024.md"
     },
     "counts": {
       "must_do": 8,
@@ -81,18 +100,18 @@
     "top3_risks": [
       {
         "rank": 1,
-        "title": "采集与筛查口径",
-        "detail": "43/55（78%），剩 12 人；新规则主分析层 22 人（旧规则下仅 5 人）；四组均分 5-6 人/组仍 < MIN_N_HIER=10"
+        "title": "每组主分析仍不足 10",
+        "detail": "总量 55 达标，但主分析 29（8/6/8/7）四组均 < MIN_N_HIER=10；G2 最弱（采 12 / 主分析 6）；补录能改善人数，但组层可估仍不保证"
       },
       {
         "rank": 2,
-        "title": "formal 重跑 + M-T1 诊断",
-        "detail": "现有为 quick 档（3/12/21/1），自述不用于论文定量；M-T1 四组 n_flipped=1，ΔELPD 不可引用"
+        "title": "β_P 的 164 人门槛补录解决不了",
+        "detail": "β_P 按 CRLB 需 41 人/组 = 四组合计 164；55 与 86 框架都达不到，组层 P 只能报趋势"
       },
       {
         "rank": 3,
-        "title": "三处数字收口 + docx 重建",
-        "detail": "N1/N2/N3 未裁定；16 处超时率未改；docx 为 11-03 旧版且只能宿主重建"
+        "title": "formal 不可行 + M-T1 局部不可引",
+        "detail": "formal 预估 210 h（程序自告警不可行），待定策略；M-T1 仅 G1 可引，G1/G2/G4 非正定（n_flipped 1–2），σ 与 ELPD 不可引用"
       }
     ]
   },
@@ -107,7 +126,7 @@
         "_v51_正文.md §3.2"
       ],
       "defects": [
-        "P 每组 4-5 人 < MIN_N_HIER=10，beta_P 不可估",
+        "P 每组主分析 8/6/8/7 < MIN_N_HIER=10，beta_P 按 CRLB 需 41 人/组 = 164 人",
         "T 100ms 呈现使 P(RT<T)=0.0000，T 通道不可分离",
         "W=300 时约 86% 超时，截断吃掉信息量"
       ],
@@ -116,27 +135,28 @@
     {
       "stage": 2,
       "name": "采集",
-      "status": "半通",
-      "config": "旧批 88 人已入库；新批 43/55（11-16 清点）",
+      "status": "跑通",
+      "config": "旧批 88 人已入库；新批 55/55（14/12/16/13，2026-11-29）",
       "artifacts": [
-        "2_Data/Real_Data/New_Design/Condition 1..4/（43 CSV，10/11/11/11）",
+        "2_Data/Real_Data/New_Design/Condition 1..4/（55 CSV，14/12/16/13）",
         "2_Data/Real_Data/EXP_data_combined.csv（87 人可用）"
       ],
       "defects": [
-        "43/55，剩 12 人",
-        "新规则主分析层 22 人；四组均分 5-6 人/组，仍低于 MIN_N_HIER=10",
-        "43 份 CSV 中 41 人过 stage8 入库校验，2 人落在剔除线（1-5、4-3）"
+        "总量 55 达标，但主分析 29（8/6/8/7）四组均 < MIN_N_HIER=10",
+        "G2 最弱：采 12 / 主分析 6",
+        "53 人过 stage8 入库校验；硬阈值剔除 G3_S1、G4_S3"
       ],
-      "evidence": "2026-11-16 清点（24,768 正式试次 / 26,528 行含练习 / md5 无重复）；2026-11-17 筛选规则"
+      "evidence": "2026-11-29 清点（31,680 正式试次 / 33,848 行含练习 / md5 无重复）；intake.py L236-L237（7d33cb7）"
     },
     {
       "stage": 3,
       "name": "预处理/入库",
       "status": "半通",
-      "config": "read_formal_data.py / intake.py / qc_batch2.py / verify_thesis_tables.py / locv_design_holdout.py；筛选按被试自身 W=1800 块参照（<10/10-35/>35%）",
+      "config": "read_formal_data.py / intake.py / qc_batch2.py / verify_thesis_tables.py / locv_design_holdout.py；筛选＝事前硬阈值（intake.py L236-L237）+ 自身 W=1800 参照（<10/10-35/>35%）",
       "artifacts": [
         "2_Data/Real_Data/New_Design/_pipeline/intake_report.md",
         "_pipeline/stage6_report.md",
+        "4_Reports/筛查_New_Design_20261024.md",
         "5_Reference/03_论文写作/核验_第二批数据体检_20261108.md"
       ],
       "defects": [
@@ -146,44 +166,48 @@
         "抢按型被试规则抓不到（cond3/被试1：遗漏 2.8%、已答正确 0.520）",
         "新规则的正文数据质量节未写；formal 重跑仍用旧口径输出"
       ],
-      "evidence": "43/43 结构一致性通过；2026-11-17 筛选结果 22/19/2（旧统一阈值 6/26/11 已作废）；核验报告 §〇/§三/§四"
+      "evidence": "55/55 结构一致性通过（25 列、576 正式试次、无重复）；2026-11-29 口径 29/23/3（30/23/2 为仅遗漏率敏感性；6/26/11 作废）"
     },
     {
       "stage": 4,
       "name": "拟合",
       "status": "半通",
-      "config": "quick: n_em=3/n_draws=12/n_x=21/n_ppc=1；formal 未跑（12/50/81/10）",
+      "config": "stage8_w22：22 人（5/6/5/6），2026-11-17 跑完 8/8，24,716.9 s ≈ 6 h 52 min；formal 档未跑（12/50/81/10，预估 210 h，程序自告警不可行）",
       "artifacts": [
-        "2_Data/Real_Data/New_Design/_pipeline/stage8_d123/",
+        "2_Data/Real_Data/New_Design/_pipeline/stage8_w22/",
+        "2_Data/Real_Data/New_Design/_pipeline/stage8_d123/（10 月批 quick）",
         "1_Code/DDM_Core/twophase.py、hier.py、wfpt.py",
         "1_Code/Experiment/stage8_run.py、run_pipeline.py"
       ],
       "defects": [
-        "quick 档自述不用于论文定量",
+        "M-T1 在 G1/G2/G4 非正定（n_flipped 1–2）⇒ σ 与 ELPD 不可引，仅 G1 可引（β_S +0.238，t≈2.0）",
+        "M-T3 四组 Hessian 全正定、参数可报；Δz_S 四组全正",
+        "formal 210 h 不可行（超参数 Hessian 占 11,288 min / 78%），待定策略",
         "g1/g2 无模型级 JSON",
         "mapping.py:105 beta_P 固定 1.50",
         "manuscript.py:193 组号当 P",
         "M-T2 无似然（ramp.py 只造数据）"
       ],
-      "evidence": "Stage8_真实数据二轮_20261026.md 第 4/24 行；stage8_d123/stage8_report.md"
+      "evidence": "stage8_w22 运行记录（8/8、24,716.9 s、22 人 5/6/5/6）；Stage8_真实数据二轮_20261026.md 第 4/24 行；stage8_d123/stage8_report.md"
     },
     {
       "stage": 5,
       "name": "诊断",
       "status": "半通",
-      "config": "quick 输出上的完整诊断（rho / Hessian / PPC / health）",
+      "config": "stage8_w22 输出上的诊断（Hessian / PPC / health）；rho 另有 17 人 quick 诊断",
       "artifacts": [
+        "2_Data/Real_Data/New_Design/_pipeline/stage8_w22/",
         "Stage8_真实数据二轮_20261026.md",
         "1_Code/DDM_Core/stage8_health.py",
         "_scratch/check_rho_power.py"
       ],
       "defects": [
-        "rho 四组 Hessian 非正定，SE 1.40-21.45，不可估",
-        "M-T1 四组 n_flipped=1，ELPD/ΔELPD/p_loo 不可引用",
+        "M-T3 四组 Hessian 全正定、参数可报；Δz_S 四组全正",
+        "M-T1 在 G1/G2/G4 非正定（n_flipped 1–2）⇒ σ 与 ELPD 不可引，仅 G1 可引（β_S +0.238，t≈2.0）",
         "PPC：RT 过散 1.7-2.2 倍、正确率高估 4-5pt",
-        "M-T3 四组干净（k_max=0，p_loo/n_obs<=0.00173）"
+        "rho 在 17 人 quick 下四组 Hessian 非正定（SE 1.40-21.45），22 人未单列 rho 诊断"
       ],
-      "evidence": "Stage8_真实数据二轮_20261026.md §二/§三"
+      "evidence": "stage8_w22 运行记录；Stage8_真实数据二轮_20261026.md §二/§三（17 人 quick 历史）"
     },
     {
       "stage": 6,
@@ -241,12 +265,12 @@
   "milestones": [
     { "id": "M1", "name": "设计空间定稿（P/T/W 三轴）", "status": "已完成", "progress": 100, "evidence": "正式采集_候选设计_v2_定稿.md；_v51_正文.md §3.2", "planned": "2026-10（已过）" },
     { "id": "M2", "name": "首批 88 人数据入库与清洗", "status": "已完成", "progress": 100, "evidence": "EXP_data_combined.csv 87 人/45,240 试次；verify_thesis_tables.py", "planned": "2026-10-24（已过）" },
-    { "id": "M3", "name": "第二批采集至 55 人", "status": "进行中", "progress": 78, "evidence": "Condition 1..4 共 43 CSV（10/11/11/11，11-16 清点）；43/55=78.2%（旧快照 34/55=61.8% 保留于 collection.legacy_snapshot）", "planned": "2026-12 中旬" },
-    { "id": "M4", "name": "筛查口径定稿", "status": "进行中", "progress": 75, "evidence": "11-17 规则已落地：以被试自身 W=1800 块作参照，三段阈值 <10/10-35/>35%，结果 22 主分析 / 19 敏感性 / 2 剔除（1-5、4-3）；代码已改、22 人输入已生成、quick 重跑在跑；余正文数据质量节与论文口径改写", "planned": "2026-11 下旬" },
+    { "id": "M3", "name": "第二批采集至 55 人", "status": "已完成", "progress": 100, "evidence": "55 份 CSV（14/12/16/13，11-29 清点），31,680 正式试次；总量达标，但主分析 29（8/6/8/7）四组仍 < 10", "planned": "2026-11-29（已过）" },
+    { "id": "M4", "name": "筛查口径定稿", "status": "已完成", "progress": 100, "evidence": "2026-11-29 定稿：事前硬阈值（intake.py L236-L237，7d33cb7）+ 自身 W=1800 参照三段；主分析 29（8/6/8/7）/ 敏感性 23 / 剔除 3（G1_S5、G3_S1、G4_S3）；30（8/6/9/7）为仅遗漏率敏感性；逐行剔只删行不作废被试；正文数据质量节与论文口径改写归入 M14", "planned": "2026-11-29（已过）" },
     { "id": "M5", "name": "Stage8 quick 流程跑通（17 人）", "status": "已完成", "progress": 100, "evidence": "stage8_d123/stage8_results.json + stage8_report.md；pipeline_report.md", "planned": "2026-10-26（已过）" },
-    { "id": "M6", "name": "Stage8 formal 重跑", "status": "未开始", "progress": 0, "evidence": "PROFILES.formal 未执行；stage8_d123 为 quick 3/12/21", "planned": "2026-12 上旬" },
+    { "id": "M6", "name": "Stage8 formal 重跑", "status": "不可行待定", "progress": 0, "evidence": "formal 档预估 210 h（超参数 Hessian 占 11,288 min / 78%），程序自告警不可行；待定策略（降档 / 减参 / 换算法）", "planned": "待定" },
     { "id": "M7", "name": "M-T1 诊断转正（n_flipped=0）", "status": "未开始", "progress": 0, "evidence": "四组 M-T1 n_flipped 全=1", "planned": "2026-12 上旬" },
-    { "id": "M8", "name": "M-T3 参数估计可引", "status": "进行中", "progress": 50, "evidence": "quick 四组干净；formal 未跑", "planned": "2026-12 上旬" },
+    { "id": "M8", "name": "M-T3 参数估计可引", "status": "已完成", "progress": 100, "evidence": "stage8_w22（22 人 5/6/5/6，8/8，24,716.9 s ≈ 6 h 52 min）：M-T3 四组 Hessian 全正定、参数可报；M-T1 仅 G1 可引（G1/G2/G4 非正定，n_flipped 1–2）", "planned": "2026-11-17（已过）" },
     { "id": "M9", "name": "模型比较谱系判决", "status": "已完成", "progress": 100, "evidence": "GP 0/40、形状族 8.8ms<2SE、M-T1/M-T3 不可引用", "planned": "2026-11-07（已过）" },
     { "id": "M10", "name": "研究四行为层匹配专属性", "status": "已完成", "progress": 100, "evidence": "ΔRT +59.3 t=5.59；ΔACC +14.4 t=4.21；17/17 同向", "planned": "2026-10（已过）" },
     { "id": "M11", "name": "研究五跨研究基准重算", "status": "已完成", "progress": 100, "evidence": "87 可用/8,634 单元；71 个可算 ΔRT；中位 75.9ms", "planned": "2026-10（已过）" },
@@ -262,26 +286,26 @@
     {
       "id": "P0-1",
       "tier": "P0",
-      "task": "采集补齐至 55 人（现 43，剩 12），并满足每组 >= MIN_N_HIER=10",
+      "task": "采集补齐至 55 人（已收 55），并满足每组 >= MIN_N_HIER=10",
       "why": "组层可估经验下限是每组 10 人；55 是 D130 硬上限",
-      "depends_on": ["被试招募/排期", "P0-2 筛查口径收尾"],
+      "depends_on": ["被试招募/排期", "P0-2 筛查口径"],
       "person_days": [2, 3],
-      "calendar": "3-6 周",
+      "calendar": "已结束",
       "can_parallel": false,
-      "risk": "高：43 人主分析层 22 人，四组均分 5-6 人/组，仍不足每组 10 人",
-      "status": "进行中：43/55（78%），11-16 清点 G1 10 / G2 11 / G3 11 / G4 11，剩 12 人"
+      "risk": "高：总量 55 达标，但主分析 29（8/6/8/7）四组均不足 10；G2 最弱（采 12 / 主分析 6）",
+      "status": "已结束：55/55（14/12/16/13）。总量达标但每组主分析未达 10，是否补收待定"
     },
     {
       "id": "P0-2",
       "tier": "P0",
-      "task": "筛查口径收尾：规则已落地（被试自身 W=1800 块参照，<10/10-35/>35%），余正文数据质量节 + 论文口径改写",
-      "why": "旧统一阈值下主分析层只剩 5 人；新规则给出 22 人，但正文与 formal 输出仍是旧口径",
-      "depends_on": ["2026-11-17 筛选结果 22/19/2", "导师拍板"],
+      "task": "筛查口径收尾：已定稿（事前硬阈值 + 自身 W=1800 参照），余正文数据质量节 + 论文口径改写",
+      "why": "旧统一阈值下主分析层只剩 5 人；定稿口径给出 29（8/6/8/7），但正文与 formal 输出仍是旧口径",
+      "depends_on": ["2026-11-29 口径 29/23/3", "导师拍板"],
       "person_days": [1, 2],
-      "calendar": "可与采集并行",
+      "calendar": "可与写作并行",
       "can_parallel": true,
-      "risk": "中：规则已定、代码已改、22 人输入已生成；formal 未重跑、正文未改写，结论仍可能连锁变",
-      "status": "进行中：已落地并产出 22 人输入，quick 重跑在跑；formal 重跑与论文口径改写未做"
+      "risk": "中：口径已定、代码已改；formal 未重跑、正文未改写，结论仍可能连锁变",
+      "status": "口径已结束：29（8/6/8/7），30 为仅遗漏率敏感性；余正文与 formal 口径改写（归 M14）"
     },
     {
       "id": "P0-3",

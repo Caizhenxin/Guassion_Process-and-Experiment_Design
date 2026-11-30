@@ -32,7 +32,7 @@
   <rect x="0" y="0" width="1720" height="1120" fill="#ffffff"/>
 
   <text class="t-title" x="60" y="46">研究流程图：Ω → θ → 行为，四道关口与三个判据</text>
-  <text class="t-sub" x="60" y="74">三问：估得出参数吗？读得出心理过程吗？不同研究可比吗？数字转引自《研究方法学主线_总纲_v1》、假设对照 v1、论文 v5.1 正文。</text>
+  <text class="t-sub" x="60" y="74">C1 可估：ρ 与 d_ref 共线、β_P 需 164 人　｜　C2 可读：Δz_S 四组全正、β_S 仅 P=0 站得住　｜　C3 可比：只作描述性并置。数字引自《研究方法学主线_总纲_v1》、假设对照 v1、v5.1 正文。</text>
 
   <!-- ============ 主链 ============ -->
   <g data-node="omega">
@@ -59,11 +59,11 @@
 
   <g data-node="behavior">
     <rect x="870" y="100" width="350" height="126" rx="8" fill="#eef4f9" stroke="#9fb8cc" stroke-width="1.4"/>
-    <text class="box-title" x="886" y="128">行为（17 人 × 576 试次）</text>
+    <text class="box-title" x="886" y="128">行为（采集 55 人 × 576 试次）</text>
     <text class="body-s" x="886" y="152">RT：仅正确且已反应，修剪 150–3000 ms</text>
     <text class="body-s" x="886" y="171">Choice：匹配 / 非匹配</text>
     <text class="body-s" x="886" y="190">ACC；遗漏（deadline 事件）</text>
-    <text class="body-s" x="886" y="209">有效 7,144；非响应 2,648（27%）</text>
+    <text class="body-s" x="886" y="209">主分析 29（8/6/8/7）；30 为仅遗漏率敏感性</text>
   </g>
 
   <rect x="60" y="240" width="1220" height="38" rx="6" fill="#f8fafc" stroke="#dbe5ee"/>
@@ -87,7 +87,7 @@
     <text class="study-sub" x="240" y="376" text-anchor="middle">88/87 人</text>
   </g>
   <text class="label" x="300" y="316">把守什么</text>
-  <text class="body" x="300" y="340">P：四固定水平，被试间；每组 4–5 人 &lt; MIN_N_HIER=10</text>
+  <text class="body" x="300" y="340">P：四固定水平，被试间；主分析 29（8/6/8/7）&lt; MIN_N_HIER=10</text>
   <text class="body" x="300" y="360">T：四档被试内，P(RT&lt;T)=0.0000</text>
   <text class="body" x="300" y="380">W：三档 block；旧数据 300–1500 ms</text>
   <line x1="826" y1="302" x2="826" y2="386" stroke="#dbe5ee"/>
@@ -141,14 +141,14 @@
     <text class="study-sub" x="331" y="600" text-anchor="middle">匹配</text>
   </g>
   <text class="label" x="392" y="540">把守什么</text>
-  <text class="body" x="392" y="564">LOCV 四候选；GP 恢复；形状族 2 SE</text>
-  <text class="body" x="392" y="584">ρ 的 Hessian/SE；W0 vs W1 比较</text>
-  <text class="body" x="392" y="604">M-T1 四组诊断；两通道真值校准</text>
+  <text class="body" x="392" y="564">谱系：GP × → 形状族 ×（不可裁定）→ lin ✓ 采用</text>
+  <text class="body" x="392" y="584">→ M-T1 / M-T3（嵌套检验）；M-T2 仅论证支线（无似然）</text>
+  <text class="body" x="392" y="604">ρ 的 Hessian/SE；W0 vs W1 仅支线比较；exp 形状未采用</text>
   <line x1="826" y1="526" x2="826" y2="610" stroke="#dbe5ee"/>
   <text class="status-mid" x="840" y="540">部分否证</text>
   <text class="body-s" x="840" y="562">1.232 &gt; 1.135；恢复 0/40；8.8 &lt; 16 ms</text>
-  <text class="body-s" x="840" y="582">ρ：n_flipped 全=1、SE 1.40–21.45</text>
-  <text class="body-s" x="840" y="602">Δz_S 四组全正；β_S 组间反号</text>
+  <text class="body-s" x="840" y="582">M-T1：G1/G2/G4 非正定；M-T3 四组正定</text>
+  <text class="body-s" x="840" y="602">Δz_S 四组全正；β_S 仅 G1 站得住（+0.238）</text>
 
   <!-- 关口 4 -->
   <g data-node="gate4">
@@ -185,7 +185,7 @@
     <text class="box-title" x="76" y="796">判据一：可估</text>
     <text class="body-s" x="76" y="820">CRLB 到 10%：β_T 41、β_S 51、Δa 658、</text>
     <text class="body-s" x="76" y="839">β_ST 2248 人/组（重跑：52 / 661 / 2281）</text>
-    <text class="body-s" x="76" y="858">本设计 4–5 人/组 ⇒ 多数参数不可估</text>
+    <text class="body-s" x="76" y="858">主分析 29（8/6/8/7）⇒ 多数参数不可估</text>
   </g>
   <line x1="440" y1="820" x2="468" y2="820" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#arrow)"/>
 
@@ -193,7 +193,7 @@
     <rect x="470" y="768" width="380" height="104" rx="8" fill="#eef7f2" stroke="#9cc4ae" stroke-width="1.3"/>
     <text class="box-title" x="486" y="796">判据二：可读</text>
     <text class="body-s" x="486" y="820">Δz_S 相对 SE 12.5% → 可读方向</text>
-    <text class="body-s" x="486" y="839">β_S 点估计反号，但无判定力 → 不可读</text>
+    <text class="body-s" x="486" y="839">β_S 仅 G1 站得住，其余贴 0/弱负 → 不可读</text>
     <text class="body-s" x="486" y="858">ρ 不可估 ⇒ 只能写「不可裁定」</text>
   </g>
   <line x1="850" y1="820" x2="878" y2="820" stroke="#5c6b78" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -210,7 +210,7 @@
   <g data-node="pred">
     <rect x="60" y="888" width="1200" height="60" rx="8" fill="#fdfbf5" stroke="#c8a866" stroke-dasharray="6 4"/>
     <text class="box-title" x="76" y="912" font-size="14">预测（不属判据，只作边界）</text>
-    <text class="body-s" x="76" y="934">LOCV v_self r=−.10、SPE_v r=−.36；PPC 相对离散度差 1.7–2.2 倍；BO ΔA 0.1003 &gt; 判据带 0.0211；无真正留出设计点</text>
+    <text class="body-s" x="76" y="934">GP 恢复 0/40；LOCV v_self r=−.10、SPE_v r=−.36；PPC 相对离散度差 1.7–2.2 倍；BO ΔA 0.1003 &gt; 判据带 0.0211；无真正留出设计点</text>
   </g>
 
   <!-- ============ 右栏 ============ -->
@@ -232,7 +232,7 @@
   <g data-node="f3">
     <rect x="1306" y="280" width="338" height="56" rx="6" fill="#fbf0f0" stroke="#d9b0b0"/>
     <text class="body-s" x="1318" y="300" font-weight="700">两阶段 ρ</text>
-    <text class="body-s" x="1318" y="320">四组 Hessian 非正定；SE 1.40–21.45</text>
+    <text class="body-s" x="1318" y="320">ρ 与 d_ref 共线；四组 Hessian 非正定</text>
   </g>
 
   <text class="label" x="1306" y="358">未闭合（5 处）</text>
@@ -284,6 +284,10 @@
   <text class="note" x="1306" y="892">未检验：H1–H3、H4a、H4c、H4d、H5、H6</text>
   <text class="note" x="1306" y="912">不支持：R3–R10、R11b、R13、R14、R16</text>
   <text class="note" x="1306" y="932">H4a 记未检验：CRLB 51 人/组，反号无反证力</text>
+
+  <!-- ============ 关键路径 ============ -->
+  <rect x="60" y="942" width="1600" height="24" rx="5" fill="#eef4f9" stroke="#9fb8cc"/>
+  <text class="note" x="72" y="958">关键路径：0 → 1 → 6 → 7 → 8 → 9b　｜　Stage 2–5 为模拟线，可与 1/6 并行、须在 7 前完成　｜　9a 设计空间优化已降级为边界讨论，不在路径上</text>
 
   <!-- ============ 图例与出处 ============ -->
   <line x1="60" y1="972" x2="1660" y2="972" stroke="#e3ebf2"/>

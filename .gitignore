@@ -6,14 +6,24 @@
 /1_Code/Python_for_Check/ddm_stim_coding
 __pycache__/
 
-# Manim 动画环境与渲染中间产物
+# 本地虚拟环境与渲染中间产物
+/.venv/
 /.venv-manim/
+/.uploads/
+/.trae-html-share-packages/
 /1_Code/Animation_Manim/media/
-/.ipynb_checkpoints
 /.trae
 /_scratch
+/_stage8_demo/
+/_stage8_out/
+/_qa_render_*/
+/_交接/
+/archive/
 /4_Reports/Reference
 /.archify
+*.pyc
+*.log
+.ipynb_checkpoints/
 
 # 流水线重型产物（可重跑生成；数据本身仍在版本库里）
 /2_Data/Real_Data/_SYNTHETIC_DEMO_v1/_stage8_out/
@@ -22,7 +32,7 @@ __pycache__/
 /2_Data/Real_Data/*/_pipeline/
 /2_Data/Real_Data/*/_stage8_out/
 
-# ���ؽ�ͼ/�������ʱĿ¼
+# 本地检查图与批量导出临时目录
 1_Code/DDM_Core/_scratch/_edgeprof/
 1_Code/DDM_Core/_scratch/_*.png
 1_Code/DDM_Core/_scratch/_*.pdf

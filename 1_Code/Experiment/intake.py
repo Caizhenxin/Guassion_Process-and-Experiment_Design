@@ -7,7 +7,7 @@
 
 1. **技术层**（Stage 1 六项）：`check_stage1_acceptance.py` —— 帧量化、6-B/6-C/6-D；
 2. **结构层**（Stage 7 逐被试 G2–G9）：`qc_group.py` 的 `subject_metrics` + `classify`
-   —— 576 正式试次、练习段 = `max(4, P)`、每格 48、P 值、帧长；
+   —— 576 正式试次、练习段 = `P`（D120；P=0 即零练习）、每格 48、P 值、帧长；
 3. **一致层**：`read_formal_data.py` 的 `validate()` —— 25 列、`matchKey`、`P` 与组别。
 
 三件事各判各的，最容易出事的地方恰好是**合并那一步**：D93 的「练习段 0 试次」和 D94 的
@@ -19,7 +19,7 @@
 | 层 | 硬失败（不计入） | 软失败（待复核） |
 |---|---|---|
 | 技术 | 六项强制项任一 FAIL | 信息项 FAIL |
-| 结构 | `classify` = EXCLUDE；练习段行数 ≠ `max(4, P)` | `classify` = REVIEW |
+| 结构 | `classify` = EXCLUDE；练习段行数 ≠ `P`（D120；P=0 时兼容老程序 4 行占位，只记信息项） | `classify` = REVIEW |
 | 结构补充 | 正式段 < 0.9 × 576（提前退出） | txt 去重丢弃 > 0 行（整场跑了两遍） |
 | 一致 | `validate()` 报错 | — |
 

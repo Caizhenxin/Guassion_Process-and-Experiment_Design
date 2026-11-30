@@ -60,18 +60,28 @@ def c1_real_session(tmp: Path) -> None:
     if not REAL_CSV.exists():
         check("C1 真实场次", False, f"缺样本 {REAL_CSV}")
         return
+    # CSV 与 txt 是一对 fixture：只查 CSV 会在 copy2(txt) 处抛异常，
+    # 而那时还没调用过 check() ⇒ 整套自测零输出、只剩退出码 1（2026-11-27 踩过）。
+    txt = REAL_CSV.with_name("exp_group1_subject1.txt")
+    if not txt.exists():
+        check("C1 真实场次", False, f"缺配套样本 {txt.name}（CSV 与 txt 须成对）")
+        return
     d = tmp / "c1"
     d.mkdir()
     shutil.copy2(REAL_CSV, d / REAL_CSV.name)
-    txt = REAL_CSV.with_name("exp_group1_subject1.txt")
     shutil.copy2(txt, d / txt.name)
 
     r = intake.audit_one(1, 1, d / REAL_CSV.name, d / txt.name)
     hard = " ".join(r["hard"])
     soft = " ".join(r["soft"])
-    check("C1 真实场次判 EXCLUDE", r["verdict"] == "EXCLUDE",
+    # D120 之后练习段行数 = P：组 1（P=0）零练习是**合规**，不再进硬项。
+    # 因此这一场的期望从「EXCLUDE」改为「硬项为空 + 靠软项停在 REVIEW」——
+    # 它仍然必须被标出来，不能被静默判 KEEP。
+    check("C1 硬项为空（D120：P=0 零练习不算缺陷）", not r["hard"], hard[:80] or "hard=[]")
+    check("C1 判 REVIEW（软项卡住，不静默 KEEP）", r["verdict"] == "REVIEW",
           f"verdict={r['verdict']}")
-    check("C1 抓到练习段 0 行", "练习段 0 行" in hard, hard[:80])
+    check("C1 练习段 0 行进结构指标", r["rec"]["n_practice"] == 0,
+          f"n_practice={r['rec']['n_practice']}")
     check("C1 抓到整场跑两遍", "去重丢弃 576 行" in soft, soft[:80])
     rec = r["rec"]
     check("C1 结构与既有工具一致",

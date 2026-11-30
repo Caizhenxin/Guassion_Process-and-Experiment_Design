@@ -19,6 +19,27 @@
   --part:#58a6ff;
   --none:#8b949e;
   --pending:#c297ff;
+  --thead:rgba(255,255,255,.02);
+  --fxbg:#0f151c;
+  --figbg:#ffffff;
+}
+html[data-theme="light"]{
+  --bg:#f6f8fa;
+  --panel:#ffffff;
+  --panel2:#eef2f6;
+  --line:#d5dde5;
+  --text:#1f2a33;
+  --muted:#52606d;
+  --faint:#7b8794;
+  --ok:#1a7f37;
+  --warn:#9a6700;
+  --bad:#cf222e;
+  --part:#0969da;
+  --none:#57606a;
+  --pending:#8250df;
+  --thead:rgba(0,0,0,.03);
+  --fxbg:#f6f8fa;
+  --figbg:#ffffff;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -41,6 +62,12 @@ a{color:var(--part)}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}
 .top h1{font-size:28px;letter-spacing:.3px}
 .top .sub{color:var(--muted);font-size:16px;margin-top:6px}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.themebtn{
+  cursor:pointer;font:inherit;font-size:15px;padding:6px 16px;border-radius:999px;
+  color:var(--text);background:var(--panel);border:1px solid var(--line);
+}
+.themebtn:hover{border-color:var(--part);color:var(--part)}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
 .tabs label{
   cursor:pointer;padding:12px 22px;font-size:18px;color:var(--muted);
@@ -92,7 +119,7 @@ a{color:var(--part)}
 }
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-word}
-th{color:var(--muted);font-weight:600;background:rgba(255,255,255,.02)}
+th{color:var(--muted);font-weight:600;background:var(--thead)}
 tr:last-child td{border-bottom:none}
 
 /* ---------- page1 ---------- */
@@ -142,7 +169,18 @@ tr:last-child td{border-bottom:none}
 .pend3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pend3 h5{margin:0 0 6px;font-size:17px;color:var(--pending)}
 .pend3 p{margin:0;font-size:16px;color:var(--text)}
-.figban{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:18px}
+.claims{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.claim{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.claim .cid{display:inline-block;font-size:14px;font-weight:700;color:var(--part);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.claim p{margin:0;font-size:16.5px;line-height:1.65}
+.formulas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fml{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fml .fx{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:16px;line-height:1.6;background:var(--fxbg);color:var(--text);overflow-wrap:anywhere}
+.fml dl{margin:0;font-size:15.5px;color:var(--muted)}
+.fml dl div{display:grid;grid-template-columns:60px 1fr;gap:8px;margin-bottom:4px}
+.fml dt{font-weight:600;color:var(--text)}
+.fml dd{margin:0}
+.figban{background:var(--figbg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:18px}
 .figban img{display:block;width:100%;height:auto}
 .figcap{color:var(--muted);font-size:16px;margin-top:10px}
 /* ---------- page2 ---------- */
@@ -214,15 +252,18 @@ details.mod table.gp .mono{white-space:normal;word-break:break-word;font-size:14
 .chip{font-size:16px;border:1px solid var(--line);border-radius:6px;padding:2px 10px;color:var(--muted)}
 footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:16px}
 @media (max-width:1100px){
-  .grid2,.qgrid,.grid4,.crit,.pend3{grid-template-columns:1fr 1fr}
+  .grid2,.qgrid,.grid4,.crit,.pend3,.claims,.formulas{grid-template-columns:1fr 1fr}
   .ms{grid-template-columns:1fr 1fr}
   .progwrap{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .grid2,.qgrid,.grid4,.crit,.pend3,.ms{grid-template-columns:1fr}
+  .grid2,.qgrid,.grid4,.crit,.pend3,.ms,.claims,.formulas{grid-template-columns:1fr}
   .stage{grid-template-columns:110px 70px 1fr 56px}
 }
 </style>
+<script>
+try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -236,7 +277,10 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     <h1>Guassion Process Experiment Design</h1>
     <div class="sub">项目管理页 · 三标签 · 数据截至 2026-11-17（采集 11-16 清点） · 投屏版</div>
   </div>
-  <div class="note">数字均搬自 <span class="mono">6_Workbench/Overview/</span> 底稿，未新增、未换算、未四舍五入</div>
+  <div class="topright">
+    <div class="note">数字均搬自 <span class="mono">6_Workbench/Overview/</span> 底稿，未新增、未换算、未四舍五入</div>
+    <button class="themebtn" id="themeBtn" type="button" aria-label="切换亮色或暗色主题">切到亮色</button>
+  </div>
 </div>
 
 <nav class="tabs">
@@ -250,17 +294,23 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
 <section id="p1" class="page">
   <div class="hero">
     <div class="k">页一 · 项目总览</div>
-    <h2>这套设计估得出参数吗？估出来的参数能读出心理过程吗？不同研究算出的数能放在一起比吗？</h2>
-    <p class="note" style="margin-top:12px">三个判据：<b>可估</b> / <b>可读</b> / <b>可比</b>。可估＝参数有没有被数据约束住；可读＝估出来的数能不能读成一个心理过程；可比＝不同研究的数能不能放在同一把尺子上。</p>
+    <h2>研究对象是设计空间 Ω(P,T,W)：在本次少数固定采样点上，它能估出什么、能读成什么、能与谁比较。</h2>
+    <p class="note" style="margin-top:10px">设计空间是一套逻辑；P 的 0/8/32/120、T 的 33.3–250 ms、W 的 800–1800 ms 只是它里面被实际采到的点，不是设计空间本身。</p>
+    <div class="claims">
+      <div class="claim"><span class="cid">C1 可估</span><p>在设计空间 Ω(P,T,W) 的本次采样点上，DDM 参数并非全部可估：ρ 与 d_ref 共线而不可估，β_P 需要 164 人才能到可用精度，只有一部分参数能被识别并估到有限精度。</p></div>
+      <div class="claim"><span class="cid">C2 可读</span><p>在估得出的参数里，起点偏移 Δz_S 四组全正；漂移优势 β_S 只在 P=0 组站得住（+0.238，t≈2.0），其余组贴近 0 或弱负——参数层的机制读数只到方向。</p></div>
+      <div class="claim"><span class="cid">C3 可比</span><p>本项目读数与跨研究分布只能作描述性并置：ΔRT +33 ms 落在第 18.3 百分位、ΔACC +0.067 落在第 46.5 百分位，不构成显著性检验，也不构成外部效度。</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">这里的「可估」指：在 P/T/W 这几个采样点上，该参数能否被这个设计<b>识别出来、估到有限精度、且不与别的参数共线</b>；它<b>不等于</b>「模型能否拟合数据」。拟合好坏属于生成方向（PPC），已降为边界讨论。</p>
     <p class="note">预测检验放在最后一章，作为边界讨论。</p>
-    <p class="note">论文定位：方法论研究——交付的是这套设计的可估 / 可读 / 可比边界，不是参数预测器。</p>
+    <p class="note">论文定位：方法论研究——交付的是设计空间在本次采样上的可估 / 可读 / 可比边界，不是 Ω→θ 的参数预测器。</p>
   </div>
 
   <div class="grid2">
     <div class="card">
       <h3 style="font-size:20px;margin-bottom:10px">总问题</h3>
-      <p style="font-size:19px">在给定的实验设计空间 Ω(P,T,W) 与给定的测量口径下，自我优势效应（SPE）能估出什么、能读成什么、能与谁比较？</p>
-      <p class="note" style="margin-top:12px">三个限定：Ω 原则上连续，但受经费与现实约束只能取少数固定点；主链只主张推断方向（行为→θ）与设计方向（这几个固定点能否恢复连续的设计—参数关系）；生成方向只作 PPC。判据顺序为 可估 → 可读 → 可比。</p>
+      <p style="font-size:19px"><b>问的是什么</b>：在设计空间 Ω(P,T,W) 里，哪些参数能被本次采样估出来、估出来的数能读成什么心理过程、这些读数能与谁比较。</p>
+      <p class="note" style="margin-top:12px"><b>答的边界</b>：Ω 原则上连续，本次只在少数固定点上采样（P 4 档、T 4 档、W 3 档），因此证据只到这些点的局部邻域——不把稀疏点插成整体曲面、梯度线或连续映射，也不整体外推；主链只主张推断（行为→θ）与设计（这些点能否恢复设计—参数关系），生成（θ→行为）只作 PPC 且未通过。</p>
       <p class="note">26 行假设：支持 6、不支持 12、未检验 8。</p>
     </div>
     <div class="card">
@@ -287,7 +337,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
     <div class="q">
       <div><span class="id">Q3</span> <span class="layer">模型层 · 研究三 + 研究四</span></div>
-      <p>给定 17 人 × 576 试次，Ω→θ 的映射能支撑多复杂的模型？</p>
+      <p>给定 29 人 × 576 试次（8/6/8/7），Ω→θ 的映射能支撑多复杂的模型？</p>
       <div class="deps">依赖：Q1。被依赖：Q4</div>
     </div>
     <div class="q">
@@ -323,12 +373,81 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
   </div>
 
+  <h3 class="sec">Ω → θ 映射的数学总览（以代码实现为准）</h3>
+  <p class="note" style="margin-top:-4px">取自 <span class="mono">1_Code/DDM_Core/mapping.py</span>（lin 采用版）与 <span class="mono">twophase.py</span>，不是学姐论文那版。现代码是<b>加性 + 参考点锚定</b>；旧稿的乘法 <span class="mono">v_P × v_T × (1+α)</span> 与 <span class="mono">3·v_P·v_T</span> 缩放已废弃（<span class="mono">mapping.py</span> 文件头 L34–37 记录其产生不了负漂移、且 α 与 v_P 混叠）。渲染用 HTML + Unicode 上下标、外套 CSS 边框等效 <span class="mono">\boxed</span>；不用 MathML/MathJax——单文件零外链，且 Chromium 的 MathML 对嵌套上下标与间距支持不一致，HTML 上下标在 Edge 中确定可渲染。</p>
+  <div class="formulas">
+    <div class="fml">
+      <div class="fx">f<sub>P</sub>(P) = 1 − e<sup>−P/τ<sub>P</sub></sup>　　Δf<sub>P</sub> = f<sub>P</sub>(P) − f<sub>P</sub>(P<sub>ref</sub>)</div>
+      <dl>
+        <div><dt>符号</dt><dd>τ<sub>P</sub> 练习时标（次）；P<sub>ref</sub> = 30 为域内锚点，不是外推截距</dd></div>
+        <div><dt>驱动</dt><dd>漂移幅度 d 的练习分量（β<sub>P</sub>）</dd></div>
+        <div><dt>代码</dt><dd>mapping.py · f_P() L171–173；drift_magnitude() L187</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">Q<sub>T</sub>(X; τ) = 1 − e<sup>−X/τ</sup>　　ΔQ<sub>T</sub> = Q<sub>T</sub>(T) − Q<sub>T</sub>(T<sub>ref</sub>)　｜　lin: ΔT = T − T<sub>ref</sub></div>
+      <dl>
+        <div><dt>符号</dt><dd>τ<sub>T</sub> 时间时标（秒）；lin 形状无 τ，斜率直接是 β<sub>T</sub></dd></div>
+        <div><dt>驱动</dt><dd>d 的呈现时长分量（β<sub>T</sub>、β<sub>ST</sub>）</dd></div>
+        <div><dt>代码</dt><dd>mapping.py · Q_T() L176–178；drift_magnitude() L188–194</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">d = d<sub>ref</sub> + β<sub>P</sub>·Δf<sub>P</sub> + β<sub>T</sub>·ΔQ<sub>T</sub> + I<sub>self</sub>·(β<sub>S</sub> + β<sub>SP</sub>·Δf<sub>P</sub> + β<sub>ST</sub>·ΔQ<sub>T</sub>)　；　d ≥ 1e−6</div>
+      <dl>
+        <div><dt>符号</dt><dd>I<sub>self</sub> ∈ {0,1}；d<sub>ref</sub> 是 (P<sub>ref</sub>, T<sub>ref</sub>) 处的漂移幅度，不优化成外推截距</dd></div>
+        <div><dt>驱动</dt><dd>漂移幅度 d（恒正，最后做下限截断）</dd></div>
+        <div><dt>代码</dt><dd>mapping.py · drift_magnitude() L181–198</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">v = s·d　，　s = +1（matching，Match 为上边界）／ −1（nonmatching）</div>
+      <dl>
+        <div><dt>符号</dt><dd>s 由 is_match 决定；matching 的正确答案固定为 Match = 上边界</dd></div>
+        <div><dt>驱动</dt><dd>DDM 漂移 v（带符号）</dd></div>
+        <div><dt>代码</dt><dd>mapping.py · trial_params() L318–325</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">a(W) = a<sub>ref</sub> + Δa·ΔQ<sub>W</sub>（W1）　｜　a(W) = a<sub>ref</sub>（W0）　；　a ≥ 1e−3</div>
+      <dl>
+        <div><dt>符号</dt><dd>ΔQ<sub>W</sub> = Q<sub>T</sub>(W; τ<sub>a</sub>) − Q<sub>T</sub>(W<sub>ref</sub>; τ<sub>a</sub>)（exp）或 W − W<sub>ref</sub>（lin）；W<sub>ref</sub> = 1.20 s</dd></div>
+        <div><dt>驱动</dt><dd>边界间距 a</dd></div>
+        <div><dt>代码</dt><dd>mapping.py · boundary_a() L201–214</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">z = (z<sub>ratio</sub> + I<sub>self</sub>·dz<sub>S</sub>)·a　，　z<sub>ratio</sub> = 0.50</div>
+      <dl>
+        <div><dt>符号</dt><dd>dz<sub>S</sub> 自我起点相对偏移（以 a 为单位，界 ±0.45）；z<sub>ratio</sub> 固定 0.50 不估计</dd></div>
+        <div><dt>驱动</dt><dd>起点 z（判据通道）；dz<sub>S</sub> &gt; 0 ⇒ 自我起点更近上边界 ⇒ 更快做 Match</dd></div>
+        <div><dt>代码</dt><dd>mapping.py · trial_params() L321–325；MappingParams.dz_S L148</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">t<sub>0</sub> = 常数（被试自由参数，不由 P/T/W 映射）</div>
+      <dl>
+        <div><dt>符号</dt><dd>t<sub>0</sub> ∈ [0.05, 0.60] s，含掩蔽延迟</dd></div>
+        <div><dt>驱动</dt><dd>DDM 非决策时间 t<sub>0</sub></dd></div>
+        <div><dt>代码</dt><dd>mapping.py · MappingParams.t0 L127；trial_params() L326</dd></div>
+      </dl>
+    </div>
+    <div class="fml">
+      <div class="fx">d(t) = d<sub>stim</sub>（t ≤ T）　；　d(t) = ρ·d<sub>stim</sub>（t &gt; T），ρ ∈ [0, 3]</div>
+      <dl>
+        <div><dt>符号</dt><dd>ρ 是掩蔽后保留率；ρ = 1 退化为单阶段 M-T3。它不是 Ω→θ 的映射项，而是 M-T1 的模型参数</dd></div>
+        <div><dt>驱动</dt><dd>掩蔽后的漂移（两阶段似然）</dd></div>
+        <div><dt>代码</dt><dd>twophase.py · per_trial_loglik_step() L60–88；RHO 界 L22、L39</dd></div>
+      </dl>
+    </div>
+  </div>
+
   <h3 class="sec">研究流程图</h3>
   <figure style="margin:0">
     <a class="figban" href="01_研究逻辑/研究流程图.svg" target="_blank" style="display:block;text-decoration:none">
       <img src="01_研究逻辑/研究流程图.svg" alt="研究流程图：Ω→θ→行为，四道关口与三个判据">
     </a>
-    <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。点图可在浏览器中单独打开。</figcaption>
+    <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。图源是白底矢量图（SVG 自带 #ffffff 背板），暗色主题下保持白底以保证图内文字可读，不随主题反色。点图可在浏览器中单独打开。</figcaption>
   </figure>
   <h3 class="sec">研究假设 · 26 条分三层</h3>
 
@@ -376,11 +495,11 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     <table>
       <thead><tr><th>代表项</th><th>命题</th><th>判定</th><th>关键读数</th></tr></thead>
       <tbody>
-        <tr><td>H1</td><td>练习越多，证据积累越快（β_P &gt; 0，组间）</td><td><span class="pill bad">通路断</span></td><td>主分析 22 人摊到四组仅 5–6 人 &lt; MIN_N_HIER=10；β_P 固定 1.50 + 组号当 P（1–4）</td></tr>
-        <tr><td>H4a</td><td>自我 → 漂移（β_S &gt; 0）</td><td><span class="pill none">未检验</span></td><td>四组 +0.275 / +0.043 / −0.152 / −0.332 反号；CRLB 51 人/组，点估计无反证力</td></tr>
+        <tr><td>H1</td><td>练习越多，证据积累越快（β_P &gt; 0，组间）</td><td><span class="pill bad">通路断</span></td><td>主分析 29 人摊到四组 8/6/8/7（每组 &lt; 10）；β_P 固定 1.50 + 组号当 P（1–4）</td></tr>
+        <tr><td>H4a</td><td>自我 → 漂移（β_S &gt; 0）</td><td><span class="pill none">未检验</span></td><td>w22：仅 G1 站得住（+0.238，t≈2.0），G3/G4 贴 0 或弱负，符号格局 ++−−；CRLB 51 人/组，点估计无反证力</td></tr>
         <tr><td>H4c</td><td>自我 × 练习（β_SP ≠ 0）</td><td><span class="pill bad">结构不可分</span></td><td>P 为组水平 ⇒ Δf_P 在单被试内恒定，与 β_S 共线；Stage8 固定 0</td></tr>
         <tr><td>H4d</td><td>自我 × 呈现时长（β_ST）</td><td><span class="pill bad">判死</span></td><td>CRLB 2248 人/组（2026-10-24 重跑 2281）；SE/|θ| 0.872</td></tr>
-        <tr><td>H5</td><td>掩蔽截断证据积累（ρ &lt; 1）</td><td><span class="pill bad">不可估</span></td><td>四组超参 Hessian 全非正定；SE 1.40–21.45；oracle LRT 28.1 vs 自由 5.95</td></tr>
+        <tr><td>H5</td><td>掩蔽截断证据积累（ρ &lt; 1）</td><td><span class="pill bad">不可估</span></td><td>M-T1 在 G1/G2/G4 超参 Hessian 非正定（仅 G3 正定）；SE 1.40–21.45；oracle LRT 28.1 vs 自由 5.95</td></tr>
         <tr><td>H6</td><td>曲线饱和（τ_P、τ_T 有限正）</td><td><span class="pill none">未检验</span></td><td>τ_P 结构不可估（4 个 P 点）；τ_T 需 169 人/组且跨数据集反号</td></tr>
       </tbody>
     </table>
@@ -390,17 +509,18 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="card">
     <div class="progwrap">
       <div>
-        <div class="big">70<span>%</span></div>
-        <p class="note" style="margin-top:12px">8 环加权得分 69.6，取约 70%</p>
-        <p class="note">当前阶段：初稿已完成 + 采集 43/55 收尾中 + 新筛规则已落地 + formal 定量待重跑</p>
-        <p class="note">采集 43/55 = 78%；新筛规则以每人自身 W=1800 块为参照（&lt;10% / 10–35% / &gt;35%）：22 主分析 / 19 敏感性 / 2 剔除（1-5、4-3）；旧统一阈值 6/26/11 已作废</p>
-        <p class="note">22 人是<b>被试层</b>过 MIN_N_HIER=10；摊到 4 个条件上每组仅 5–6 人，<b>组层仍不足</b>。因此 β_S / Δz_S（被试内）可报，β_P（组间沿 P）仍不可估。</p>
+        <div class="big">74<span>%</span></div>
+        <p class="note" style="margin-top:12px">8 环加权：10×1.00 + 20×1.00 + 10×0.80 + 20×0.50 + 10×0.70 + 10×0.80 + 15×0.70 + 5×0.10 = <b>74.0</b>，取约 74%</p>
+        <p class="note">当前阶段：初稿已完成 + <b>采集 55/55 完成</b> + 筛选规则定稿 + <b>formal 一次未跑</b></p>
+        <p class="note">采集 <b>55/55 = 100%</b>（G1 14 / G2 12 / G3 16 / G4 13）；31,680 正式试次 / 33,848 行含练习；6 人各 1 行 `stimulus_dur_actual` 超帧按<b>记录层逐行删除</b>（各删 1 行、575/576、每格最少 11 试次），<b>55 份文件全部保留</b>。两个口径分开：<b>入库校验过 53/55</b>（G3_S1、G4_S3 触发硬阈值）；<b>分析分档 = 主分析 29（8/6/8/7）+ 敏感性 23 + 剔除 3（G1_S5、G3_S1、G4_S3）= 55</b>；30（含 G3_S1）只作「仅按遗漏率、不启用硬阈值」的敏感性口径。</p>
+        <p class="note">补收：55 → 77 还差约 <b>22</b>（G2 +8、G4 +6、G1 +4、G3 +4），瓶颈在 G2；`β_P` 按 CRLB 41 人/组、四组合计需 <b>164 人</b>，补到 77 也不够。</p>
+        <p class="note">29 人是<b>被试层</b>过 MIN_N_HIER=10；摊到 4 个条件上每组 8/6/8/7，<b>组层仍不足</b>。因此 β_S / Δz_S（被试内）可报，β_P（组间沿 P）仍不可估。</p>
         <p class="note">关键路径：0 → 1 → 6 → 7 → 8 → 9b；Stage 2–5 为模拟线，可与 1、6 并行且须在 7 前完成；9a 已降级为边界讨论，不在路径上。</p>
         <p class="note">每轮收工更新主计划 §0 状态、§5 决策记录、§6 进度表。</p>
       </div>
       <div>
         <div class="stage"><span class="nm">1 设计定稿</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-ok" style="width:100%"></div></div><span class="pc">100%</span></div>
-        <div class="stage"><span class="nm">2 采集</span><span class="wt">权重 20%</span><div class="track"><div class="fill f-warn" style="width:78%"></div></div><span class="pc">78%</span></div>
+        <div class="stage"><span class="nm">2 采集</span><span class="wt">权重 20%</span><div class="track"><div class="fill f-ok" style="width:100%"></div></div><span class="pc">100%</span></div>
         <div class="stage"><span class="nm">3 预处理/入库</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-warn" style="width:80%"></div></div><span class="pc">80%</span></div>
         <div class="stage"><span class="nm">4 拟合</span><span class="wt">权重 20%</span><div class="track"><div class="fill f-warn" style="width:50%"></div></div><span class="pc">50%</span></div>
         <div class="stage"><span class="nm">5 诊断</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-warn" style="width:70%"></div></div><span class="pc">70%</span></div>
@@ -411,16 +531,16 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
   </div>
 
-  <h4 style="margin:26px 0 12px;font-size:19px">18 个里程碑 · 已完成 9 / 进行中 4 / 未开始 5</h4>
+  <h4 style="margin:26px 0 12px;font-size:19px">18 个里程碑 · 已完成 12 / 进行中 1 / 未开始 5</h4>
   <div class="ms">
     <div class="m"><div class="mh"><span class="mid">M1</span><span class="pill ok">已完成</span></div><div class="txt">设计空间定稿（P/T/W 三轴）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M2</span><span class="pill ok">已完成</span></div><div class="txt">首批 88 人数据入库与清洗</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M3</span><span class="pill warn">进行中</span></div><div class="txt">第二批采集至 55 人（43/55）</div><div class="mt"><div class="fill f-warn" style="width:78%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M4</span><span class="pill warn">进行中</span></div><div class="txt">筛查口径定稿</div><div class="mt"><div class="fill f-warn" style="width:75%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M5</span><span class="pill ok">已完成</span></div><div class="txt">Stage8 quick 流程跑通（17 人）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M6</span><span class="pill none">未开始</span></div><div class="txt">Stage8 formal 重跑</div><div class="mt"><div class="fill f-none" style="width:0%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M3</span><span class="pill ok">已完成</span></div><div class="txt">第二批采集至 55 人（55/55 = 100%）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M4</span><span class="pill ok">已完成</span></div><div class="txt">筛查口径定稿（W=1800 参照 + 硬阈值；主分析 29）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M5</span><span class="pill ok">已完成</span></div><div class="txt">Stage8 quick 流程跑通（历史：17 人 → 22 人 w22 8/8）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M6</span><span class="pill none">未开始</span></div><div class="txt">Stage8 formal 重跑（预估 210 h，不可行；待定策略）</div><div class="mt"><div class="fill f-none" style="width:0%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M7</span><span class="pill none">未开始</span></div><div class="txt">M-T1 诊断转正（n_flipped=0）</div><div class="mt"><div class="fill f-none" style="width:0%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M8</span><span class="pill warn">进行中</span></div><div class="txt">M-T3 参数估计可引</div><div class="mt"><div class="fill f-warn" style="width:50%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M8</span><span class="pill ok">已完成</span></div><div class="txt">M-T3 参数估计可引（w22 四组 Hessian 全正定；29 人重跑未登记）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M9</span><span class="pill ok">已完成</span></div><div class="txt">模型比较谱系判决</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M10</span><span class="pill ok">已完成</span></div><div class="txt">研究四行为层匹配专属性</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M11</span><span class="pill ok">已完成</span></div><div class="txt">研究五跨研究基准重算</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
@@ -439,7 +559,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
       <h4>设计层</h4>
       <div class="q">用少数固定设计点，能否恢复连续的设计—参数关系</div>
       <div class="st"><span class="pill ok">已证实（三种失效方式）</span></div>
-      <div class="ev">P：4 个固定水平，主分析 22 人摊到四组仅 5–6 人 &lt; MIN_N_HIER=10；T：P(RT&lt;T)=0.0000；W：短窗截断吃掉信息量。三轴各自失效 ⇒ 连续关系只在已采样点邻域内成立，不能外推；GP 稀疏点推断未成功。</div>
+      <div class="ev">P：4 个固定水平，主分析 29 人摊到四组 8/6/8/7，每组 &lt; MIN_N_HIER=10；T：P(RT&lt;T)=0.0000；W：短窗截断吃掉信息量。三轴各自失效 ⇒ 连续关系只在已采样点邻域内成立，不能外推；GP 稀疏点推断未成功。</div>
     </div>
     <div class="gate">
       <h4>似然层</h4>
@@ -451,7 +571,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
       <h4>模型层</h4>
       <div class="q">模型复杂度该收敛到哪里</div>
       <div class="st"><span class="pill ok">已证实（含负结论）</span></div>
-      <div class="ev">GP 0/40 已排除 → 形状族不可裁定（8.8 ms &lt; 2 SE）→ lin 采用 → M-T1/M-T3 四组 n_flipped 全=1，ΔELPD 不可引用 → M-T2 无似然。</div>
+      <div class="ev">GP 0/40 已排除 → 形状族不可裁定（8.8 ms &lt; 2 SE）→ lin 采用 → M-T3 四组 Hessian 全正定可引；M-T1 在 G1/G2/G4 非正定，σ 与 ELPD 不可引 → M-T2 无似然。</div>
     </div>
     <div class="gate">
       <h4>基准层</h4>
@@ -462,23 +582,58 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
   </div>
   <p class="note" style="margin-top:12px">四关按顺序串行（设计层 → 似然层 → 模型层 → 基准层）：上游没锁死的自由度会在下游伪装成结构，不能换序。</p>
 
-  <h3 class="sec">三个判据</h3>
+  <h3 class="sec">三个判据 · 证据与边界</h3>
   <div class="crit">
     <div class="c">
       <h4>可估</h4>
       <div class="cur">已做（含负面结论）</div>
-      <p class="note">参数恢复、模型恢复、CRLB/Hessian。11-17 新规则下被试层主分析 22 人（旧规则 5 人），但摊到四组仅 5–6 人/组，组层仍 &lt; MIN_N_HIER=10；ρ 不可估、β_ST 与 Δa 登记为不可估、β_P 真实通路断，结论未因人数增加而上抬。</p>
+      <p class="note">参数恢复、模型恢复、CRLB/Hessian。主口径 29 人（8/6/8/7），参数结论来自 w22 quick（22 人 5/6/5/6，历史口径）：M-T3 四组正定、参数可引；M-T1 仅 G1 可引（G1/G2/G4 非正定），σ 与 ELPD 不可引。ρ 不可估、β_ST 与 Δa 不可估、β_P 通路断（需 164 人）。</p>
     </div>
     <div class="c">
       <h4>可读</h4>
       <div class="cur">部分</div>
-      <p class="note">行为层匹配专属性成立；参数层 Δz_S 只有组层趋势；PPC 预测 RT 过散 1.7–2.2 倍、正确率高估 4–5 pt。</p>
+      <p class="note">行为层匹配专属性成立；参数层 <b>Δz_S 四组全正</b>（稳健），但 <b>β_S 只有 G1 站得住</b>（+0.238，t≈2.0；G3/G4 贴 0 或弱负，符号格局 ++−−），只到方向；PPC 仍过散 1.7–2.2 倍。</p>
     </div>
     <div class="c">
       <h4>可比</h4>
       <div class="cur">部分（描述性）</div>
       <p class="note">只报位置，不作显著性；t0 含 200 ms 掩蔽延迟，不可与文献 t0 直接比；基准口径由研究四的匹配试次定义。</p>
     </div>
+  </div>
+
+  <h3 class="sec">可达性 · 理论上该做 vs 实际上做得到</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="font-size:20px;margin-bottom:10px">β_P：需 164 人</h3>
+      <p style="margin:0">按 CRLB 41 人/组，四组共需 <b>164 人</b> 才能把组间 P 斜率估到可用精度。现有 55 人（主分析 29）；补收到 <b>77</b> 还差约 22（G2 +8、G4 +6、G1 +4、G3 +4），瓶颈在 G2。77 是「每组主分析够 10」的目标，仍不到 164。</p>
+      <p class="note" style="margin-top:10px">结论：β_P 一律只报趋势，不作为组层确证。</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:20px;margin-bottom:10px">formal：需约 210 小时</h3>
+      <p style="margin:0">formal 档（12/50/81/10）单次重跑预估 <b>210 h</b>，其中超参数 Hessian 占 78%，程序自告警不可行。现有读数均为 quick，只作方向判断。</p>
+      <p class="note" style="margin-top:10px">结论：formal 不跑，改为「quick 方向 + 明确边界」交付。</p>
+    </div>
+  </div>
+
+  <h3 class="sec">十步判定 · 变的是判据层，不是步骤层</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:30%">原步骤</th><th style="width:14%">判定</th><th>一句话依据</th></tr></thead>
+      <tbody>
+        <tr><td>Stage 0 锁定口径与事实</td><td><span class="pill ok">保留</span></td><td>口径表仍是全项目基准；本轮只改人数与筛法</td></tr>
+        <tr><td>Stage 1 程序技术验证</td><td><span class="pill none">降级</span></td><td>六张验收表只作连通性证据，正文留「程序 v4.9 + 时序口径」一句</td></tr>
+        <tr><td>Stage 2 最小静态 DDM 生成器</td><td><span class="pill ok">保留</span></td><td>生成器是全部仿真的单一事实来源；互验证据不再单列</td></tr>
+        <tr><td>Stage 3 P/T/W 映射与参数恢复</td><td><span class="pill warn">改性质</span></td><td>由「恢复映射曲面」改为「已采样点邻域可用、外推不可恢复」</td></tr>
+        <tr><td>Stage 4 候选设计模拟比较</td><td><span class="pill ok">保留</span></td><td>D4 设计进正文，比较过程与名次降为方法章一句</td></tr>
+        <tr><td>Stage 5 模型恢复与设计定稿</td><td><span class="pill warn">改性质</span></td><td>Q1 答成「ρ 不可估」；「最优设计」改为「采用设计 + 边界」</td></tr>
+        <tr><td>Stage 6 Pilot 技术试测</td><td><span class="pill none">降级</span></td><td>两场试测均不计入，换出 v4.9 两个缺陷修复；未进正文</td></tr>
+        <tr><td>Stage 7 正式采集</td><td><span class="pill ok">已完成</span></td><td>55/55；主分析 29（8/6/8/7）；论文数字仍待按 29 重写</td></tr>
+        <tr><td>Stage 8 层级建模与模型比较</td><td><span class="pill part">部分完成</span></td><td>stage8_w22 跑完 8/8：M-T3 可引、M-T1 仅 G1 可引；formal 210 h 不可行</td></tr>
+        <tr><td>Stage 9a 设计空间优化</td><td><span class="pill none">降级</span></td><td>BO 负结果只作边界，无正文章节，摘要一句</td></tr>
+        <tr><td>Stage 9b 论文整合</td><td><span class="pill ok">保留</span></td><td>产物即 v5.1：10 章 + 附录 A–D</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:12px"><b>账本（11 项）</b>：保留 4（0 / 2 / 4 / 9b）、改性质 2（3 / 5）、降级 3（1 / 6 / 9a）、部分完成 2（7 / 8）、<b>废止 0</b>。十步一步没废，改的是「什么算成功」——成功标准从「优化设计 + 预测得准」换成「可估 → 可读 → 可比」，预测降为边界；设计空间优化整体退出交付物。</p>
   </div>
 
   <h3 class="sec">三处待确认</h3>
@@ -494,6 +649,10 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div class="pending">
       <h5><span class="tag">待确认</span>§3.4「8 个参数均可估」</h5>
       <p>v5.1 正文已改分级；未同步的是总纲 §382 与假设对照旧段。标记：文档滞后。</p>
+    </div>
+    <div class="pending">
+      <h5><span class="tag ok">已定</span>主分析 N = 29（8/6/8/7）</h5>
+      <p><b>G3_S1</b> 触发的是<b>事前存在的硬阈值</b>（<span class="mono">intake.py</span> L236–237：<span class="mono">Q_ACC</span> 下界 .55、<span class="mono">Q_RT_MED</span> 下界 250 ms；2026-10-24 提交 <span class="mono">7d33cb7</span>），不是事后挑人。主口径 <b>29</b>；30（含 G3_S1）只作「仅按遗漏率、不启用硬阈值」的敏感性口径。剔除不改变 β_S/Δz_S 符号。</p>
     </div>
   </div>
 </section>
@@ -529,7 +688,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
       <div class="why">P 是组水平因子，不是被试内因子。</div>
       <ul>
         <li>Δf_P 在单被试内恒定 ⇒ β_SP·Δf_P 与 β_S 完全共线，只有跨被试 P 变异能分开。</li>
-        <li>P 只有 4 个水平、Stage8 入模 17 人（四组 4/5/4/4）；Stage8 把 β_SP 固定为 0。</li>
+        <li>P 只有 4 个水平、Stage8 二轮入模 17 人（历史，四组 4/5/4/4）；Stage8 把 β_SP 固定为 0。</li>
         <li>判级 D：无真实数据通路。</li>
       </ul>
     </div>
@@ -552,7 +711,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     <div class="arrow">→</div>
     <div class="lg ok"><b>lin</b><span>采用（v5.1 线性参数化）</span></div>
     <div class="arrow">→</div>
-    <div class="lg warn"><b>M-T1 / M-T3</b><span>严格嵌套；四组 n_flipped 全=1，ΔELPD 不可引用</span></div>
+    <div class="lg warn"><b>M-T1 / M-T3</b><span>严格嵌套；M-T3 四组正定可引，M-T1 仅 G1 可引（G1/G2/G4 非正定）</span></div>
     <div class="arrow">→</div>
     <div class="lg none"><b>M-T2</b><span>无似然，仅作论证支线</span></div>
   </div>
@@ -637,7 +796,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
           <tr>
             <td>目标变量本身不可估</td>
             <td>v4 <span class="mono">GPSigmoidHybridModel.fit</span>：<span class="mono">gp_t.fit(X, t_real-np.mean(t_real))</span>、<span class="mono">gp_z.fit(X, z_real-np.mean(z_real))</span>。v2.5 <span class="mono">build_example_anchor_df</span> 用公式生成 <span class="mono">v_resid/a_resid</span>。v2.4 目标为 <span class="mono">np.sin(...)</span>、<span class="mono">1.5+0.3*np.cos(...)</span>。v1 <span class="mono">make_anchor_dataset</span> 的目标由 <span class="mono">compute_v_sigmoid</span> 生成。</td>
-            <td>v4 的 t/z 目标是与自身均值之差（常数），样本内 <span class="mono">t r=0.992</span>、<span class="mono">z r=1.000</span> 是学常数，<span class="mono">a r=0.240</span>。审计 §2.3：本目录从头到尾没有把 GP 接进真实被试信息。总纲 A1：P 只有 4 个固定水平、主分析 22 人摊到四组仅 5–6 人 &lt; <span class="mono">MIN_N_HIER=10</span>，β_P 不可估。</td>
+            <td>v4 的 t/z 目标是与自身均值之差（常数），样本内 <span class="mono">t r=0.992</span>、<span class="mono">z r=1.000</span> 是学常数，<span class="mono">a r=0.240</span>。审计 §2.3：本目录从头到尾没有把 GP 接进真实被试信息。总纲 A1：P 只有 4 个固定水平、主分析 29 人摊到四组 8/6/8/7，每组 &lt; <span class="mono">MIN_N_HIER=10</span>，β_P 不可估。</td>
             <td>有证据</td>
           </tr>
           <tr>
@@ -787,27 +946,29 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
 <section id="p3" class="page">
   <div class="hero">
     <div class="k">页三 · 数据分析概览</div>
-    <h2>43 人、24,768 个正式试次；筛选漏斗与样本口径必须分开念。</h2>
+    <h2>55 份文件全部保留（记录层逐行删 6 行）、3 人分析排除、29 人进主分析（8/6/8/7）；筛选漏斗与样本口径必须分开念。</h2>
   </div>
+
+  <p class="note" style="margin:-4px 0 14px">本页口径截至 <b>2026-11-29</b>（对齐 <span class="mono">4_Reports/数据质量与补收建议_20261129.md</span> 的 55 人重算 + 硬阈值）。两个口径分开念：<b>入库校验过 53/55</b>（G3_S1、G4_S3 触发 <span class="mono">Q_ACC&lt;.55</span> 或 <span class="mono">RT 中位&lt;250ms</span>）；<b>分析分档 = 29 主分析 + 23 敏感性 + 3 剔除（G1_S5、G3_S1、G4_S3）= 55</b>；30（含 G3_S1）只作「仅按遗漏率、不启用硬阈值」的敏感性口径。</p>
 
   <div class="kpis">
-    <div class="kpi"><div class="n">43<small> / 55 人</small></div><div class="l">G1 10 / G2 11 / G3 11 / G4 11；缺口 12</div></div>
-    <div class="kpi"><div class="n">24,768</div><div class="l">正式试次（43 × 576）；含练习 26,528 行</div></div>
-    <div class="kpi"><div class="n">29.25<small>%</small></div><div class="l">遗漏率中位（11-10 快照，34 人；2.78%–43.92%）</div></div>
-    <div class="kpi"><div class="n">56.1–97.2<small>%</small></div><div class="l">有效按键率（11-10 快照；中位 70.8%）</div></div>
+    <div class="kpi"><div class="n">55<small> / 55 人</small></div><div class="l">G1 14 / G2 12 / G3 16 / G4 13；总量目标已达</div></div>
+    <div class="kpi"><div class="n">31,680</div><div class="l">正式试次（55 × 576）；含练习 33,848 行</div></div>
+    <div class="kpi"><div class="n">29<small> 人</small></div><div class="l">主分析 8/6/8/7；30（8/6/9/7）仅作遗漏率口径的敏感性对照</div></div>
+    <div class="kpi"><div class="n">3<small> 人</small></div><div class="l">分析剔除（G1_S5、G3_S1、G4_S3）；入库校验过 53/55，两个口径不同</div></div>
   </div>
 
-  <h3 class="sec">样本口径 · 筛选漏斗（43 → 22）</h3>
+  <h3 class="sec">样本口径 · 筛选漏斗（55 → 53 入库 → 29 分析）</h3>
   <div class="cal3">
     <div class="cal">
-      <div class="num">43</div>
-      <div class="tagline">原始采集（11-16 清点）</div>
-      <div class="body">New_Design/Condition 1..4 全部正式被试；G1 10 / G2 11 / G3 11 / G4 11。目标 55，缺口 12；24,768 正式试次 / 26,528 行含练习；41 人过 stage8 入库校验，2 人（1-5、4-3）落剔除线。</div>
+      <div class="num">55</div>
+      <div class="tagline">原始采集（11-29 清点）</div>
+      <div class="body">New_Design/Condition 1..4 全部正式被试；G1 14 / G2 12 / G3 16 / G4 13。31,680 正式试次 / 33,848 行含练习；md5 无重复、25 列结构全过；6 人各 1 行超帧按<b>记录层逐行删除</b>，记录层保留 55 份文件（共删 6 行）。入库校验过 <b>53</b> 人（G3_S1、G4_S3 触发硬阈值）。</div>
     </div>
     <div class="cal">
-      <div class="num">22</div>
-      <div class="tagline">主分析层（11-17 新规则）</div>
-      <div class="body">以每名被试自身 W=1800 块作参照，三段阈值 &lt;10% / 10–35% / &gt;35%：22 主分析 / 19 敏感性 / 2 剔除（1-5、4-3）。旧统一阈值 6/26/11 已作废。</div>
+      <div class="num">29</div>
+      <div class="tagline">主分析层（W=1800 + 硬阈值）</div>
+      <div class="body">以每名被试自身 W=1800 块作参照，三段阈值 &lt;10% / 10–35% / &gt;35%：未叠硬阈值前为规则主分析 30（8/6/9/7）/ 23 敏感性 / 2 人落在 &gt;35% 带（G1_S5、G4_S3）。再叠事前硬阈值后：<b>主分析 29（8/6/8/7）+ 敏感性 23 + 剔除 3（G1_S5、G3_S1、G4_S3）= 55</b>。G3_S1 归<b>剔除</b>而不是敏感性——它的正确率 51.96%、中位 RT 228 ms，属「按了但像随机」，不是投入度不足。旧统一阈值 6/26/11 已作废。</div>
     </div>
     <div class="cal">
       <div class="num">34<small>→17</small></div>
@@ -816,9 +977,34 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
   </div>
   <div class="card" style="margin-top:16px">
-    <p style="margin:0">四类数不同的原因：43→22 是<b>被试层</b>筛选（按每人自身 W=1800 块参照分三段，22 主分析 / 19 敏感性 / 2 剔除）；22→20→17→15 是 Pilot 与 Stage8 入口闸门；34 是 11-10 快照，只作历史追溯。写方法章必须写明用哪一个。</p>
-    <p class="note" style="margin:10px 0 0"><b>组层仍不足</b>：22 人是被试层过 <span class="mono">MIN_N_HIER=10</span>，摊到 4 个条件上每组仅 5–6 人。因此 β_S / Δz_S（被试内）可报，β_P（组间沿 P）仍不可估；不要因为人数变多把结论往上抬。</p>
-    <p class="note" style="margin:10px 0 0">首轮 15 人：_pipeline/stage8/，7 文件 / 2.5 MB，已被二轮取代，只作对照。</p>
+    <p style="margin:0">三类数不同的原因：<b>55→53</b> 是入库校验（只查结构 + 硬阈值，G3_S1、G4_S3 触发 <span class="mono">Q_ACC&lt;.55</span> 或 <span class="mono">RT 中位&lt;250ms</span>）；<b>55→29/23/3</b> 是分析分档（按每人自身 W=1800 遗漏 + 硬阈值；G1_S5 过了入库，但 W=1800 遗漏 &gt;35% 被分析排除）；29→20→17→15 是 Pilot 与 Stage8 入口闸门；34 是 11-10 快照，只作历史追溯。写方法章必须写明用哪一个。</p>
+    <p class="note" style="margin:10px 0 0"><b>组层仍不足</b>：29 人是被试层过 <span class="mono">MIN_N_HIER=10</span>，摊到 4 个条件上每组 8/6/8/7，没有一组到 10。因此 β_S / Δz_S（被试内）可报，β_P（组间沿 P）仍不可估。补收：每组主分析够 10 需总量约 77（再收 +22：G2 +8、G4 +6、G1 +4、G3 +4）；β_P 按 CRLB 41 人/组、四组合计需 164 人，补到 77 也不够。</p>
+    <p class="note" style="margin:10px 0 0"><b>G3_S1 为什么单独可疑</b>：正确率 <b>51.96%</b>、刺激期内按键 <b>98 次</b>、中位 RT <b>228 ms</b>，但 W=1800 块遗漏仅 <b>0.5%</b>（全样本最低）。剔它不改变 β_S/Δz_S 符号，只把 G3 主分析从 9 降到 8；<b>且 G3_S1 不进敏感性档</b>（归剔除）。<a href="#per-subject">逐人表 →</a></p>
+    <p class="note" style="margin:10px 0 0"><b>方法学发现</b>：抢按会<b>同时</b>压低遗漏率与正确率，所以单看遗漏率识别不出 G3_S1；必须同时看刺激期内按键次数与 <span class="mono">stimulus_dur_actual</span> 截断。</p>
+  </div>
+
+  <h3 class="sec">三档样本怎么用 · 主分析 / 敏感性 / 剔除</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="font-size:19px;margin-bottom:8px">1. 三档各干什么</h3>
+      <p><b>主分析</b>：只有这一档进正文结论——所有 β_S、Δz_S、β_P 的点估计与区间都从它出。<b>敏感性</b>：不进主结论，只用来检验结论是否依赖筛选——同一套模型换这一档重跑，看方向与量级是否改变。<b>剔除</b>：不进任何统计，只在附录登记人数与原因。</p>
+      <p class="note" style="margin-top:8px">三档是分析分工，不是三套数据：敏感性档的试次照样合法，只是「投入度」落在边界带，不能拿来支撑主结论。</p>
+      <p class="note" style="margin-top:8px"><b>G3_S1 归剔除、不进敏感性</b>：它的问题是「按了但像随机」——正确率 51.96%、刺激期内按键 98 次、中位 RT 228 ms，不是投入度不足。放进敏感性档会被误读成「认真但答得差」的人，所以按事前硬阈值直接剔除。</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:19px;margin-bottom:8px">2. 判定依据：每人自己的 W=1800</h3>
+      <p>W 越短，右截断越早，超时率越高——这是<b>设计</b>的性质，不是被试不认真。W=800/1200/1800 的遗漏率中位分别为 47.9% / 19.8% / 8.9%，同一人三块可差 4 倍。用全样本平均遗漏去卡统一阈值，等于<b>按 W 构成挑人</b>：短窗占比高的人会被误判成「不投入」。所以参照窗取每人<b>自己 W=1800</b> 那一段（事前指定的最宽期限、右截断最轻），阈值仍是 <span class="mono">&lt;10%</span> 主分析、<span class="mono">10–35%</span> 敏感性、<span class="mono">&gt;35%</span> 剔除；规则实现见 <span class="mono">1_Code/Experiment/stage8_stage_in.py</span> 的 <span class="mono">TIERS</span> 与 <span class="mono">REF_RULES['w1800']</span>。</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:19px;margin-bottom:8px">3. 敏感性分析到底做什么</h3>
+      <p>把主分析那套模型<b>原样</b>放到敏感性档（10–35%）重跑，比较两件事：β_S、Δz_S 的<b>方向</b>是否一致、<b>量级</b>是否落在同一区间。方向一致 ⇒ 结论不依赖切点；方向翻转或量级越界 ⇒ 必须在正文承认「结论依赖筛选」，不能只报主分析。</p>
+      <p class="note" style="margin-top:8px">当前主分析 vs 敏感性的方向对照见页二结果段；未跑完的模型不写成「已验证」。</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:19px;margin-bottom:8px">4. 入库校验 ≠ 分析排除</h3>
+      <p><b>入库校验</b>（<span class="mono">intake.py</span>）：只查结构与硬阈值（<span class="mono">Q_ACC&lt;.55</span>、<span class="mono">Q_RT_MED&lt;250ms</span>），过 <b>53/55</b>，G3_S1 与 G4_S3 被拦。<b>分析排除</b>：三档筛选的结果，剔 <b>3</b> 人——G4_S3（硬阈值 + 投入不足）、G3_S1（硬阈值，按了但像随机）、<b>G1_S5</b>（过了入库：正确率 0.818、RT 中位 666 ms 都正常，但 W=1800 遗漏 42.7% &gt;35%）。两把尺子不同，不能把「入库 53」和「剔除 3」当成同一件事。</p>
+      <p class="note" style="margin-top:8px"><b>逐行剔除</b>也不同于上述两者：<span class="mono">stimulus_dur_actual &gt; T + 1 帧</span> 只删该行，被试留在原档；本批 6 人各 1 行（G1_S7、G1_S11、G2_S4、G2_S7、G3_S11、G4_S4）。</p>
+    </div>
   </div>
 
   <h3 class="sec">真实数据的分布口径（11-10 快照，34 人）</h3>
@@ -864,11 +1050,12 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="qf">
     <div class="box quick">
       <h4>quick · 不作论文定量</h4>
-      <div class="flag bad">全部现行定量读数都在 quick</div>
+      <div class="flag bad">全部现行定量读数都在 quick；formal 一次都没跑过</div>
       <table>
         <tbody>
           <tr><th>pipeline_report.md</th><td>首行：配置 quick（仅供流程验证，数值不作结论）；3 层级拟合 0.0 min</td></tr>
-          <tr><th>stage8_d123/</th><td>看板与报告头写「quick 档」；n_em=3 / n_draws=12 / n_x=21 / n_flipped=1；M-T1 四组 LOO 全无效（超参 Hessian 非正定）</td></tr>
+          <tr><th>stage8_d123/</th><td>17 人 quick（4/5/4/4）；n_em=3 / n_draws=12 / n_x=21 / n_flipped=1；M-T1 四组 LOO 全无效（超参 Hessian 非正定）</td></tr>
+          <tr><th><b>stage8_w22/（11-17）</b></th><td>22 人 quick（5/6/5/6），<b>8/8 模型完成</b>（24,716.9 s ≈ 6 h 52 min）；<b>M-T3 四组 Hessian 全正定 ⇒ 参数可引</b>、Δz_S 四组全正、β_S 仅 G1 站得住（+0.238，t≈2.0）；<b>M-T1 在 G1/G2/G4 非正定 ⇒ σ 与 ELPD 不可引</b>。仍是 quick，只作方向判断；<b>29 人主口径尚未重跑</b></td></tr>
           <tr><th>stage6_report.md</th><td>同一 quick 跑；只用于入库判定，不作定量</td></tr>
           <tr><th>manuscript_model_draft.md</th><td>18 处「待数据」占位</td></tr>
           <tr><th>results_skeleton.md</th><td>骨架</td></tr>
@@ -878,7 +1065,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
     </div>
     <div class="box formal">
       <h4>formal · 当前可引的范围</h4>
-      <div class="flag warn">formal 定量尚未产出（M6 未开始）</div>
+      <div class="flag warn">formal 定量尚未产出；预估 210 h（超参数 Hessian 占 78%），程序自告警不可行（M6 待定策略）</div>
       <table>
         <tbody>
           <tr><th>intake_report.md</th><td>formal 判定：20 场 → KEEP 17</td></tr>
@@ -887,14 +1074,29 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
           <tr><th>_real_check/</th><td>formal：desc_cell 96 行、qc_session 20 行、spe_by_p 4 行</td></tr>
           <tr><th>_compare/spe_locus.csv</th><td>formal，4 行</td></tr>
           <tr><th>4_Reports / 3_Figures</th><td>混合口径（含旧 pptx/docx），逐份核对后再引</td></tr>
+          <tr><th>Stage8 真实数据</th><td><b>一次 formal 都没有</b>：首轮 15 人、二轮 17 人 d123、三轮 22 人 w22 全是 quick。formal 档（12/50/81/10）要等 M6</td></tr>
         </tbody>
       </table>
     </div>
   </div>
   <p class="note" style="margin-top:12px">口径说明：报告头与看板把 <span class="mono">stage8_d123</span> 记为 quick；<span class="mono">05_数据资产清单.md</span> 仍记为 formal。页面按报告头口径显示。</p>
 
+  <h3 class="sec">四件未闭合 · 修完才能写进论文</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th style="width:22%">项</th><th style="width:14%">状态</th><th>卡在哪里 · 验收判据</th></tr></thead>
+      <tbody>
+        <tr><td>① 组层样本量（采集已闭）</td><td><span class="pill warn">组层未闭</span></td><td>采集 55/55 已完成；主分析 29 摊到四组 8/6/8/7，仍 &lt; <span class="mono">MIN_N_HIER=10</span>，β_P 需 164 人（或先补到 77 使每组够 10）。</td></tr>
+        <tr><td>② formal 档重跑 + M-T1 转正</td><td><span class="pill none">未开始</span></td><td>formal = 12/50/81/10。M-T1 能否转正<b>待验证，不得写成已解决</b>（n_flipped 必须 0）。</td></tr>
+        <tr><td>③ 预测 RT 过散</td><td><span class="pill warn">已知失配</span></td><td>1.7–2.2 倍过散、正确率高估 4–5 pt，作为已知失配写进第 9 章（D127）；模型比较<b>不补图</b>（D139）。</td></tr>
+        <tr><td>④ 组层 LOO</td><td><span class="pill none">未开始</span></td><td>需 <span class="mono">--profile formal</span> + 更多人（D100）。</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin:12px 0 0"><b>11-24 复核另点出三处报告级缺陷</b>（会直接误导报告）：<span class="mono">--n-ppc</span> 未控制 PPC；M-T1 PPC 未传 <span class="mono">rho</span>；<span class="mono">manuscript.py:193</span> 把组号当 P 值。另有两处一致性风险：<span class="mono">beta_P</span> 默认值、交接里的失效路径。</p>
+  </div>
+
   <h3 class="sec">数据资产核对表 · 72 行（CSV 原样）</h3>
-  <details class="mod">
+  <details class="mod" id="per-subject">
     <summary>展开 72 行：类别 / 名称 / 路径 / 规模 / 状态 / 备注</summary>
     <table class="asset">
       <thead><tr><th>类别</th><th>名称</th><th>路径</th><th>规模</th><th>状态</th><th>备注</th></tr></thead>
@@ -911,16 +1113,16 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
         <tr><td>合成数据-仿真</td><td>Notebook 演示</td><td>2_Data/Generate_Data/_synth_datasets/_SYNTHETIC_NOTEBOOK</td><td>5 文件</td><td>仅仿真</td><td>试次级模拟 + 图</td></tr>
         <tr><td>合成数据-仿真</td><td>最小样本量扫描</td><td>2_Data/Generate_Data/_synth_datasets/_SYNTHETIC_SCAN</td><td>25 文件 / 2.6MB</td><td>仅仿真</td><td>n4 n8 两套扫描</td></tr>
         <tr><td>合成数据-仿真</td><td>研究三全量仿真</td><td>2_Data/Generate_Data/TenRules_Revision_20260912</td><td>544 文件 / 166.3MB</td><td>可用</td><td>param_recovery 383 + refit 88 + holdout 9 + ppc 4</td></tr>
-        <tr><td>真实数据-总览</td><td>新设计采集</td><td>2_Data/Real_Data/New_Design</td><td>43 被试 / 24768 正式试次 / 26528 行</td><td>可用</td><td>目标 55 人 缺口 12；逐被试明细为 11-10 快照</td></tr>
-        <tr><td>真实数据-分组</td><td>Condition 1 P=0</td><td>2_Data/Real_Data/New_Design/Condition 1</td><td>10 被试</td><td>可用</td><td>11-16 清点；每人 576 行 无练习</td></tr>
-        <tr><td>真实数据-分组</td><td>Condition 2 P=8</td><td>2_Data/Real_Data/New_Design/Condition 2</td><td>11 被试</td><td>可用</td><td>11-16 清点；每人 584 行 含 8 练习</td></tr>
-        <tr><td>真实数据-分组</td><td>Condition 3 P=32</td><td>2_Data/Real_Data/New_Design/Condition 3</td><td>11 被试</td><td>可用</td><td>11-16 清点；每人 608 行 含 32 练习</td></tr>
-        <tr><td>真实数据-分组</td><td>Condition 4 P=120</td><td>2_Data/Real_Data/New_Design/Condition 4</td><td>11 被试</td><td>可用</td><td>11-16 清点；每人 696 行 含 120 练习</td></tr>
+        <tr><td>真实数据-总览</td><td>新设计采集</td><td>2_Data/Real_Data/New_Design</td><td>55 被试 / 31680 正式试次 / 33848 行</td><td>可用</td><td>11-29 清点；逐被试明细为 11-10 快照</td></tr>
+        <tr><td>真实数据-分组</td><td>Condition 1 P=0</td><td>2_Data/Real_Data/New_Design/Condition 1</td><td>14 被试</td><td>可用</td><td>11-29 清点；每人 576 行 无练习</td></tr>
+        <tr><td>真实数据-分组</td><td>Condition 2 P=8</td><td>2_Data/Real_Data/New_Design/Condition 2</td><td>12 被试</td><td>可用</td><td>11-29 清点；每人 584 行 含 8 练习</td></tr>
+        <tr><td>真实数据-分组</td><td>Condition 3 P=32</td><td>2_Data/Real_Data/New_Design/Condition 3</td><td>16 被试</td><td>可用</td><td>11-29 清点；每人 608 行 含 32 练习</td></tr>
+        <tr><td>真实数据-分组</td><td>Condition 4 P=120</td><td>2_Data/Real_Data/New_Design/Condition 4</td><td>13 被试</td><td>可用</td><td>11-29 清点；每人 696 行 含 120 练习</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S1</td><td>Condition 1/EXP_data_group1_1.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 8.9%；抢按 5.9%</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S2</td><td>Condition 1/EXP_data_group1_2.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 35.1%；抢按 16.7%</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S3</td><td>Condition 1/EXP_data_group1_3.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 43.9%；抢按 12.7%</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S4</td><td>Condition 1/EXP_data_group1_4.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 19.8%；抢按 12.7%</td></tr>
-        <tr><td>真实数据-被试</td><td>G1_S5</td><td>Condition 1/EXP_data_group1_5.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 42.7%；抢按 13.7%；Stage6 判 REVIEW 未计入 Pilot</td></tr>
+        <tr><td>真实数据-被试</td><td>G1_S5</td><td>Condition 1/EXP_data_group1_5.csv</td><td>576 试次</td><td>分析剔除</td><td>P=0；入库通过（正确率 0.818、RT 中位 666 ms）；W=1800 遗漏 42.7% &gt;35% ⇒ 分析排除</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S6</td><td>Condition 1/EXP_data_group1_6.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 18.4%；抢按 11.6%</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S7</td><td>Condition 1/EXP_data_group1_7.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 25.2%；抢按 5.4%；未进 stage8</td></tr>
         <tr><td>真实数据-被试</td><td>G1_S8</td><td>Condition 1/EXP_data_group1_8.csv</td><td>576 试次</td><td>可用</td><td>P=0；遗漏 37.7%；抢按 18.9%；未进 stage8</td></tr>
@@ -934,7 +1136,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
         <tr><td>真实数据-被试</td><td>G2_S6</td><td>Condition 2/EXP_data_group2_6.csv</td><td>584 行/576 正式</td><td>可用</td><td>P=8；遗漏 41.5%；抢按 20.1%；未进 stage8</td></tr>
         <tr><td>真实数据-被试</td><td>G2_S7</td><td>Condition 2/EXP_data_group2_7.csv</td><td>584 行/576 正式</td><td>可用</td><td>P=8；遗漏 13.5%；未进 stage8</td></tr>
         <tr><td>真实数据-被试</td><td>G2_S8</td><td>Condition 2/EXP_data_group2_8.csv</td><td>584 行/576 正式</td><td>可用</td><td>P=8；遗漏 30.0%；未进 stage8</td></tr>
-        <tr><td>真实数据-被试</td><td>G3_S1</td><td>Condition 3/EXP_data_group3_1.csv</td><td>608 行/576 正式</td><td>可用</td><td>P=32；遗漏 2.8%；全样本最低</td></tr>
+        <tr><td>真实数据-被试</td><td>G3_S1</td><td>Condition 3/EXP_data_group3_1.csv</td><td>608 行/576 正式</td><td>剔除</td><td>P=32；正确率 51.96%、中位 RT 228 ms、刺激期内按键 98 次；入库硬阈值拦截；不进敏感性</td></tr>
         <tr><td>真实数据-被试</td><td>G3_S2</td><td>Condition 3/EXP_data_group3_2.csv</td><td>608 行/576 正式</td><td>可用</td><td>P=32；遗漏 43.4%；全样本最高</td></tr>
         <tr><td>真实数据-被试</td><td>G3_S3</td><td>Condition 3/EXP_data_group3_3.csv</td><td>608 行/576 正式</td><td>可用</td><td>P=32；遗漏 33.7%</td></tr>
         <tr><td>真实数据-被试</td><td>G3_S4</td><td>Condition 3/EXP_data_group3_4.csv</td><td>608 行/576 正式</td><td>可用</td><td>P=32；遗漏 25.5%</td></tr>
@@ -945,7 +1147,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
         <tr><td>真实数据-被试</td><td>G3_S9</td><td>Condition 3/EXP_data_group3_9.csv</td><td>608 行/576 正式</td><td>可用</td><td>P=32；遗漏 20.7%；未进 stage8</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S1</td><td>Condition 4/EXP_data_group4_1.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 41.0%</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S2</td><td>Condition 4/EXP_data_group4_2.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 32.5%</td></tr>
-        <tr><td>真实数据-被试</td><td>G4_S3</td><td>Condition 4/EXP_data_group4_3.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 42.5%</td></tr>
+        <tr><td>真实数据-被试</td><td>G4_S3</td><td>Condition 4/EXP_data_group4_3.csv</td><td>696 行/576 正式</td><td>剔除</td><td>P=120；遗漏 42.5% &gt;35% + 入库硬阈值均触发</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S4</td><td>Condition 4/EXP_data_group4_4.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 21.4%；首轮被拒 二轮回池</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S5</td><td>Condition 4/EXP_data_group4_5.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 24.0%</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S6</td><td>Condition 4/EXP_data_group4_6.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 30.2%；未进 stage8</td></tr>
@@ -974,7 +1176,7 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
       </tbody>
     </table>
   </details>
-  <p class="note" style="margin-top:10px">核对表在 CSV 中为 72 行；任务书写的是 69 行。页面按 CSV 实测行数列出，未增删。逐被试明细为 11-10 快照（34 人）；11-16 清点新增 9 份 CSV（G2 +3 / G3 +2 / G4 +4）未逐行展开。</p>
+  <p class="note" style="margin-top:10px">核对表在 CSV 中为 72 行；任务书写的是 69 行。页面按 CSV 实测行数列出，未增删。逐被试明细为 11-10 快照（34 人）；11-29 清点总量已到 55，明细未逐行展开。</p>
 </section>
 
 </main>
@@ -984,5 +1186,18 @@ footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:v
 </footer>
 
 </div>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'), r=document.documentElement;
+  function sync(){var light=r.getAttribute('data-theme')==='light';b.textContent=light?'切到暗色':'切到亮色';}
+  b.addEventListener('click',function(){
+    var light=r.getAttribute('data-theme')==='light';
+    if(light){r.removeAttribute('data-theme');}else{r.setAttribute('data-theme','light');}
+    try{localStorage.setItem('gped-theme',light?'dark':'light');}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
 </body>
 </html>

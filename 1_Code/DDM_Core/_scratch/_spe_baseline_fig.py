@@ -43,9 +43,9 @@ def main() -> None:
     axA.scatter(lit["dRT_mean"], y, s=np.clip(lit["n_subj"], 8, 120) * 0.9,
                 c="#4C72B0", alpha=0.75, edgecolor="white", linewidth=0.6, zorder=3)
     axA.axvline(0, color="k", lw=0.8)
-    refs = [(33.0, "#C44E52", "本项目新设计 17 人 +33"),
-            (8.0, "#DD8452", "TRUTH_LIN +8"),
-            (221.0, "#8172B3", "旧 v2.4 +221")]
+    refs = [(33.0, "#C44E52", "本研究阶段样本 +33"),
+            (8.0, "#DD8452", "新模型真值 +8"),
+            (221.0, "#8172B3", "旧版生成器 +221")]
     for v, c, lab in refs:
         axA.axvline(v, color=c, ls="--", lw=1.4)
         axA.text(v, len(lit) * 0.985, lab, color=c, fontsize=9, rotation=90,
@@ -60,12 +60,14 @@ def main() -> None:
     # ---------------- B 身份梯度 ----------------
     axB = fig.add_subplot(gs[1, 0])
     order = ["Acquaintance", "Close", "NonPerson", "Stranger", "Celebrity"]
+    cjk = {"Acquaintance": "熟人", "Close": "亲密他人", "NonPerson": "非人对象",
+           "Stranger": "陌生人", "Celebrity": "名人"}
     data, labels = [], []
     for k in order:
         vals = summ[(summ.source == "lit") & (summ.other_identity == k)]["dRT_mean"].dropna()
         if len(vals):
             data.append(vals.to_numpy())
-            labels.append(f"{k}\n(n={len(vals)})")
+            labels.append(f"{cjk[k]}\n(n={len(vals)})")
     bp = axB.boxplot(data, labels=labels, widths=0.55, patch_artist=True,
                      medianprops=dict(color="#C44E52", lw=1.6), showfliers=False)
     for p in bp["boxes"]:
@@ -76,10 +78,10 @@ def main() -> None:
         axB.scatter(i + rng.uniform(-0.13, 0.13, len(vals)), vals, s=12,
                     color="#4C72B0", alpha=0.45, zorder=3)
     axB.axhline(33.0, color="#C44E52", ls="--", lw=1.2)
-    axB.text(0.55, 36, "本项目 17 人 +33", color="#C44E52", fontsize=8.5)
+    axB.text(0.55, 36, "本研究阶段样本 +33", color="#C44E52", fontsize=8.5)
     axB.axhline(0, color="k", lw=0.8)
     axB.set_ylabel("数据集级 ΔRT（ms）")
-    axB.set_title("B 身份层级：文献里 Close 的 SPE 反而小于 Stranger", fontsize=11)
+    axB.set_title("B 身份层级：亲密他人的效应低于陌生人", fontsize=11)
     axB.grid(axis="y", ls=":", alpha=0.5)
 
     # ---------------- C 旧 87 人按设计 ----------------
@@ -112,7 +114,7 @@ def main() -> None:
     axC.set_xlabel("反应窗 W（ms）")
     axC.set_ylabel("ΔRT（ms）", color="#4C72B0")
     axC.tick_params(axis="y", labelcolor="#4C72B0")
-    axC.set_title("C 旧 87 人：W 越短 SPE 越小（被截断）", fontsize=11)
+    axC.set_title("C 历史 87 人：反应窗越短，SPE 越接近零", fontsize=11)
     ax2 = axC.twinx()
     ax2.plot(agg["W"], agg["omit"] * 100, "s--", color="#C44E52", lw=1.3, ms=6,
              label="超时率")
@@ -125,7 +127,7 @@ def main() -> None:
                      color="#C44E52")
     axC.grid(axis="y", ls=":", alpha=0.5)
 
-    fig.suptitle("SPE 真实分布基准：文献 71 个数据集 vs 本项目", fontsize=13, y=0.985)
+    fig.suptitle("SPE 跨研究分布基准与本研究的位置（71 个可计算数据集）", fontsize=13, y=0.985)
     FIG.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG, dpi=170, bbox_inches="tight")
     print(f"saved: {FIG}")

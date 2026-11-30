@@ -273,6 +273,55 @@ def dev_mask(tr: dict, rec: dict | None, dev_max: float = DEV_MAX) -> np.ndarray
     return np.abs(dur - T) > dev_max
 
 
+#: 记录层硬缺陷：`stimulus_dur_actual > T + 一帧`（掉帧/渲染缺陷）。
+#:
+#: **口径（2026-11-29 用户拍板）**：这类是记录/渲染问题，不是被试行为问题 ⇒
+#: **只删该行，不作废整个被试**。`tech_bad_rows` 给出要删的行；`drop_bad_rows`
+#: 返回删后的 `(rec, tr)`。注意与 `dev_mask` 区分：`dev_mask` 抓的是「刺激期内
+#: 按键」（行为，合法记录），这里只抓「刺激比设定更长」（记录异常）。
+TECH_FRAME = 1.0 / 60.0
+
+
+def tech_bad_rows(rec: dict | None, tr: dict,
+                  frame: float = TECH_FRAME) -> np.ndarray:
+    """返回「刺激实际时长超过 T + 一帧」的行掩码（True = 该行应删除）。
+
+    这不是行为筛选：只标记录/渲染缺陷。正常被试在刺激期内按键时，
+    `stimulus_dur_actual` 会被截到**按键后下一帧**（`dur < T`），不会命中这里。
+    """
+    zero = np.zeros(np.asarray(tr["rt"]).size, dtype=bool)
+    if rec is None or "stimulus_dur_actual" not in rec:
+        return zero
+    dur = np.asarray(rec["stimulus_dur_actual"], dtype=float)
+    T = np.asarray(tr["T"], dtype=float)
+    if dur.size != T.size:
+        return zero
+    return dur > T + frame + 1e-9
+
+
+def drop_bad_rows(rec: dict, tr: dict,
+                  frame: float = TECH_FRAME) -> tuple[dict, dict, dict]:
+    """按「删行不删人」口径剔掉记录缺陷行，返回 ``(rec2, tr2, report)``。
+
+    与 `fit_ready` 的区别：这里**只**删记录层缺陷（超帧），不碰行为层
+    （`rt < rt_floor` 的抢按、刺激期内按键都保留）。供预处理/审计入口使用。
+    """
+    bad = tech_bad_rows(rec, tr, frame)
+    keep = ~bad
+    out_tr = {}
+    for k, v in tr.items():
+        a = np.asarray(v)
+        out_tr[k] = a[keep] if a.size == keep.size else v
+    out_rec = {}
+    for k, v in rec.items():
+        a = np.asarray(v) if isinstance(v, (list, tuple, np.ndarray)) else None
+        out_rec[k] = a[keep] if a is not None and a.size == keep.size else v
+    rep = {"n_total": int(keep.size), "n_dropped": int(bad.sum()),
+           "n_kept": int(keep.sum()),
+           "dropped_index": np.flatnonzero(bad).tolist()}
+    return out_rec, out_tr, rep
+
+
 def fit_ready(tr: dict, rt_floor: float = RT_FLOOR,
               rec: dict | None = None, dev_max: float = DEV_MAX) -> tuple[dict, dict]:
     """剔除"抢按"与"刺激期内按键"试次，返回 ``(可进似然的试次表, 剔除报告)``。
@@ -288,7 +337,9 @@ def fit_ready(tr: dict, rt_floor: float = RT_FLOOR,
     rt = np.asarray(tr["rt"], dtype=float)
     responded = ~np.asarray(tr["omission"], dtype=bool)
     slow = responded & (rt < rt_floor)
-    dev_bad = dev_mask(tr, rec, dev_max)
+    bad_record = tech_bad_rows(rec, tr)          # 记录缺陷（超帧）⇒ 删该行，不作废被试
+    dev_bad = dev_mask(tr, rec, dev_max)         # 刺激期内按键（行为，合法记录）
+    early_press = dev_bad & ~bad_record          # 二者都进似然剔除，但报告分开计数
     keep = ~(slow | dev_bad)
     if keep.size != rt.size:
         raise ValueError("tr 各列长度不一致")
@@ -306,6 +357,8 @@ def fit_ready(tr: dict, rt_floor: float = RT_FLOOR,
             "n_dropped": int(np.sum(sel_t & ~keep)),
             "n_dropped_slow": int(np.sum(sel_t & slow)),
             "n_dropped_dev": int(np.sum(sel_t & dev_bad)),
+            "n_dropped_record": int(np.sum(sel_t & bad_record)),
+            "n_dropped_early": int(np.sum(sel_t & early_press)),
         })
     rep = {
         "n_total": int(keep.size),
@@ -313,6 +366,8 @@ def fit_ready(tr: dict, rt_floor: float = RT_FLOOR,
         "n_dropped": int((~keep).sum()),
         "n_dropped_slow": int(slow.sum()),
         "n_dropped_dev": int(dev_bad.sum()),
+        "n_dropped_record": int(bad_record.sum()),
+        "n_dropped_early": int(early_press.sum()),
         "n_kept": int(keep.sum()),
         "rt_floor": float(rt_floor),
         "dev_max": float(dev_max),
@@ -327,8 +382,12 @@ def format_fit_ready(rep: dict) -> str:
     """把 `fit_ready` 的报告压成一行。"""
     bt = "、".join(f"{b['T'] * 1000:.0f}ms {b['n_dropped']}" for b in rep["by_T"])
     dev = rep.get("n_dropped_dev", 0)
+    rec_n = rep.get("n_dropped_record", 0)
+    early = rep.get("n_dropped_early", dev - rec_n)
     return (f"拟合前剔除：rt < {rep['rt_floor'] * 1000:.0f} ms 抢按 "
-            f"{rep.get('n_dropped_slow', rep['n_dropped'])} 条 + 刺激期内按键 {dev} 条 = "
+            f"{rep.get('n_dropped_slow', rep['n_dropped'])} 条 + "
+            f"记录缺陷超帧 {rec_n} 条（删该行，不作废被试）+ "
+            f"刺激期内按键 {early} 条 = "
             f"{rep['n_dropped']}/{rep['n_responded']} = "
             f"{rep['pct_of_responded']:.1f}%（按 T 分档 " + bt + "）；"
             f"保留 {rep['n_kept']}/{rep['n_total']} 试次、"
@@ -441,16 +500,23 @@ def tech_line_issues(rec: dict, tr: dict) -> list[str]:
 def validate_split(rec: dict, tr: dict) -> tuple[list[str], list[str]]:
     """把校验结果拆成 **(硬项, 软项)**：硬项 ⇒ 整份被试不可用；软项 ⇒ 只记录。
 
-    与 `validate()` 的区别只在**严重性**，判据本身完全同源（软项 = `validate()`
-    结果里属于 `tech_line_issues()` 的那些）。
+    **硬项** = 列结构 / 单元计数 / `P` 不唯一等结构性错误；
+    **软项** = `tech_line_issues()` 的逐行记录异常（超帧、提前截断等）。
+    2026-11-29 起：超帧行按「删行不删人」处理（`drop_bad_rows`），
+    因此它只出现在软项里，绝不再导致整场被拒。
     """
     soft = tech_line_issues(rec, tr)
-    hard = [e for e in validate(rec, tr) if e not in soft]
+    hard = validate(rec, tr, tech_as_error=False)
     return hard, soft
 
 
-def validate(rec: dict, tr: dict) -> list[str]:
-    """对 (观测数组, 试次表) 做一致性与完整性检查，返回"问题"清单（空 = 通过）。"""
+def validate(rec: dict, tr: dict, tech_as_error: bool = True) -> list[str]:
+    """对 (观测数组, 试次表) 做一致性与完整性检查，返回"问题"清单（空 = 通过）。
+
+    ``tech_as_error=True``（默认）时把技术列逐行异常也列进返回值——这是**诊断**用途。
+    真正的入库闸门是 `validate_split()`：它用 ``tech_as_error=False`` 只取结构硬项，
+    技术列问题归入软项。超帧行走 `drop_bad_rows()` 删行，不作废被试。
+    """
     bad: list[str] = []
     n = tr["rt"].size
     if n == 0:
@@ -531,7 +597,7 @@ def validate(rec: dict, tr: dict) -> list[str]:
     #    —— 用户 2026 年方案变更：允许被试在刺激呈现期内反应并直接进入下一试次，
     #    程序把 `stimulus_dur_actual` 截到「按键后的下一帧」。
     #    ⚠️ 因此 `|dur − T| < 1 帧` 是错的判据：它会把正常的提前截断误判成缺陷。
-    if "stimulus_dur_actual" in rec and np.size(rec["stimulus_dur_actual"]) == n:
+    if tech_as_error and "stimulus_dur_actual" in rec and np.size(rec["stimulus_dur_actual"]) == n:
         dur = np.asarray(rec["stimulus_dur_actual"], dtype=float)
         frame = 1.0 / 60.0
         early = (responded & np.isfinite(tr["rt"]) & (tr["rt"] < tr["T"]))

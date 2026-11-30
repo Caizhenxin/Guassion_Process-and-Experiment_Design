@@ -78,7 +78,7 @@ for k, v in pool.items():
 C_SELF, C_OTHER = "#D1615D", "#4C72B0"
 
 fig, axes = plt.subplots(2, 2, figsize=(12.4, 8.6))
-fig.suptitle("SPE 的匹配专属性：自我优势只出现在「自我被掩蔽」的匹配判断上（17 人）",
+fig.suptitle("SPE 的匹配专属性：自我优势主要出现在匹配判断中（17 名阶段样本）",
              fontsize=15, y=0.975)
 
 # --- A：ΔRT 两条件 -------------------------------------------------------
@@ -143,7 +143,7 @@ ax.set_xticks(xs)
 ax.set_xticklabels(["匹配试次", "非匹配试次"])
 ax.set_xlim(-0.35, 1.35)
 ax.set_ylabel("RT 均值（ms）")
-ax.set_title("C  2×2 单元格：他人两条线近平，自我在匹配格塌陷", fontsize=12, loc="left")
+ax.set_title("C  2×2 单元格：身份差异主要出现在匹配试次", fontsize=12, loc="left")
 ax.legend(frameon=False, loc="upper left")
 
 # --- D：d′ / c 配对散点 --------------------------------------------------
