@@ -176,21 +176,20 @@ def main() -> int:
     # ---- A3：compare_models 确实被调用（不靠猜输出格式）----
     check("A3 调用了 hier.compare_models（哨兵字符串出现）", sentinel in text)
 
-    # ---- A4：每模型每人都渲染了 n_flipped ----
+    # ---- A4：M-T1 PPC 必须被明确拒绝；M-T3 PPC 逐人渲染 ----
     n_flip_lines = sum(1 for ln in lines if "n_flipped" in ln)
-    check("A4 分单元 PPC 段落齐全（n_flipped 行数 = 模型数 × 人数）",
-          n_flip_lines == len(SR.MODELS) * len(people),
-          f"{n_flip_lines} 行")
+    check("A4 M-T1 PPC 明确拒绝，M-T3 PPC 逐人渲染",
+          n_flip_lines == len(people) and "M-T1 本轮只用于 Hessian" in text,
+          f"n_flipped 行={n_flip_lines}、M-T1 拒绝说明={'M-T1 本轮只用于 Hessian' in text}")
 
     # ---- A5：❗（d）缺陷的回归守卫 —— 逐人用**自己**的 bounds 反变换 ----
     expect = []
-    for name, rho_free in SR.MODELS.items():
-        names = SR.WITHIN_FREE_LIN + (["rho"] if rho_free else [])
-        modes = modes_for(people, names)
-        for i, p in enumerate(people):
-            lo, hi = hier._bounds_with_rho(names, p["t0_bounds"])
-            th = hier._from_x(modes[i], lo, hi)
-            expect.append(np.asarray(th[:len(SR.WITHIN_FREE_LIN)], float))
+    names = SR.WITHIN_FREE_LIN
+    modes = modes_for(people, names)
+    for i, p in enumerate(people):
+        lo, hi = hier._bounds_with_rho(names, p["t0_bounds"])
+        th = hier._from_x(modes[i], lo, hi)
+        expect.append(np.asarray(th[:len(SR.WITHIN_FREE_LIN)], float))
     got = [c["vector"][:len(SR.WITHIN_FREE_LIN)] for c in captured]
     same = (len(got) == len(expect)
             and all(np.allclose(a, b, atol=1e-9) for a, b in zip(got, expect)))
@@ -535,6 +534,83 @@ def main() -> int:
               f"exit={rc3}、拟合收到 loo_level={kw_seen[0].get('loo_level') if kw_seen else None}、"
               f"报告头含口径={ok17b}、同口径 resume 未重拟合="
               f"{len(kw_after_resume) == 1}、换口径报错={det17c}")
+
+    # ---- F 组：2026-11-30 formal-lite 执行层守卫 ----
+    check("F1 模型子集校验 + 去重",
+          SR._model_subset(["M-T3", "M-T3"]) == ["M-T3"]
+          and SR._model_subset(None) == list(SR.MODELS))
+
+    fit_only_results = {}
+    for name in SR.MODELS:
+        nms = names_of(SR.MODELS[name])
+        fit_only_results[name] = {
+            "fit": {"modes": modes_for(people, nms), "n_em_used": 4,
+                    "n_fallback": 0, "n_nonfinite_g": 0, "k": len(nms)},
+            "hyper": {"eigval": np.array([0.1, 1.0, 2.0]), "n_flipped": 0,
+                      "max_abs_theta": 4.2},
+            "fit_only": True, "rho_free": SR.MODELS[name], "seconds": 12.0,
+        }
+    real_cmp2 = hier.compare_models
+    hier.compare_models = lambda results: "SHOULD-NOT-APPEAR"
+    try:
+        ftxt = "\n".join(SR.render_fit_only(fit_only_results, people, "1", 0, 0))
+    finally:
+        hier.compare_models = real_cmp2
+    check("F2 fit-only 报告明确无 LOO、且不调用 compare_models",
+          "fit-only" in ftxt and "没有运行 PSIS-LOO" in ftxt
+          and "SHOULD-NOT-APPEAR" not in ftxt,
+          f"含 fit-only={'fit-only' in ftxt}、含禁比提示={'没有运行 PSIS-LOO' in ftxt}")
+
+    real_hier_fit = SR.hier.hier_fit
+    real_hyper_draws = SR.hier.hyper_draws
+    try:
+        SR.hier.hier_fit = lambda subs, n_em: {
+            "modes": modes_for(people, SR.WITHIN_FREE_LIN), "covs": [],
+            "mu": np.zeros(len(SR.WITHIN_FREE_LIN)),
+            "log_sigma": np.zeros(len(SR.WITHIN_FREE_LIN)),
+            "n_em_used": 1, "n_fallback": 0, "n_nonfinite_g": 0,
+            "k": len(SR.WITHIN_FREE_LIN),
+        }
+        SR.hier.hyper_draws = lambda subs, fit, **kw: {
+            "eigval": np.array([1.0]), "n_flipped": 0, "max_abs_theta": 1.0}
+        rr = SR.fit_group(people, 1, 11, 2, 0, False, hyper_method="analytic",
+                          fit_only=True, models=["M-T3"])
+    finally:
+        SR.hier.hier_fit = real_hier_fit
+        SR.hier.hyper_draws = real_hyper_draws
+    check("F3 fit_group --fit-only 只返回 fit/hyper，不产生 loo/log_lik",
+          set(rr) == {"M-T3"} and rr["M-T3"]["loo"] is None
+          and rr["M-T3"]["log_lik"] is None and rr["M-T3"]["fit_only"] is True)
+
+    pj_fit = SR.project(people, n_em=3, n_draws=20, n_models=1, n_ppc=5,
+                        hyper_method="analytic", n_x=81, models=["M-T3"],
+                        fit_only=True)
+    pj_full = SR.project(people, n_em=3, n_draws=20, n_models=1, n_ppc=5,
+                         hyper_method="analytic", n_x=81, models=["M-T3"],
+                         fit_only=False)
+    check("F4 project() 区分 fit-only、计入 n_x 与 analytic Hessian",
+          "fit-only=True" in pj_fit and "LOO 矩阵：跳过" in pj_fit
+          and "超参数 Hessian：**解析法" in pj_fit
+          and pj_fit != pj_full,
+          "fit-only/完整预估已分流")
+
+    with tempfile.TemporaryDirectory() as td3:
+        fake = (people * 5)[:13]
+        real_collect = SR.collect
+        SR.collect = lambda paths, limit, p_base: (fake, [])
+        try:
+            with contextlib.redirect_stdout(_io.StringIO()):
+                rc_guard = SR.main(["--data", "dummy", "--out", str(Path(td3) / "o"),
+                                    "--allow-large"][:-1])
+        finally:
+            SR.collect = real_collect
+    check("F5 13 人未加 --allow-large ⇒ 非零退出（不得假成功）",
+          rc_guard != 0, f"exit={rc_guard}")
+
+    rp_src = (EXP_DIR / "run_pipeline.py").read_text(encoding="utf-8")
+    check("F6 run_pipeline 支持 allow-large，并对 formal 启用 P 组内中性化",
+          '"--allow-large"' in rp_src and "p_between_neutral" in rp_src
+          and '"p_between_neutral": True' in rp_src)
 
     print("\n" + "=" * 88)
     print(f"共 {N_OK + len(FAILS)} 项，未通过 {len(FAILS)} 项"

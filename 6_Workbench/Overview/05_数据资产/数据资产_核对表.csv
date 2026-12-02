@@ -78,7 +78,7 @@
 真实数据-New_Design-被试,G4_S13,2_Data/Real_Data/New_Design/Condition 4/EXP_data_group4_13.csv,696 行/576 正式,主分析,2026-11-29 新增；P=120；遗漏 6.1%；W1800遗漏 1.6%；抢按 22；刺激期按键 0；正确率 89.8%；入库 过
 真实数据-New_Design-分析子集,stage8 入库校验 41 人,2_Data/Real_Data/New_Design,43 扫 41 通过,可用,拒 G1_S7 与 G3_S11（stimulus_dur_actual 超 T+1 帧）；与首轮拒的人不同
 真实数据-New_Design-评估,新数据可用性评估,6_Workbench/Overview/05_数据资产/新数据可用性评估_20261116.md,1 文件,可用,43 人；L1-L6 分层判定 + formal 210h 预估 + 两处缺陷
-真实数据-New_Design-分析子集,Stage8 输入 17 人,2_Data/Real_Data/New_Design/_stage8_in,17 文件 / 1.3MB,可用,四组 4/5/4/4；txt 格式
+真实数据-New_Design-分析子集,Stage8 输入 17 人（历史 d123）,2_Data/Real_Data/New_Design/_stage8_in,17 文件 / 1.3MB,历史,四组 4/5/4/4；当前模型使用 stage8_w22 的 22 人
 真实数据-New_Design-分析子集,Stage6 输入 20 场,2_Data/Real_Data/New_Design/_stage6_in,40 文件 / 3.5MB,可用,20 CSV + 20 txt；KEEP 19
 真实数据-UnExtact-总览,学姐旧设计采集,2_Data/Real_Data/UnExtact,87 被试 / 45240 正式试次,仅对照,raw 87 份 + emp_data 87 份；每人 520 正式；剔除前 88 人 45760
 真实数据-UnExtact-分组,旧设计条件结构,2_Data/Real_Data/UnExtact,6 正式 + 1 续做,仅对照,每人只跑一个 P/T/W 组合；T 30/80/100/500 W 300/600/1100/1500
@@ -89,7 +89,7 @@
 真实数据-New_Design-质量控制,2026-11-21 全量复核,2_Data/Real_Data/New_Design,43 份,通过,无新增（最新 mtime 11-16 16:44）；25 列 43/43；576 正式 43/43；md5 无重复；按键映射 43/43 符合 mod4
 真实数据-New_Design-质量控制,可疑被试 2 人,2_Data/Real_Data/New_Design,2 人,单列,G3_S1 正确率 52.0% 刺激期按键 87 次（规则仍会进主分析）；G4_S3 正确率 37.8% 已被规则剔除
 真实数据-New_Design-质量控制,观察名单 4 人,2_Data/Real_Data/New_Design,4 人,保留,G1_S1 正确率 59.1；G2_S6 抢按 20.1%；G3_S8 抢按 23.1% 但正确率 97.9；G4_S2 正确率 64.0
-真实数据-New_Design-分档,主分析 22 人,2_Data/Real_Data/New_Design,22 人,主分析,G1 5 G2 6 G3 5 G4 6；剔除 G3_S1 后 21 人（5/6/4/6）
+真实数据-New_Design-分档,历史分档 主分析 22 人（2026-11-17）,2_Data/Real_Data/New_Design,22 人,历史,G1 5 G2 6 G3 5 G4 6；已被 2026-11-29 的 29 人行为主分析口径取代
 真实数据-New_Design-分档,敏感性 19 人,2_Data/Real_Data/New_Design,19 人,敏感性,W1800 遗漏 10-35%；名单见 4_Reports 报告
 真实数据-New_Design-分档,剔除 2 人,2_Data/Real_Data/New_Design,2 人,剔除,G1_S5 W1800 49.5%；G4_S3 42.7% 且正确率 37.8%
 补收建议,2026-11-21 目标一 每组主分析≥10,2_Data/Real_Data/New_Design,需再收 43 人,建议,G1 +10 G2 +8 G3 +17 G4 +8（剔除 G3_S1 口径）；总量约 86；纯规则口径 +37 总量 80
@@ -111,7 +111,8 @@
 补收建议,β_P CRLB 41 人/组,1_Code/DDM_Core,164 人,不可达,补到 77（约19-20/组）也只有CRLB约一半；补录解决不了 须改设计或放弃 β_P 幅度结论
 数据报告,数据质量与补收建议 11-29,4_Reports/数据质量与补收建议_20261129.md,1 文件,可用,55 行逐人表 + 12 新被试 + 三档 + 两目标缺口 + β_P；主分析 N=29；含「为什么不是所有被试都进主分析」段落
 中间产物-拟合,Stage8 首轮,2_Data/Real_Data/New_Design/_pipeline/stage8,7 文件 / 2.5MB,待重跑,15 人入模；已被二轮取代 只作对照
-中间产物-拟合,Stage8 二轮 d123,2_Data/Real_Data/New_Design/_pipeline/stage8_d123,14 文件 / 6.5MB,仅方向,17 人；quick 实质（n_em 3 n_draws 12 n_x 21）不作定量 M-T1 的 ELPD 与 sigma 不可引用
+中间产物-拟合,Stage8 二轮 d123（历史）,2_Data/Real_Data/New_Design/_pipeline/stage8_d123,14 文件 / 6.5MB,历史,17 人 quick；只作历史对照，当前模型方向见 stage8_w22 的 22 人
+中间产物-拟合,Stage8 三轮 w22,2_Data/Real_Data/New_Design/_pipeline/stage8_w22,22 人 / 8 模型完成,quick,M-T3 四组 Hessian 正定；M-T1 在 G1/G2/G4 非正定；只作方向判断 29 人主分析尚未重拟合
 中间产物-拟合,Stage8 二轮报告,2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_report.md,108KB,仅方向,模型比较与 PPC 的现行读数 但只到方向级
 中间产物-拟合,Stage8 二轮结果,2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_results.json,1366KB,仅方向,参数表可估性数字由此重算 属 quick 级拟合
 中间产物-quick,流水线总报告,2_Data/Real_Data/New_Design/_pipeline/pipeline_report.md,1 文件,待重跑,配置 quick；数值不作结论

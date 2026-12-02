@@ -4,7 +4,8 @@
 用法
 ====
     python -X utf8 run_pipeline.py <数据目录> [--out <输出目录>] \
-        [--profile quick|formal] [--expect-n 8] [--skip-stage8] [--resume]
+        [--profile quick|formal] [--expect-n 8] [--skip-stage8] [--resume] \
+        [--allow-large]
 
 `<数据目录>` 里放 `EXP_data_group<组>_<编号>.csv` + `exp_group<组>_subject<编号>.txt`
 （真数据、合成数据都行；合成数据请自带 `synth_truth.json`）。
@@ -47,9 +48,11 @@ import stage8_health as H8                  # noqa: E402  # LOO 闸门（D73/D74
 
 PROFILES = {
     # 流程验证用：1 小时量级；**数值不作结论**
-    "quick": {"n_em": 3, "n_draws": 12, "n_x": 21, "n_ppc": 1},
+    "quick": {"n_em": 3, "n_draws": 12, "n_x": 21, "n_ppc": 1,
+              "p_between_neutral": False},
     # 正式采集用（Stage8 方案 §5 的配置）；8 人 × 561 试次上 --plan-only 估 4.30 h
-    "formal": {"n_em": 12, "n_draws": 50, "n_x": 81, "n_ppc": 10},
+    "formal": {"n_em": 12, "n_draws": 50, "n_x": 81, "n_ppc": 10,
+               "p_between_neutral": True},
 }
 
 # 组层可引用的**经验**起始人数（D100）。实测：n=1 人/组时把 `n_em` 提到 6、`n_draws` 提到 25
@@ -102,7 +105,8 @@ def step_stage6(data: Path, out: Path, expect_n: int | None) -> tuple[bool, Path
     return ok, p
 
 
-def step_stage8(data: Path, out: Path, profile: str, resume: bool) -> tuple[bool, Path, dict]:
+def step_stage8(data: Path, out: Path, profile: str, resume: bool,
+                allow_large: bool = False) -> tuple[bool, Path, dict]:
     cfg = PROFILES[profile]
     s8 = out / "stage8"
     cmd = [sys.executable, "-X", "utf8", "-u", str(ROOT / "1_Code" / "DDM_Core" / "stage8_run.py"),
@@ -110,6 +114,10 @@ def step_stage8(data: Path, out: Path, profile: str, resume: bool) -> tuple[bool
            "--n-em", str(cfg["n_em"]), "--n-draws", str(cfg["n_draws"]),
            "--n-x", str(cfg["n_x"]), "--n-ppc", str(cfg["n_ppc"]),
            "--hyper-method", "analytic", "--loo-level", "trial"]
+    if cfg.get("p_between_neutral"):
+        cmd.append("--p-between-neutral")
+    if allow_large:
+        cmd.append("--allow-large")
     if resume:
         cmd.append("--resume")
     log = out / "stage8.log"
@@ -323,6 +331,8 @@ def main() -> int:
     ap.add_argument("--expect-n", type=int, default=8)
     ap.add_argument("--skip-stage8", action="store_true", help="只跑到 Stage 6（不拟合、不出图）")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--allow-large", action="store_true",
+                    help="正式样本超过 Stage 8 的 12 人交互保护阈值时显式允许后台批处理")
     ap.add_argument("--reuse-stage8", action="store_true",
                     help="已有 <out>/stage8/stage8_group_*.json 时跳过拟合，只重出图与结果节")
     args = ap.parse_args()
@@ -363,7 +373,8 @@ def main() -> int:
     else:
         if args.reuse_stage8 and not cached:
             print("[warn] --reuse-stage8 但没有可复用的 JSON，改为重新拟合", file=sys.stderr)
-        ok8, log, meta = step_stage8(data, out, args.profile, args.resume)
+        ok8, log, meta = step_stage8(data, out, args.profile, args.resume,
+                                     allow_large=args.allow_large)
         steps.append({"name": "3 层级拟合", "ok": ok8,
                       "detail": f"{args.profile} 配置、{meta['seconds'] / 60:.1f} min",
                       "product": str(log)})

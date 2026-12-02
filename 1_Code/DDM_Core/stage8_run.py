@@ -21,6 +21,11 @@ M-T1 vs M-T3 模型比较 → 分单元 PPC」，并把结果落成报告与机�
     # 1) 正式数据（v4.1 MATLAB 输出），按 groupID 分组
     python stage8_run.py --data <目录> --out _stage8_out --n-em 12 --n-draws 50
 
+    # 1a) Phase A：只拟合一个模型，不跑 LOO
+    python stage8_run.py --data <目录> --out _stage8_phase_a \
+        --models M-T3 --fit-only --n-em 12 --n-x 81 \
+        --hyper-method analytic --p-between-neutral
+
     # 2) 真实数据到手前的**干跑**：用合成 v4.1 数据把整条链路走通
     python stage8_run.py --synthetic 4 --limit 2 --n-em 4 --n-draws 12 \
                          --n-ppc 8 --out _stage8_dryrun
@@ -70,6 +75,10 @@ MODELS = {"M-T1": True, "M-T3": False}
 #:   · 冷启动（EM 每轮每题一次）在 48 试次下 M-T3 120 次、M-T1 180 次 L-BFGS 评估
 _COST = dict(
     trials_cal=48.0, ll_ms=34.0, power=0.42,
+    # 2026-11-30 calibration against w22 quick: the original formula undercounted
+    # the observed 6.84 h by ~2.4x.  The factor below is explicit and auditable.
+    empirical_scale=3.4,
+    nx_cal=41.0, nx_power=0.53,
     evals_warm={"M-T3": 24 + 98, "M-T1": 27 + 128},
     evals_cold={"M-T3": 120 + 98, "M-T1": 180 + 128},
 )
@@ -239,8 +248,24 @@ def _subjects(people, rho_free: bool, n_x: int):
                              n_x=n_x) for p in people]
 
 
+def _model_subset(names=None) -> list[str]:
+    """Validate and deduplicate a requested model subset."""
+    if names is None:
+        return list(MODELS)
+    out = []
+    for name in names:
+        if name not in MODELS:
+            raise ValueError(f"未知模型 {name!r}；可选 {tuple(MODELS)}")
+        if name not in out:
+            out.append(name)
+    if not out:
+        raise ValueError("--models 不能为空")
+    return out
+
+
 def project(people, n_em: int, n_draws: int, n_models: int, n_ppc: int,
-            hyper_method: str = "fd") -> str:
+            hyper_method: str = "fd", *, n_x: int = 81,
+            models: list[str] | None = None, fit_only: bool = False) -> str:
     """按**实测**单位预估总时长。
 
     计价单位（全部来自 `_probe_warm_mode.py` / `_probe_s8run_profile.py`，校准点
@@ -250,16 +275,22 @@ def project(people, n_em: int, n_draws: int, n_models: int, n_ppc: int,
     ``hyper_method="analytic"``（Louis 恒等式，见主计划 D47）时超参数 Hessian
     **不需要任何众数搜索**，`hyper` 一项直接归零 —— 那正是它存在的理由。
     """
+    selected = _model_subset(models)
+    if n_models != len(selected):
+        raise ValueError(f"n_models={n_models} 与 models={selected} 不一致")
+
     n = len(people)
     trials = float(np.mean([len(p["tr"]["rt"]) for p in people])) if n else 0.0
     scale = (max(trials, 1.0) / _COST["trials_cal"]) ** _COST["power"]
-    ll = _COST["ll_ms"] / 1000.0 * scale
+    nx_scale = (max(float(n_x), 1.0) / _COST["nx_cal"]) ** _COST["nx_power"]
+    ll = _COST["ll_ms"] / 1000.0 * scale * nx_scale * _COST["empirical_scale"]
     analytic = (hyper_method == "analytic")
 
     nw = len(WITHIN_FREE_LIN)
     fit = hyper = loo = 0.0
     n_fit = n_hyper = n_loo = 0.0
-    for name, rho_free in MODELS.items():
+    for name in selected:
+        rho_free = MODELS[name]
         k = nw + (1 if rho_free else 0)
         nh = 2 * k
         # ❗ 主导项：`hier.hyper_hessian` 对 nh = 2K 维做中心差分 Hessian，
@@ -267,13 +298,15 @@ def project(people, n_em: int, n_draws: int, n_models: int, n_ppc: int,
         #    各做一次温启动众数搜索**。K=7 的 M-T3 ⇒ 420·N；K=8 的 M-T1 ⇒ 544·N。
         #    它**不随 n_em / n_draws 变小** ⇒ 再小的干跑也被它拖住。
         per_person = 4.0 * nh * (nh + 1) / 2.0
-        n_fit += n * n_em
-        fit += n * n_em * _COST["evals_cold"][name] * ll
+        # EM runs n_em iterations and then recomputes modes/covs once more.
+        n_fit += n * (n_em + 1)
+        fit += n * (n_em + 1) * _COST["evals_cold"][name] * ll
         if not analytic:
             n_hyper += per_person * n
             hyper += per_person * n * _COST["evals_warm"][name] * ll
-        n_loo += n_draws * n
-        loo += n_draws * n * _COST["evals_warm"][name] * ll
+        if not fit_only:
+            n_loo += n_draws * n
+            loo += n_draws * n * _COST["evals_warm"][name] * ll
     ppc = n * n_ppc * 1.0
     total = fit + hyper + loo + ppc
     if analytic:
@@ -283,25 +316,31 @@ def project(people, n_em: int, n_draws: int, n_models: int, n_ppc: int,
         hyper_line = (f"    **超参数 Hessian ≈ {hyper / 60:.1f} min**"
                       f"（{n_hyper:.0f} 次温启动众数搜索 —— 主导项，"
                       f"不随 n_em/n_draws 变小）\n")
-    msg = (f"预估（实测标定：{_COST['trials_cal']:.0f} 试次/人、`n_x=41`、"
+    msg = (f"预估（w22 校准；{_COST['trials_cal']:.0f} 试次/人、`n_x=41`、"
            f"单次似然 {_COST['ll_ms']:.0f} ms；本次人均 {trials:.0f} 试次 ⇒ "
-           f"单次评估 ×{scale:.2f}）\n"
-           f"    人数 {n}、n_em {n_em}、n_draws {n_draws}、模型 {n_models} 个、"
-           f"PPC 抽取 {n_ppc}、超参数法 {hyper_method}\n"
+           f"试次×{scale:.2f}、n_x×{nx_scale:.2f}、经验校准×{_COST['empirical_scale']:.2f}）\n"
+           f"    人数 {n}、n_em {n_em}、n_draws {n_draws}、模型 {selected}、"
+           f"PPC 抽取 {n_ppc}、超参数法 {hyper_method}、fit-only={fit_only}\n"
            f"    层级拟合 ≈ {fit / 60:.1f} min（{n_fit:.0f} 次冷启动众数搜索）\n"
            + hyper_line +
-           f"    LOO 矩阵 ≈ {loo / 60:.1f} min、PPC ≈ {ppc / 60:.1f} min\n"
+           (("    LOO 矩阵：跳过（fit-only）\n" if fit_only
+             else f"    LOO 矩阵 ≈ {loo / 60:.1f} min\n")) +
+           f"    PPC ≈ {ppc / 60:.1f} min\n"
            f"    ⇒ 合计 ≈ **{total / 3600:.2f} h**")
-    if total / 3600.0 > _COST_WARN_H:
+    if total / 3600.0 > _COST_WARN_H and not analytic:
         msg += ("\n    ⚠️ 该规模下 `hier.hyper_hessian` 让正式运行不可行："
                 "正式采集前必须先把它换成更省的做法（跨超参数扰动复用逐被试"
                 "曲率 / 向量化 / 只取超参数 Hessian 的对角）。")
+    elif total / 3600.0 > _COST_WARN_H:
+        msg += ("\n    ⚠️ 预计超过 24 h；analytic Hessian 已不是瓶颈，"
+                "应按组×模型拆分并行，并保留逐模型检查点。")
     return msg
 
 
 def fit_group(people, n_em: int, n_x: int, n_draws: int, seed: int,
               do_bruteforce: bool, hyper_method: str = "fd",
-              loo_level: str = "participant", ckpt: dict | None = None) -> dict:
+              loo_level: str = "participant", ckpt: dict | None = None,
+              models: list[str] | None = None, fit_only: bool = False) -> dict:
     """只做拟合：返回 ``{模型名: hier.fit_and_loo(...) 的结果}``。
 
     ``ckpt``（D125）：逐**模型**检查点。组层缓存（``stage8_group_<g>.json``）
@@ -310,7 +349,9 @@ def fit_group(people, n_em: int, n_x: int, n_draws: int, seed: int,
     ``--resume`` 时按模型跳过。
     """
     results = {}
-    for name, rho_free in MODELS.items():
+    selected = _model_subset(models)
+    for name in selected:
+        rho_free = MODELS[name]
         if ckpt is not None:
             mf = _model_file(ckpt["dir"], ckpt["tag"], name)
             if ckpt.get("resume") and mf.exists():
@@ -326,22 +367,43 @@ def fit_group(people, n_em: int, n_x: int, n_draws: int, seed: int,
                 continue
         subs = _subjects(people, rho_free, n_x)
         t0 = time.time()
+        loo_display = "fit-only（不运行 LOO）" if fit_only else loo_level
         print(f"  [{name}] rho_free={rho_free} 开始（{len(subs)} 人、n_em={n_em}、"
               f"n_draws={n_draws}、超参数法 {hyper_method}、"
-              f"LOO 口径 {loo_level}）…", flush=True)
-        r = hier.fit_and_loo(subs, n_draws=n_draws, seed=seed, n_em=n_em,
-                             do_bruteforce=do_bruteforce,
-                             hyper_method=hyper_method, loo_level=loo_level)
+              f"LOO 口径 {loo_display}）…", flush=True)
+        if fit_only:
+            fit = hier.hier_fit(subs, n_em=n_em)
+            hyper = hier.hyper_draws(subs, fit, n_draws=n_draws, seed=seed,
+                                     method=hyper_method)
+            r = {
+                "fit": fit, "hyper": hyper, "log_lik": None, "loo": None,
+                "n_subjects": len(subs), "k": fit["k"],
+                "hyper_method": hyper_method, "loo_level": "fit-only",
+                "n_nonfinite_loglik": 0, "loo_stats": {},
+                "n_fallback_fit": int(fit.get("n_fallback", 0)),
+                "n_nonfinite_g_fit": int(fit.get("n_nonfinite_g", 0)),
+                "fit_only": True,
+            }
+        else:
+            r = hier.fit_and_loo(subs, n_draws=n_draws, seed=seed, n_em=n_em,
+                                 do_bruteforce=do_bruteforce,
+                                 hyper_method=hyper_method, loo_level=loo_level)
+            r["fit_only"] = False
         r["seconds"] = time.time() - t0
         r["rho_free"] = rho_free
-        lk = r["loo"]
-        # ⚠️ 键名必须与 `loo.psis_loo` 的**真实**返回一致：是 `n_k_gt_bad` / `n_obs`，
-        #    不是 `n_bad` / `n`（那两个键从来不存在）。
-        print(f"  [{name}] 完成 {r['seconds']:.1f}s：ELPD {lk['elpd_loo']:.3f} "
-              f"± {lk['se']:.3f}；p_loo {lk['p_loo']:.2f}；k_max {lk['k_max']:.3f}；"
-              f"越界 {lk['n_k_gt_bad']}/{lk['n_obs']}；"
-              f"不可用 {lk.get('n_k_gt_unusable', 0)}；失败 {lk.get('n_failed', 0)}；"
-              f"非有限 {r.get('n_nonfinite_loglik', 0)}")
+        if fit_only:
+            print(f"  [{name}] fit-only 完成 {r['seconds']:.1f}s："
+                  f"EM {r['fit']['n_em_used']} 轮；"
+                  f"n_flipped={r['hyper'].get('n_flipped')}；LOO/ELPD 未运行")
+        else:
+            lk = r["loo"]
+            # ⚠️ 键名必须与 `loo.psis_loo` 的**真实**返回一致：是 `n_k_gt_bad` / `n_obs`，
+            #    不是 `n_bad` / `n`（那两个键从来不存在）。
+            print(f"  [{name}] 完成 {r['seconds']:.1f}s：ELPD {lk['elpd_loo']:.3f} "
+                  f"± {lk['se']:.3f}；p_loo {lk['p_loo']:.2f}；k_max {lk['k_max']:.3f}；"
+                  f"越界 {lk['n_k_gt_bad']}/{lk['n_obs']}；"
+                  f"不可用 {lk.get('n_k_gt_unusable', 0)}；失败 {lk.get('n_failed', 0)}；"
+                  f"非有限 {r.get('n_nonfinite_loglik', 0)}")
         # ❗ 退化计数必须打印出来：它们量的是 `n_nonfinite_loglik` **看不见**的东西
         #    （众数搜索退回初值 / 目标函数非有限），见主计划 D51。
         st = r.get("loo_stats") or {}
@@ -378,7 +440,77 @@ def strip_matrices(results: dict) -> dict:
     return results
 
 
-def render_group(results: dict, people, tag: str, n_draws: int, seed: int) -> list[str]:
+def _append_ppc_sections(lines: list[str], results: dict, people, tag: str,
+                         n_ppc: int, seed: int) -> list[str]:
+    """Append PPC sections. M-T1 PPC is withheld until a two-phase sampler is wired."""
+    if S8 is None or n_ppc <= 0:
+        return lines
+    for name, r in results.items():
+        if name == "M-T1":
+            lines += ["", f"### 组 {tag} / M-T1 的 PPC",
+                      "> 未运行：现有 `stage8.subject_laplace` 与 `sample_ppc` 是单阶段 "
+                      "M-T3 似然/生成器；把它标成 M-T1 PPC 会产生错误读数。"
+                      "M-T1 本轮只用于 Hessian 可识别性诊断。"]
+            continue
+        print(f"  [{name}] 分单元 PPC（{n_ppc} 份）…", flush=True)
+        rows_md = []
+        names = WITHIN_FREE_LIN
+        for i, p in enumerate(people):
+            # 必须使用这名被试自己的 bounds；t0 上界逐人不同。
+            ov = {**p["t0_bounds"]}
+            xm = np.asarray(r["fit"]["modes"][i], float)
+            lo, hi = hier._bounds_with_rho(names, ov)
+            th = hier._from_x(xm, lo, hi)
+            p_map = p["p_base"].with_vector(WITHIN_FREE_LIN, th[:len(WITHIN_FREE_LIN)])
+            d = S8.subject_laplace(p["tr"], WITHIN_FREE_LIN, p_map, n_draws=n_ppc,
+                                   seed=seed, bounds_override=p["t0_bounds"])
+            design = {k: np.asarray(p["tr"][k])
+                      for k in ("P", "T", "W", "is_self", "is_match")}
+            res = S8.ppc_table(p["tr"], design, d, n_rep_draw=n_ppc, seed=seed,
+                               with_cells=True)
+            glob_ok = sum(1 for x in res["rows"] if x["ok"])
+            cell_ok = sum(1 for x in res["cell_rows"] if x["ok"])
+            n_cell = len(res["cell_rows"])
+            rows_md += ["", f"#### {name} / 被试 {p['subject']}", "",
+                        f"* 全局 {glob_ok}/{len(res['rows'])} 在带内；"
+                        f"**分单元 {cell_ok}/{n_cell}**",
+                        f"* `n_flipped` = {d['n_flipped']}（>0 说明协方差被抬过，必须报）"]
+            rows_md += ["", "```", S8.format_ppc(res).rstrip(), "```"]
+        lines += ["", f"### 组 {tag} / {name} 的 PPC", *rows_md]
+    return lines
+
+
+def render_fit_only(results: dict, people, tag: str, n_ppc: int, seed: int) -> list[str]:
+    """Render fit-only results: parameters + Hessian + optional M-T3 PPC; no LOO."""
+    lines = [f"### 组 {tag}（{len(people)} 人，fit-only）", "",
+             "> 本段**没有运行 PSIS-LOO/ELPD**。用途是参数估计与可识别性门控，"
+             "不得据此写 M-T1 vs M-T3 的模型比较。", ""]
+    for name, r in results.items():
+        fit, hy = r["fit"], r.get("hyper") or {}
+        lines += [f"* **{name}**：EM **{fit.get('n_em_used', '?')}** 轮、"
+                  f"耗时 {r.get('seconds', float('nan')):.1f}s、"
+                  f"fallback **{fit.get('n_fallback', 0)}**、"
+                  f"非有限目标 **{fit.get('n_nonfinite_g', 0)}**"]
+        ev = np.asarray(hy.get("eigval", []), dtype=float)
+        n_flip = int(hy.get("n_flipped", 0))
+        if ev.size:
+            matt = hy.get("max_abs_theta")
+            tail = (f"、`|θ|max` = **{float(matt):.3g}**"
+                    if matt is not None else "、`|θ|max` = **（未记录）**")
+            if n_flip == 0:
+                lines += [f"  * 超参数 Hessian：**正定**（`n_flipped` = 0/{ev.size}、"
+                          f"特征值 [{float(ev.min()):.3g}, {float(ev.max()):.3g}]）{tail}"]
+            else:
+                lines += [f"  * 超参数 Hessian：⛔ **非正定**（`n_flipped` = "
+                          f"{n_flip}/{ev.size}、特征值 [{float(ev.min()):.3g}, "
+                          f"{float(ev.max()):.3g}]）{tail} ⇒ σ 与后续 LOO 不得引用"]
+        else:
+            lines += ["  * 超参数 Hessian：**未记录特征值** ⇒ 不能进入后续 LOO"]
+    return _append_ppc_sections(lines, results, people, tag, n_ppc, seed)
+
+
+def render_group(results: dict, people, tag: str, n_draws: int, seed: int,
+                 n_ppc: int | None = None) -> list[str]:
     """把**已拟合**的结果渲染成报告行（k 挡位判定 + 模型比较 + 分单元 PPC）。
 
     与 `fit_group` 分开是为了让这条链路可以**不重拟合**地被自测（`_scratch/check_stage8_run.py`）。
@@ -434,7 +566,7 @@ def render_group(results: dict, people, tag: str, n_draws: int, seed: int) -> li
             reasons.append(f"`p_loo` {ploo:.2f} 落在健康区间 [0, {n_obs}] 之外"
                            f"（p_loo/n_obs = {plo_ratio:.3g}）")
         if reasons:
-            verdict = (f"⛔ **本组 LOO 无效**（" + "；".join(reasons) +
+            verdict = ("⛔ **本组 LOO 无效**（" + "；".join(reasons) +
                        f"；非有限 log-lik {nonfin}/"
                        f"{r['log_lik'].size if r.get('log_lik') is not None else '?'}）"
                        f" ⇒ 不得引用 ELPD/ΔELPD；先查 `n_draws` 与样本量")
@@ -503,51 +635,23 @@ def render_group(results: dict, people, tag: str, n_draws: int, seed: int) -> li
                           f" ⇒ 差 {bf[0] - bf[1]:+.3f}"]
 
     # ---- 分单元 PPC：用层级 MAP 处的拉普拉斯后验 ----
-    for name, r in results.items():
-        if S8 is None:
-            continue
-        print(f"  [{name}] 分单元 PPC …", flush=True)
-        rows_md = []
-        names = WITHIN_FREE_LIN + (["rho"] if r["rho_free"] else [])
-        for i, p in enumerate(people):
-            # ⚠️ 必须用**这名被试自己的** bounds 反变换：t0 上界是逐人算的
-            #    （T0_SAFE_MARGIN + 该人剔除抢按后的最小 RT），拿别人的 bounds
-            #    会把 t0 静默换成另一个值，PPC 于是模拟的不是刚拟合的那个模型。
-            ov = {**p["t0_bounds"]}
-            if r["rho_free"]:
-                ov = {**ov, "rho": (0.0, 3.0)}
-            lo, hi = hier._bounds_with_rho(names, ov)
-            xm = np.asarray(r["fit"]["modes"][i], float)
-            th = hier._from_x(xm, lo, hi)
-            p_map = p["p_base"].with_vector(WITHIN_FREE_LIN, th[:len(WITHIN_FREE_LIN)])
-            d = S8.subject_laplace(p["tr"], WITHIN_FREE_LIN, p_map, n_draws=n_draws,
-                                   seed=seed, bounds_override=p["t0_bounds"])
-            design = {k: np.asarray(p["tr"][k]) for k in ("P", "T", "W", "is_self", "is_match")}
-            res = S8.ppc_table(p["tr"], design, d, n_rep_draw=n_draws, seed=seed,
-                               with_cells=True)
-            glob_ok = sum(1 for x in res["rows"] if x["ok"])
-            cell_ok = sum(1 for x in res["cell_rows"] if x["ok"])
-            n_cell = len(res["cell_rows"])
-            rows_md += ["", f"#### {name} / 被试 {p['subject']}", "",
-                        f"* 全局 {glob_ok}/{len(res['rows'])} 在带内；"
-                        f"**分单元 {cell_ok}/{n_cell}**",
-                        f"* `n_flipped` = {d['n_flipped']}（>0 说明协方差被抬过，"
-                        f"必须报）"]
-            rows_md += ["", "```", S8.format_ppc(res).rstrip(), "```"]
-        lines += ["", f"### 组 {tag} / {name} 的分单元 PPC", *rows_md]
-    return lines
+    pdraws = n_draws if n_ppc is None else int(n_ppc)
+    return _append_ppc_sections(lines, results, people, tag, pdraws, seed)
 
 
 def run_group(people, tag: str, n_em: int, n_draws: int, n_x: int, seed: int,
               do_bruteforce: bool, keep_matrices: bool,
               hyper_method: str = "fd", loo_level: str = "participant",
-              ckpt: dict | None = None) -> dict:
+              ckpt: dict | None = None, models: list[str] | None = None,
+              fit_only: bool = False, n_ppc: int = 0) -> dict:
     """对一组人拟合两个模型、比较、并对每人跑分单元 PPC。"""
     print(f"\n{'=' * 92}\n组 {tag}：{len(people)} 人\n{'=' * 92}")
     results = fit_group(people, n_em, n_x, n_draws, seed, do_bruteforce,
                         hyper_method=hyper_method, loo_level=loo_level,
-                        ckpt=ckpt)
-    lines = render_group(results, people, tag, n_draws, seed)
+                        ckpt=ckpt, models=models, fit_only=fit_only)
+    lines = (render_fit_only(results, people, tag, n_ppc, seed)
+             if fit_only else render_group(results, people, tag, n_draws, seed,
+                                            n_ppc=n_ppc))
     if not keep_matrices:
         strip_matrices(results)
     return {"lines": lines, "results": results}
@@ -615,8 +719,16 @@ def main(argv=None) -> int:
     ap.add_argument("--n-draws", type=int, default=50)
     ap.add_argument("--n-x", type=int, default=81)
     ap.add_argument("--n-ppc", type=int, default=0, help="PPC 的预测数据集份数（0=跳过）")
+    ap.add_argument("--models", nargs="+", choices=tuple(MODELS),
+                    default=list(MODELS),
+                    help="只运行指定模型；默认 M-T1 M-T3")
+    ap.add_argument("--fit-only", action="store_true",
+                    help="只做层级拟合 + 超参数 Hessian，不运行 PSIS-LOO/ELPD")
+    ap.add_argument("--p-between-neutral", action="store_true",
+                    help="组内拟合令 beta_P=beta_SP=0，使 P 项不在被试内吸收 d_ref；"
+                         "P 组间效应留给后续两步法，不在此处报斜率")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--hyper-method", choices=("fd", "analytic"), default="fd",
+    ap.add_argument("--hyper-method", choices=("fd", "analytic"), default="analytic",
                     help="超参数 Hessian 的算法：fd = 有限差分（历史口径，"
                          "正式规模下 420·N / 544·N 次众数搜索，不可行）；"
                          "analytic = Louis 恒等式（**0 次众数搜索**，正式采集用这个；"
@@ -634,6 +746,7 @@ def main(argv=None) -> int:
                          "不再拟合；缓存损坏时报错而不是静默重算")
     ap.add_argument("--out", default="_stage8_out", help="输出目录")
     args = ap.parse_args(argv)
+    selected_models = _model_subset(args.models)
 
     outdir = (Path(args.out) if Path(args.out).is_absolute() else REPO / args.out)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -663,6 +776,10 @@ def main(argv=None) -> int:
         paths = [Path(p) if Path(p).is_absolute() else REPO / p for p in args.data]
 
     p_base = MappingParams(shape_model="lin")
+    if args.p_between_neutral:
+        # P is constant within a participant.  Keeping beta_P at its default makes
+        # the fixed offset absorb into d_ref and biases cross-group comparability.
+        p_base = p_base.replace(beta_P=0.0, beta_SP=0.0)
     print(f"{'=' * 92}\nStage 8 全量运行器\n{'=' * 92}")
     people, rejected = collect(paths, args.limit, p_base)
     print(f"\n可用被试 {len(people)} 名；被拒 {len(rejected)} 份")
@@ -672,15 +789,17 @@ def main(argv=None) -> int:
     if len(people) > _BATCH_WARN_N and not args.allow_large:
         print(f"❗ {len(people)} 人 > {_BATCH_WARN_N} ⇒ 这是**批处理作业**，"
               f"不应在交互式会话里跑。确认请在后台重跑并加 `--allow-large`。")
-        print(project(people, args.n_em, args.n_draws, len(MODELS), args.n_ppc,
-                      args.hyper_method))
+        print(project(people, args.n_em, args.n_draws, len(selected_models),
+                      args.n_ppc, args.hyper_method, n_x=args.n_x,
+                      models=selected_models, fit_only=args.fit_only))
         (outdir / "stage8_manifest.json").write_text(
             json.dumps(_jsonable({"rejected": rejected, "people": [
                 {k: v for k, v in p.items() if k not in ("tr", "tr_full", "p_base")}
                 for p in people]}), ensure_ascii=False, indent=2), encoding="utf-8")
-        return 0
-    print(project(people, args.n_em, args.n_draws, len(MODELS), args.n_ppc,
-                  args.hyper_method))
+        return 1
+    print(project(people, args.n_em, args.n_draws, len(selected_models),
+                  args.n_ppc, args.hyper_method, n_x=args.n_x,
+                  models=selected_models, fit_only=args.fit_only))
     if args.plan_only:
         print("\n（--plan-only：不拟合）")
         return 0
@@ -695,7 +814,9 @@ def main(argv=None) -> int:
               f"来源：{'合成（干跑）' if args.synthetic else ('--data ' + '、'.join(str(x) for x in (args.data or []))[:120])}；"
               f"`n_em`={args.n_em}、`n_draws`={args.n_draws}、`n_x`={args.n_x}、"
               f"超参数 Hessian = `{args.hyper_method}`、"
-              f"LOO 口径 = `{args.loo_level}`",
+              f"LOO 口径 = `{'fit-only' if args.fit_only else args.loo_level}`、"
+              f"模型 = `{selected_models}`、"
+              f"fit-only = `{args.fit_only}`、P 组内中性化 = `{args.p_between_neutral}`",
               "",
               "> ⚠️ 本线全线是**最大似然 + 拉普拉斯近似**，不是贝叶斯后验；"
               "拉普拉斯协方差的特征值谱与 `n_flipped` 必须一并报告。", ""]
@@ -703,18 +824,21 @@ def main(argv=None) -> int:
         report += ["## 被拒文件", ""] + [
             f"* `{r['file']}`：{r['reason']}" for r in rejected] + [""]
 
-    payload = {"rejected": rejected, "groups": {}}
+    payload = {"rejected": rejected, "groups": {}, "config": None}
     # ❗ 缓存必须绑定配置：同一 `--out` 目录换了 `n_em`/数据源再 `--resume`，
     #    静默复用旧组会把两套配置混进同一份报告。
     run_config = {
         "n_em": args.n_em, "n_draws": args.n_draws, "n_x": args.n_x,
         "n_ppc": args.n_ppc, "seed": args.seed,
         "hyper_method": args.hyper_method, "bruteforce": bool(args.bruteforce),
-        "loo_level": args.loo_level,
+        "loo_level": args.loo_level, "models": selected_models,
+        "fit_only": bool(args.fit_only),
+        "p_between_neutral": bool(args.p_between_neutral),
         "source": (f"synthetic:{args.synthetic}:{args.synthetic_seed}:"
                    f"{args.group}:{args.synth_n_rep}"
                    if args.synthetic else "data:" + "|".join(str(p) for p in paths)),
     }
+    payload["config"] = run_config
     for g, plist in sorted(groups.items()):
         gf = _group_file(outdir, g)
         if args.resume and gf.exists():
@@ -733,7 +857,9 @@ def main(argv=None) -> int:
                         args.seed, args.bruteforce, keep_matrices=False,
                         hyper_method=args.hyper_method, loo_level=args.loo_level,
                         ckpt={"dir": outdir, "tag": str(g), "config": run_config,
-                              "resume": bool(args.resume)})
+                              "resume": bool(args.resume)},
+                        models=selected_models, fit_only=args.fit_only,
+                        n_ppc=args.n_ppc)
         report += out["lines"] + [""]
         obj = {"tag": str(g), "lines": list(out["lines"]),
                "results": _jsonable(out["results"]), "config": run_config}

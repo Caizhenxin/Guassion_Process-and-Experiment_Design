@@ -2,7 +2,7 @@
   "meta": {
     "title": "毕设进度看板数据",
     "project": "Guassion-Process-Experiment-Design",
-    "generated_at": "2026-11-17",
+    "generated_at": "2026-11-30",
     "language": "zh-CN",
     "source_of_truth": [
       "5_Reference/08_工作流/工作流_主计划.md",
@@ -11,7 +11,7 @@
       "_交接/当前交接.md",
       "_交接/工作台纪律.md"
     ],
-    "note": "本文件供单页 HTML 看板读取；只做现状快照，不裁定数字冲突，不替代一手报告。2026-11-17（D141）：主计划 goal 已替换为「SPE 设计空间的可估性研究」，本文件 current_stage 与 todos 同步。",
+    "note": "本文件供单页 HTML 看板读取；只做现状快照，不替代一手报告。2026-11-30：55 原始 / 29 行为主分析；29 人 Phase A fit-only 8/8 技术完成，但 EM 未收敛；M-T1 正式识别性失败，M-T3 仅门控初过。",
     "schema": {
       "summary": "总览：当前阶段、整体百分比、采集状态、最紧三项",
       "pipeline": "8 环管线，每环含 status（跑通/半通/未通/未开始）、config、artifacts、defects、evidence",
@@ -23,7 +23,7 @@
     }
   },
   "summary": {
-    "current_stage": "goal 已替换为「设计空间的可估性研究」（D141）；初稿 v5.1 已完成 + 采集 55/55 完成 + 筛查口径定稿（主分析 29，8/6/8/7）+ formal 定量待重跑",
+    "current_stage": "v5.3 初稿完成 + 采集 55/55 + 行为主分析 29（8/6/8/7）+ Phase A 技术完成；M-T1 判不可识别，M-T3 四条热启动续算运行中",
     "overall_percent": 74,
     "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5。采集 43→55（100%），加权 15.6→20.0；其余七环不变 ⇒ 10.0 + 20×1.00 + 8.0 + 10.0 + 7.0 + 8.0 + 10.5 + 0.5 = 74.0，取 74%",
     "collection": {
@@ -110,8 +110,8 @@
       },
       {
         "rank": 3,
-        "title": "formal 不可行 + M-T1 局部不可引",
-        "detail": "formal 预估 210 h（程序自告警不可行），待定策略；M-T1 仅 G1 可引，G1/G2/G4 非正定（n_flipped 1–2），σ 与 ELPD 不可引用"
+        "title": "Phase A 完成但科学结果未定稿",
+        "detail": "8/8 均在 n_em=12 达上限；纯似然 Hessian 下 M-T1 四组全非正定、M-T3 仅 G2 非正定。M-T1 停 LOO，M-T3 需续算。"
       }
     ]
   },
@@ -120,7 +120,7 @@
       "stage": 1,
       "name": "设计定稿",
       "status": "跑通",
-      "config": "新设计 P=0/8/32/120 × T=33.3/83.3/150/250ms × W=800/1200/1800ms；旧设计 8 组冻结",
+      "config": "新设计 P=0/8/32/120 × T=33.33/83.33/149.99/249.98ms × W=799.98/1199.9/1799.9ms；旧设计 8 组冻结",
       "artifacts": [
         "5_Reference/01_选题与方案/正式采集_候选设计_v2_定稿.md",
         "_v51_正文.md §3.2"
@@ -172,42 +172,47 @@
       "stage": 4,
       "name": "拟合",
       "status": "半通",
-      "config": "stage8_w22：22 人（5/6/5/6），2026-11-17 跑完 8/8，24,716.9 s ≈ 6 h 52 min；formal 档未跑（12/50/81/10，预估 210 h，程序自告警不可行）",
+      "config": "stage8_w22：22 人（5/6/5/6）quick；29 人 Phase A fit-only 8/8 已完成（n_em=12,n_x=81,analytic,8 workers；墙钟约 2 h 20 min）",
       "artifacts": [
         "2_Data/Real_Data/New_Design/_pipeline/stage8_w22/",
         "2_Data/Real_Data/New_Design/_pipeline/stage8_d123/（10 月批 quick）",
+        "2_Data/Real_Data/New_Design/_pipeline/stage8_phase_a/",
+        "4_Reports/Stage8_PhaseA_结果审核_20261130.md",
         "1_Code/DDM_Core/twophase.py、hier.py、wfpt.py",
         "1_Code/Experiment/stage8_run.py、run_pipeline.py"
       ],
       "defects": [
         "M-T1 在 G1/G2/G4 非正定（n_flipped 1–2）⇒ σ 与 ELPD 不可引，仅 G1 可引（β_S +0.238，t≈2.0）",
         "M-T3 四组 Hessian 全正定、参数可报；Δz_S 四组全正",
-        "formal 210 h 不可行（超参数 Hessian 占 11,288 min / 78%），待定策略",
+        "29 人 Phase A 8/8 均停在 n_em=12，最后 EM step 0.0151–0.0540，未达 1e-4",
+        "纯似然 Hessian：M-T1 0/4 正定；M-T3 3/4 正定（G2 min −0.150）",
         "g1/g2 无模型级 JSON",
         "mapping.py:105 beta_P 固定 1.50",
         "manuscript.py:193 组号当 P",
         "M-T2 无似然（ramp.py 只造数据）"
       ],
-      "evidence": "stage8_w22 运行记录（8/8、24,716.9 s、22 人 5/6/5/6）；Stage8_真实数据二轮_20261026.md 第 4/24 行；stage8_d123/stage8_report.md"
+      "evidence": "stage8_w22 运行记录（8/8、24,716.9 s、22 人 5/6/5/6）；Stage8_PhaseA_结果审核_20261130.md（8/8、2 h 20 min、EM 未收敛、纯似然 Hessian）"
     },
     {
       "stage": 5,
       "name": "诊断",
       "status": "半通",
-      "config": "stage8_w22 输出上的诊断（Hessian / PPC / health）；rho 另有 17 人 quick 诊断",
+      "config": "29 人 Phase A fit-only 的 Hessian/EM 收敛审计；历史 w22 诊断保留对照",
       "artifacts": [
         "2_Data/Real_Data/New_Design/_pipeline/stage8_w22/",
+        "2_Data/Real_Data/New_Design/_pipeline/stage8_phase_a/",
+        "4_Reports/Stage8_PhaseA_结果审核_20261130.md",
         "Stage8_真实数据二轮_20261026.md",
         "1_Code/DDM_Core/stage8_health.py",
         "_scratch/check_rho_power.py"
       ],
       "defects": [
-        "M-T3 四组 Hessian 全正定、参数可报；Δz_S 四组全正",
-        "M-T1 在 G1/G2/G4 非正定（n_flipped 1–2）⇒ σ 与 ELPD 不可引，仅 G1 可引（β_S +0.238，t≈2.0）",
+        "M-T1 含先验仅 G2 非正定；纯似然四组全非正定，ρ 被试众数 27/29 >2.65，正式判不可识别",
+        "M-T3 含先验四组正定；纯似然仅 G1/G3/G4 正定，G2 min=−0.150",
         "PPC：RT 过散 1.7-2.2 倍、正确率高估 4-5pt",
-        "rho 在 17 人 quick 下四组 Hessian 非正定（SE 1.40-21.45），22 人未单列 rho 诊断"
+        "8/8 均未达到 EM 收敛阈值；当前参数与 Hessian 只能作门控/诊断，不能作最终定量"
       ],
-      "evidence": "stage8_w22 运行记录；Stage8_真实数据二轮_20261026.md §二/§三（17 人 quick 历史）"
+      "evidence": "Stage8_PhaseA_结果审核_20261130.md；audit_stage8_phase_a_results.py：结构 PASS、EM 0/8 收敛"
     },
     {
       "stage": 6,
@@ -267,15 +272,15 @@
     { "id": "M2", "name": "首批 88 人数据入库与清洗", "status": "已完成", "progress": 100, "evidence": "EXP_data_combined.csv 87 人/45,240 试次；verify_thesis_tables.py", "planned": "2026-10-24（已过）" },
     { "id": "M3", "name": "第二批采集至 55 人", "status": "已完成", "progress": 100, "evidence": "55 份 CSV（14/12/16/13，11-29 清点），31,680 正式试次；总量达标，但主分析 29（8/6/8/7）四组仍 < 10", "planned": "2026-11-29（已过）" },
     { "id": "M4", "name": "筛查口径定稿", "status": "已完成", "progress": 100, "evidence": "2026-11-29 定稿：事前硬阈值（intake.py L236-L237，7d33cb7）+ 自身 W=1800 参照三段；主分析 29（8/6/8/7）/ 敏感性 23 / 剔除 3（G1_S5、G3_S1、G4_S3）；30（8/6/9/7）为仅遗漏率敏感性；逐行剔只删行不作废被试；正文数据质量节与论文口径改写归入 M14", "planned": "2026-11-29（已过）" },
-    { "id": "M5", "name": "Stage8 quick 流程跑通（17 人）", "status": "已完成", "progress": 100, "evidence": "stage8_d123/stage8_results.json + stage8_report.md；pipeline_report.md", "planned": "2026-10-26（已过）" },
-    { "id": "M6", "name": "Stage8 formal 重跑", "status": "不可行待定", "progress": 0, "evidence": "formal 档预估 210 h（超参数 Hessian 占 11,288 min / 78%），程序自告警不可行；待定策略（降档 / 减参 / 换算法）", "planned": "待定" },
-    { "id": "M7", "name": "M-T1 诊断转正（n_flipped=0）", "status": "未开始", "progress": 0, "evidence": "四组 M-T1 n_flipped 全=1", "planned": "2026-12 上旬" },
-    { "id": "M8", "name": "M-T3 参数估计可引", "status": "已完成", "progress": 100, "evidence": "stage8_w22（22 人 5/6/5/6，8/8，24,716.9 s ≈ 6 h 52 min）：M-T3 四组 Hessian 全正定、参数可报；M-T1 仅 G1 可引（G1/G2/G4 非正定，n_flipped 1–2）", "planned": "2026-11-17（已过）" },
+    { "id": "M5", "name": "Stage8 quick 流程跑通（22 人 w22）", "status": "已完成", "progress": 100, "evidence": "stage8_w22：22 人 5/6/5/6，8/8 模型完成，24,716.9 s；stage8_d123 为 17 人历史产物", "planned": "2026-11-17（已过）" },
+    { "id": "M6", "name": "Stage8 Phase A（29 人 fit-only）技术执行", "status": "已完成", "progress": 100, "evidence": "2026-11-30 19:32–21:53，8/8 任务 returncode=0，墙钟约 2 h 20 min；无 LOO/PPC；结构审计 PASS", "planned": "2026-11-30（已过）" },
+    { "id": "M7", "name": "M-T1 识别性判定", "status": "已完成", "progress": 100, "evidence": "29 人 Phase A：纯似然 Hessian 四组全非正定；ρ 被试众数 27/29 >2.65，点估计 2.75–2.84 逼近上界 3；正式判本设计下不可识别", "planned": "2026-11-30（已过）" },
+    { "id": "M8", "name": "M-T3 参数估计可引", "status": "进行中", "progress": 75, "evidence": "Phase A：纯似然 G1/G3/G4 正定、G2 min=−0.150；四条 M-T3 热启动续算于 2026-12-02 12:13 启动，目标是 step<1e-4，每轮原子落盘", "planned": "2026-12-02 续算中" },
     { "id": "M9", "name": "模型比较谱系判决", "status": "已完成", "progress": 100, "evidence": "GP 0/40、形状族 8.8ms<2SE、M-T1/M-T3 不可引用", "planned": "2026-11-07（已过）" },
     { "id": "M10", "name": "研究四行为层匹配专属性", "status": "已完成", "progress": 100, "evidence": "ΔRT +59.3 t=5.59；ΔACC +14.4 t=4.21；17/17 同向", "planned": "2026-10（已过）" },
     { "id": "M11", "name": "研究五跨研究基准重算", "status": "已完成", "progress": 100, "evidence": "87 可用/8,634 单元；71 个可算 ΔRT；中位 75.9ms", "planned": "2026-10（已过）" },
     { "id": "M12", "name": "设计点留出预测（34 人）", "status": "已完成", "progress": 100, "evidence": "核验_设计点留出预测_20261108.md；遗漏 0.705、RT 0.809（31/34）", "planned": "2026-11-08（已过）" },
-    { "id": "M13", "name": "论文 v5.1 正文初稿", "status": "已完成", "progress": 100, "evidence": "docx 77 页/26 图/27 表/58 文献；自检全过", "planned": "2026-11-03（已过）" },
+    { "id": "M13", "name": "论文 v5.3 正文初稿", "status": "已完成", "progress": 100, "evidence": "v5.3 docx 95 页、26 图、35 表、73 文献；模型章仍为 17 人历史口径", "planned": "2026-11-29（已过）" },
     { "id": "M14", "name": "数字与术语收口", "status": "进行中", "progress": 31, "evidence": "13 项清单完成 4 项；16 处超时率未改", "planned": "2026-11 下旬" },
     { "id": "M15", "name": "docx 重建（宿主）", "status": "未开始", "progress": 0, "evidence": "docx mtime 2026-11-03 早于 md；需宿主执行", "planned": "2026-12 上旬" },
     { "id": "M16", "name": "三对最小配对补证", "status": "未开始", "progress": 0, "evidence": "§3.2 承诺，正文无报告", "planned": "2026-11 下旬" },
@@ -310,13 +315,13 @@
     {
       "id": "P0-3",
       "tier": "P0",
-      "task": "formal 档重跑（n_em/n_draws/n_x/n_ppc=12/50/81/10）",
-      "why": "现有 stage8_d123 是 quick，自述不用于论文定量",
+      "task": "M-T3 热启动 EM 续算至 step<1e-4",
+      "why": "29 人 Phase A 8/8 停在 n_em=12；G2 M-T3 的纯似然 Hessian 仍非正定",
       "depends_on": ["P0-1 数据定编", "P0-2 口径", "P0-4", "P0-5"],
-      "person_days": [2, 4],
-      "calendar": "计算 30-40h，过夜 2-3 天",
+      "person_days": [1, 2],
+      "calendar": "代码+续算，待授权",
       "can_parallel": false,
-      "risk": "中高：M-T1 可能仍 n_flipped=1；计算中断"
+      "risk": "中高：续算后 Hessian 仍可能非正定；必须保留当前 Phase A 产物"
     },
     {
       "id": "P0-4",
@@ -598,27 +603,27 @@
   "conflicts": [
     {
       "id": "N1",
-      "topic": "W=300 遗漏率 72.3% vs 85.8%（W=1500：6.7% vs 12.9%）",
-      "status": "待确认",
-      "values": ["72.3%/6.7%（表 3-1/4-1）", "85.8%/12.9%（摘要/§4.3.1/§10.1）", "重算真遗漏 71.6%/5.2%；1-ACC 85.8%/10.9%"],
-      "evidence": "根因定位到 _spe_baseline_load.py:186：变量名 timeout 实算 (Correct==0).sum()；正文未改、处置未拍板",
-      "blocks": ["摘要", "§4.3.1", "§10.1", "表 8-4 表头", "研究一截断结论", "docx 重建", "答辩口径"]
+      "topic": "旧 W=300：85.8% 是 1−ACC，不是遗漏率",
+      "status": "已收口",
+      "values": ["真遗漏 71.6%", "1−ACC 85.8%", "本设计最小 W=799.98 ms"],
+      "evidence": "verify_thesis_tables.py D1/D2；v5.3 摘要已分开登记",
+      "blocks": []
     },
     {
       "id": "N2",
-      "topic": "表 4-1 的 G2 = +17.05",
-      "status": "待确认",
-      "values": ["+17.05（表 4-1）", "合并 -12.9", "被试均 +9.7", "仅匹配 -8.0"],
-      "evidence": "87 人任何口径都复现不出；SPE_Bayesian_Analysis.ipynb:1529 有 -17.050831/n=12，翻号仍对不上；G2 逐被试有效试次极不对称",
-      "blocks": ["表 4-1", "研究一 W=600 档", "三对最小配对", "表 8-4「独立复现」表述"]
+      "topic": "G2 的符号",
+      "status": "已收口",
+      "values": ["表 5-1：−17.05", "原始 notebook：−17.050831 / n=12", "D2 +9.7：窗内、被试均另一口径"],
+      "evidence": "v5.3 表 5-1 与 SPE_Bayesian_Analysis.ipynb:1529",
+      "blocks": []
     },
     {
       "id": "N3",
-      "topic": "§3.4「8 个参数」与 CRLB 判死 beta_ST / Delta_a",
-      "status": "待确认",
-      "values": ["正文：8 个被试内自由参数", "CRLB：beta_ST 2248/2281 组，Delta_a 658/661", "审计：beta_P 12人/组 ±15%、40人/组 ±10%"],
-      "evidence": "md 已删「均可估」但未写 CRLB 分级；docx 仍旧版",
-      "blocks": ["§3.4", "§7 参数表", "摘要贡献一", "答辩「哪些参数可估」追问"]
+      "topic": "8 个参数 = 进入估计集，不等于均可估",
+      "status": "已收口",
+      "values": ["d_ref/a_ref/t0 可用", "β_T/β_S 需更多人", "Δa/β_ST 不可估"],
+      "evidence": "v5.3 §3.5/§8.2；假设对照 v1 §3.1",
+      "blocks": []
     }
   ],
   "time_estimate": {

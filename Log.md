@@ -1,4 +1,113 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# 版本更新日志
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# 版本更新日志
+
+---
+
+## v0.44 (2026-12-02) M-T3 热启动续算与周期 cmd 闪窗修复
+
+**责任人**：蔡振辛
+
+### 修复
+- 确认周期性黑色 cmd 闪窗来自已完成的 `DSH_stage8_phase_a_watch`：触发器每 1 分钟以交互式 `cmd.exe` 启动看板，8/8 完成后每次读取状态即退出。
+- 已停用该计划任务；`Next Run Time=N/A`、`Status=Disabled`，`watch.log` 不再增长。
+- 旧 `DSH_stage8` / `DSH_stage8_watch` 是一次性触发器，不是分钟级闪窗来源。
+
+### M-T3 continuation
+- `hier.hier_fit` 支持向量 `log_sigma_init` 与逐轮 callback，可从已保存 `modes/mu/log_sigma` 热启动。
+- 新增 `1_Code/Experiment/stage8_phase_a_continue_mt3.py`：仅续算四条 M-T3；每轮原子写检查点；父进程、worker 均有锁；崩溃后从最近一轮恢复。
+- 新增隐藏任务 `DSH_stage8_mt3_continue`：由 `pythonw.exe` 直接启动，worker 使用 `CREATE_NO_WINDOW`，不经过 `cmd.exe`；每 5 分钟只负责掉线恢复。
+- 新增 `check_stage8_phase_a_continue.py` 7/7；`check_stage8_run.py` 43/43；一致性自检全过。
+
+### 启动
+- 2026-12-02 12:12:57 启动；四个 M-T3 worker 同时运行。
+- 目标 `step<1e-4`，最多追加 96 轮；不重算 M-T1，不运行 LOO/ELPD/PPC。
+- 看板：`2_Data/Real_Data/New_Design/_pipeline/stage8_phase_a_mt3_continue/status.html`。
+
+---
+
+## v0.43 (2026-11-30) Stage 8 Phase A 完成与结果审计
+
+**责任人**：蔡振辛
+
+### 运行
+- 29 人 Phase A 在 19:32:52–21:53:02 完成，8/8 任务 `returncode=0`，墙钟约 2 h 20 min；无输入拒绝、无 LOO/PPC。
+- checkpoint、逐任务 group JSON 与最终合并结果的 `fit/hyper/seconds` 核心字段一致。
+
+### 审核结论
+- 8 个拟合均停在 `n_em=12`，最后 step 0.0151–0.0540，均未达到 `1e-4`，不能视为最终收敛。
+- 官方含先验 Hessian 仅 G2 M-T1 非正定；用同一 `modes/covs` 去掉先验后，M-T1 四组全部非正定，M-T3 仅 G2 非正定（min −0.150）。
+- M-T1 的 `ρ` 四组点估计 2.75–2.84，29 个被试众数中 27 个 >2.65，贴近上界 3；正式口径停止 M-T1 LOO/ELPD。
+- M-T3 暂只算门控初过，G2 依赖先验曲率；EM 未收敛前不作最终参数或模型比较。
+
+### 交付
+- 新增 `4_Reports/Stage8_PhaseA_结果审核_20261130.md`。
+- 新增 `1_Code/Experiment/exp_Check/audit_stage8_phase_a_results.py`，可重复检查结构、EM 收敛、含先验/纯似然 Hessian 与 M-T1 `ρ`。
+
+---
+
+## v0.42 (2026-11-30) Stage 8 Phase A 专用监控与掉线自愈
+
+**责任人**：蔡振辛
+
+### 新增
+- `1_Code/Experiment/stage8_phase_a_watch.py`：29 人 fit-only 专用网页/文本/作业面板监控；从 group JSON 读完成与 Hessian，从主控及 Python 子进程读存活、累计 CPU 和周期 CPU 增量。
+- `1_Code/Experiment/_stage8_phase_a_watch.cmd`：注册为 Task Scheduler `DSH_stage8_phase_a_watch`，每 30 s 刷新，主控消失时按冷却与次数上限自动恢复。
+- `1_Code/Experiment/_stage8_phase_a_launch.cmd`：固定 `--resume` 的人工/自动恢复入口；启动前检查主控 PID，两个脚本均为 CRLF。
+- `1_Code/Experiment/exp_Check/check_stage8_phase_a_watch.py`：8 项看板与健康逻辑测试。
+
+### 加固
+- `stage8_phase_a.py` 发布 `orchestrator.json`、记录 worker PID，并增加 OS 单例锁；重复编排器会被拒绝，进程退出后锁自动释放。
+- launcher 重复调用时识别已存活主控并跳过；测试中实际验证了跳过路径。
+- 看板明确标注“LOO/ELPD/PPC 未运行”，不把 Hessian 完成写成完整模型比较。
+
+### 运行与验证
+- 作业面板 id：`stage8_phase_a`；网页：`2_Data/Real_Data/New_Design/_pipeline/stage8_phase_a/status.html`。
+- 实跑观察：主控 PID 60636 存活，7 个 worker 每轮各增加约 40 s CPU；组 4 M-T3 已完成，`n_flipped=0`、`eig_min=2.72`、`max|θ|=4.77`。
+- `check_stage8_phase_a.py` 7/7、`check_stage8_phase_a_watch.py` 8/8、`py_compile` 全过；计划任务至少一次独立拉起监控进程并写出新快照。
+
+---
+
+## v0.41 (2026-11-30) Stage 8 formal-lite 执行层与 Phase A
+
+**责任人**：蔡振辛
+
+### 代码与口径
+- `stage8_run.py`：增加 `--models` 与 `--fit-only`；analytic 成为 CLI 默认 Hessian；批处理保护改为非零退出；成本预估加入 n_x 与 w22 实测校准。
+- `stage8_run.py`：新增 `--p-between-neutral`，组内令 `β_P=β_SP=0`，避免固定 P 偏移被 `d_ref` 吸收。
+- PPC 与 LOO 解耦：`--n-ppc` 只控制 PPC；M-T1 PPC 明确拒绝，因现有 sampler 仍是单阶段 M-T3。
+- `run_pipeline.py`：增加 `--allow-large` 透传；formal profile 启用 P 组内中性化。
+- 新增 `1_Code/Experiment/stage8_phase_a.py`：29 人主分析样本按 8 个 group×model worker 运行 fit-only。
+
+### 验证
+- `check_stage8_run.py` 43/43。
+- `check_stage8_phase_a.py` 6/6。
+- `check_run_pipeline.py` 14/14。
+- 合成 M-T3 fit-only 实跑通过；没有误触发 PPC/LOO/ELPD。
+
+### 运行
+- 2026-11-30 19:32 启动真实 Phase A，PID 60636。
+- 29 人：8/6/8/7；配置 `n_em=12,n_x=81,n_draws=50,analytic,p-between-neutral,n_ppc=0,fit-only`。
+- 运行状态：`2_Data/Real_Data/New_Design/_pipeline/stage8_phase_a/status.json`。
+
+---
+
+## v0.40 (2026-11-30) Overview 审校、P/T/W 依据与模型谱系重构
+
+**责任人**：蔡振辛
+
+### 内容
+- 新增 `6_Workbench/Overview/01_研究逻辑/P_T_W_选点依据_20261130.md`：区分文献先例、理论形式、帧量化/识别性约束与项目经验证据；确认 Sui et al. (2012) 的 100 ms SMT 锚点、Falbén et al. (2020) 的短呈现与漂移作用、Palestro et al. (2018) 的时间要求/收缩边界依据。
+- 新增 `6_Workbench/Overview/审校记录_20261130.md`：记录 T/W 精确值、P=0 语义、55/29/22 样本口径、85.8% 与 72.3% 区分、G2 符号、8 参数措辞、数据资产表行数和模型谱系问题。
+- `6_Workbench/Overview/index.html`：页二将单一谱系链重构为“行为层函数族 → DDM 局部线性编码 → 漂移时间形状（M-T1/M-T2/M-T3 曲线）”三层，加入公式、状态和样本口径；页一/三同步校正旧待确认项。
+- `研究流程图.svg/.png` 与说明同步：T=33.33/83.33/149.99/249.98 ms，W=799.98/1199.9/1799.9 ms；模型结果标为 22 人 quick，29 人主分析待重拟合；旧三处待确认改为口径校正。
+- 研究问题、路径、代码地图、参数表、工作流、进度看板、里程碑和数据资产清单同步；旧 11-16/11-17 快照加历史标识，项目内待办清单明确为非权威。
+
+### 验证
+- `python -X utf8 _交接/_tools/一致性.py` 全过。
+- HTML 本地引用 5/5 存在、无重复 id；SVG 27/27 节点；JSON 可解析；`git diff --check` 无空白错误。
+- `研究流程图.png` 按 5375×3500 重生成并目检；页二在 1600 px 与 760/800 px 下检查布局与换行。
+
+### 边界
+- 29 人 Stage 8 未重拟合；current model readout remains 22-person quick.
 
 ---
 

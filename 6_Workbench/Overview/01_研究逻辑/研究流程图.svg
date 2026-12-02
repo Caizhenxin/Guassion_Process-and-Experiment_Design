@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1120" viewBox="0 0 1720 1120" role="img" aria-labelledby="figTitle figDesc">
   <title id="figTitle">研究流程图：Ω→θ→行为，四道关口与三个判据</title>
-  <desc id="figDesc">主链为设计空间、过程参数与行为三段；四道关口依次为设计层、似然层、模型层、基准层，分别由研究一至研究五把守；三个判据为可估、可读、可比；右侧列出否证、未闭合与三处待确认。</desc>
+  <desc id="figDesc">主链为设计空间、过程参数与行为三段；四道关口依次为设计层、似然层、模型层、基准层，分别由研究一至研究五把守；三个判据为可估、可读、可比；右侧列出否证、未闭合与三处口径校正。</desc>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -32,16 +32,16 @@
   <rect x="0" y="0" width="1720" height="1120" fill="#ffffff"/>
 
   <text class="t-title" x="60" y="46">研究流程图：Ω → θ → 行为，四道关口与三个判据</text>
-  <text class="t-sub" x="60" y="74">C1 可估：ρ 与 d_ref 共线、β_P 需 164 人　｜　C2 可读：Δz_S 四组全正、β_S 仅 P=0 站得住　｜　C3 可比：只作描述性并置。数字引自《研究方法学主线_总纲_v1》、假设对照 v1、v5.1 正文。</text>
+  <text class="t-sub" x="60" y="74">口径 2026-11-30　｜　C1：ρ 不可估、β_P 需 164 人　｜　C2：Δz_S 四组全正（22 人 quick）　｜　C3：只作描述性并置。29 人主分析尚未重拟合。</text>
 
   <!-- ============ 主链 ============ -->
   <g data-node="omega">
     <rect x="60" y="100" width="350" height="126" rx="8" fill="#eef4f9" stroke="#9fb8cc" stroke-width="1.4"/>
     <text class="box-title" x="76" y="128">Ω 设计空间（三轴三约束）</text>
-    <text class="body-s" x="76" y="152">P：0 / 8 / 32 / 120，被试间，4 个固定水平</text>
-    <text class="body-s" x="76" y="171">T：33.3 / 83.3 / 150 / 250 ms，被试内</text>
-    <text class="body-s" x="76" y="190">W：800 / 1200 / 1800 ms，block</text>
-    <text class="body-s" x="76" y="209">P 只采 4 个固定点；Ω 连续，仅邻域可谈</text>
+    <text class="body-s" x="76" y="152">P：0 / 8 / 32 / 120，被试间；P=0 为“无额外练习”</text>
+    <text class="body-s" x="76" y="171">T：33.33 / 83.33 / 149.99 / 249.98 ms（2/5/9/15 帧）</text>
+    <text class="body-s" x="76" y="190">W：799.98 / 1199.9 / 1799.9 ms（48/72/108 帧）</text>
+    <text class="body-s" x="76" y="209">Ω 连续；只在少数点采样，仅邻域可谈</text>
   </g>
 
   <line x1="410" y1="163" x2="463" y2="163" stroke="#2b5f8a" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
@@ -67,7 +67,7 @@
   </g>
 
   <rect x="60" y="240" width="1220" height="38" rx="6" fill="#f8fafc" stroke="#dbe5ee"/>
-  <text class="body-s" x="76" y="257">推断（主张）：行为 → θ　│　生成（仅作 PPC，未通过）：θ → 行为</text>
+  <text class="body-s" x="76" y="257">推断（主张）：行为 → θ　│　生成（仅作 PPC，未通过）：θ → 行为　│　模型结果：22 人 quick</text>
   <text class="body-s" x="76" y="273">设计（主张）：Ω 原则上连续，只采少数固定点；现有证据仅支持局部邻域——GP 未恢复整体曲面（LOCV 负相关），线性映射仅在已采样点邻域内成立。</text>
 
   <!-- ============ 关口 1 ============ -->
@@ -88,13 +88,13 @@
   </g>
   <text class="label" x="300" y="316">把守什么</text>
   <text class="body" x="300" y="340">P：四固定水平，被试间；主分析 29（8/6/8/7）&lt; MIN_N_HIER=10</text>
-  <text class="body" x="300" y="360">T：四档被试内，P(RT&lt;T)=0.0000</text>
-  <text class="body" x="300" y="380">W：三档 block；旧数据 300–1500 ms</text>
+  <text class="body" x="300" y="360">T：四档被试内；当前模拟 P(RT&lt;T)≈0</text>
+  <text class="body" x="300" y="380">W：三档 block；旧数据另含 300–1500 ms</text>
   <line x1="826" y1="302" x2="826" y2="386" stroke="#dbe5ee"/>
   <text class="status-ok" x="840" y="316">R1 支持（行为层）</text>
   <text class="body-s" x="840" y="338">W 300→1500：ΔRT −3.3 → +62.6 ms</text>
   <text class="body-s" x="840" y="358">按 W 分块单调、逐组不单调</text>
-  <text class="body-s" x="840" y="378">超时/遗漏 85.8%↔72.3% 待确认</text>
+  <text class="body-s" x="840" y="378">85.8%=1−ACC；真遗漏 71.6%</text>
 
   <!-- 关口 2 -->
   <g data-node="gate2">
@@ -137,18 +137,18 @@
   <g data-node="s4">
     <rect x="288" y="526" width="86" height="84" rx="6" fill="#eaf2f7" stroke="#a9c2d5"/>
     <text class="study" x="331" y="562" text-anchor="middle">研究四</text>
-    <text class="study-sub" x="331" y="584" text-anchor="middle">ρ / Δz_S</text>
-    <text class="study-sub" x="331" y="600" text-anchor="middle">匹配</text>
+    <text class="study-sub" x="331" y="584" text-anchor="middle">22 人 quick</text>
+    <text class="study-sub" x="331" y="600" text-anchor="middle">29 主分析待跑</text>
   </g>
   <text class="label" x="392" y="540">把守什么</text>
-  <text class="body" x="392" y="564">谱系：GP × → 形状族 ×（不可裁定）→ lin ✓ 采用</text>
-  <text class="body" x="392" y="584">→ M-T1 / M-T3（嵌套检验）；M-T2 仅论证支线（无似然）</text>
+  <text class="body" x="392" y="564">映射：线性 ×；GP ×；形状族不可裁定 → θ 层用 lin 局部近似</text>
+  <text class="body" x="392" y="584">时间形状：M-T1 / M-T3 嵌套；M-T2 仅生成器（无似然）</text>
   <text class="body" x="392" y="604">ρ 的 Hessian/SE；W0 vs W1 仅支线比较；exp 形状未采用</text>
   <line x1="826" y1="526" x2="826" y2="610" stroke="#dbe5ee"/>
   <text class="status-mid" x="840" y="540">部分否证</text>
   <text class="body-s" x="840" y="562">1.232 &gt; 1.135；恢复 0/40；8.8 &lt; 16 ms</text>
   <text class="body-s" x="840" y="582">M-T1：G1/G2/G4 非正定；M-T3 四组正定</text>
-  <text class="body-s" x="840" y="602">Δz_S 四组全正；β_S 仅 G1 站得住（+0.238）</text>
+  <text class="body-s" x="840" y="602">22 人 quick：Δz_S 全正；β_S 仅 G1 站得住</text>
 
   <!-- 关口 4 -->
   <g data-node="gate4">
@@ -254,19 +254,19 @@
     <text class="body-s" x="1318" y="526">④　　 基准口径与研究四互为前提</text>
   </g>
 
-  <text class="label" x="1306" y="572">待确认（3 处，不择一）</text>
-  <rect x="1306" y="580" width="338" height="176" rx="6" fill="#fdf2f2" stroke="#c98a8a" stroke-dasharray="5 3"/>
+  <text class="label" x="1306" y="572">口径校正（3 处，已收口）</text>
+  <rect x="1306" y="580" width="338" height="176" rx="6" fill="#eef7f2" stroke="#9cc4ae"/>
   <g data-node="c1">
-    <text class="body-s" x="1318" y="602" font-weight="700">① W=300 ms 遗漏率</text>
-    <text class="body-s" x="1318" y="620">72.3%（表 3-1/4-1）与 85.8%（摘要）</text>
+    <text class="body-s" x="1318" y="602" font-weight="700">① 旧 W=300 的两个比例</text>
+    <text class="body-s" x="1318" y="620">85.8%=1−ACC；真遗漏为 71.6%</text>
   </g>
   <g data-node="c2">
-    <text class="body-s" x="1318" y="650" font-weight="700">② G2 +17.05 的出处</text>
-    <text class="body-s" x="1318" y="668">表 4-1 +17.05　表 8-4 D2 +9.7</text>
+    <text class="body-s" x="1318" y="650" font-weight="700">② G2 的符号</text>
+    <text class="body-s" x="1318" y="668">表 5-1 与原 notebook 均为 −17.05</text>
   </g>
   <g data-node="c3">
-    <text class="body-s" x="1318" y="698" font-weight="700">③ §3.4「8 参数均可估」</text>
-    <text class="body-s" x="1318" y="716">与 β_ST 2248 / Δa 658 人/组冲突</text>
+    <text class="body-s" x="1318" y="698" font-weight="700">③「8 个参数」= 进入估计集</text>
+    <text class="body-s" x="1318" y="716">不等于均可估；β_ST / Δa 仍判死</text>
   </g>
 
   <text class="label" x="1306" y="784">判定（26 行假设）</text>
@@ -300,12 +300,12 @@
   <text class="note" x="380" y="997">判据（可估→可读→可比）</text>
   <rect x="592" y="986" width="18" height="12" rx="2" fill="#fbf0f0" stroke="#d9b0b0"/>
   <text class="note" x="616" y="997">否证 / 不支持</text>
-  <rect x="726" y="986" width="18" height="12" rx="2" fill="#fdf2f2" stroke="#c98a8a" stroke-dasharray="4 2"/>
-  <text class="note" x="750" y="997">待确认（不择一）</text>
+  <rect x="726" y="986" width="18" height="12" rx="2" fill="#eef7f2" stroke="#9cc4ae"/>
+  <text class="note" x="750" y="997">口径校正（已收口）</text>
   <rect x="876" y="986" width="18" height="12" rx="2" fill="#fdfbf5" stroke="#c8a866" stroke-dasharray="4 2"/>
   <text class="note" x="900" y="997">预测边界（不属判据）</text>
 
   <text class="note" x="60" y="1026">口径：④ 的百分位分母为 71 个可算 ΔRT 数据集（非 87 可用、非 96 分片）；② 的覆盖率除 SPE_v 外为 0–28%。CRLB 两套登记（假设对照 v1 / 2026-10-24 重跑）不得混用。</text>
   <text class="note" x="60" y="1046">出处：总纲 v1 §1/§2/§3/§5/§8/§9；假设对照 v1 §2.4/§2.6/§3.1/§4；v5.1 §4.3/§4.4/§6.4/§7.3/§8.2–8.4/§9.5；代码模型审计 §4.3/§5。</text>
-  <text class="note" x="60" y="1066">本图不新增、不估算、不四舍五入任何数字；三处已知冲突仅登记、不择一。</text>
+  <text class="note" x="60" y="1066">本图按 2026-11-30 程序与一手产物校正；精确 T/W 值不再用整数替代；29 人模型主分析尚未重拟合。</text>
 </svg>

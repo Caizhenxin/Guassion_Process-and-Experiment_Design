@@ -268,7 +268,7 @@ def subject_map_laplace(sub: dict, x_init, mu, log_sigma,
 def hier_fit(subjects: list[dict], x_init: list | None = None,
              mu_init=None, log_sigma_init=float(np.log(0.4)),
              n_em: int = 12, tol: float = 1e-4, maxiter: int = MAX_MODE_ITER,
-             verbose: bool = False) -> dict:
+             verbose: bool = False, iteration_callback=None) -> dict:
     """拉普拉斯-EM 拟合群体分布，返回超参数与逐被试众数。
 
     Returns
@@ -281,6 +281,11 @@ def hier_fit(subjects: list[dict], x_init: list | None = None,
     前者是"某次众数搜索优化失败、退回 `x_init`"的次数（该被试的众数其实是起点），
     后者是"目标函数在某个扰动点非有限"的次数（会让 L-BFGS-B 的数值梯度失效）。
     两者都会被 `subject_map_laplace` 静默吸收（见主计划 D51）。
+
+    ``log_sigma_init`` 可传标量或长度 ``k`` 的向量，用于从已保存状态热启动。
+    ``iteration_callback`` 在每一轮 M 步后收到 ``mu`` / ``log_sigma`` /
+    ``x_next`` / ``step`` 的独立副本，供长作业逐轮原子落盘；默认 ``None``
+    不改变既有调用行为。
     """
     n = len(subjects)
     k = len(subjects[0]["names"])
@@ -293,7 +298,16 @@ def hier_fit(subjects: list[dict], x_init: list | None = None,
     x_cur = [np.asarray(v, float).ravel() for v in x_init]
     mu = (np.mean(np.array(x_cur), axis=0) if mu_init is None
           else np.asarray(mu_init, float).ravel())
-    log_sigma = np.full(k, float(log_sigma_init))
+    if mu.size != k:
+        raise ValueError(f"mu_init 长度必须是 {k}，收到 {mu.size}")
+    ls_init = np.asarray(log_sigma_init, float).ravel()
+    if ls_init.size == 1:
+        log_sigma = np.full(k, float(ls_init[0]))
+    elif ls_init.size == k:
+        log_sigma = ls_init.copy()
+    else:
+        raise ValueError(
+            f"log_sigma_init 必须是标量或长度 {k}，收到 size={ls_init.size}")
     history = []
 
     for it in range(int(n_em)):
@@ -319,6 +333,18 @@ def hier_fit(subjects: list[dict], x_init: list | None = None,
                         "log_marginal_sum": float(np.sum(lms))})
         mu, log_sigma = mu_new, log_sigma_new
         x_cur = modes
+        if iteration_callback is not None:
+            iteration_callback({
+                "it": it,
+                "step": step,
+                "mu": mu.copy(),
+                "log_sigma": log_sigma.copy(),
+                "x_next": np.array(modes, dtype=float),
+                "log_marginal_sum": float(np.sum(lms)),
+                "n_flipped": int(flips),
+                "n_fallback": int(fbs),
+                "n_nonfinite_g": int(nfg),
+            })
         if verbose:
             print(f"  EM {it:2d}: step={step:.5f}  logΣmarg={np.sum(lms):.4f}  "
                   f"sigma={np.exp(log_sigma)}")
