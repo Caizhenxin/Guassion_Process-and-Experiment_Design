@@ -23,7 +23,7 @@
     }
   },
   "summary": {
-    "current_stage": "v5.3 初稿完成 + 采集 55/55 + 行为主分析 29（8/6/8/7）+ Phase A 技术完成；M-T1 判不可识别，M-T3 四条热启动续算运行中",
+    "current_stage": "v5.3 初稿完成 + 采集 55/55 + 行为主分析 29（8/6/8/7）+ Phase A 技术完成；M-T1 判不可识别，M-T3 续算 4/4 完成（严格收敛 1/4）",
     "overall_percent": 74,
     "overall_basis": "8 环加权：设计10/采集20/预处理10/拟合20/诊断10/比较10/写作15/答辩5。采集 43→55（100%），加权 15.6→20.0；其余七环不变 ⇒ 10.0 + 20×1.00 + 8.0 + 10.0 + 7.0 + 8.0 + 10.5 + 0.5 = 74.0，取 74%",
     "collection": {
@@ -110,8 +110,8 @@
       },
       {
         "rank": 3,
-        "title": "Phase A 完成但科学结果未定稿",
-        "detail": "8/8 均在 n_em=12 达上限；纯似然 Hessian 下 M-T1 四组全非正定、M-T3 仅 G2 非正定。M-T1 停 LOO，M-T3 需续算。"
+        "title": "M-T3 收敛口径待拍板",
+        "detail": "M-T3 最终点纯似然 Hessian 4/4 正定，但 G1–G3 到 96 个追加轮上限；G4 严格收敛。需决定是否接受其余三组为数值平台。"
       }
     ]
   },
@@ -275,7 +275,7 @@
     { "id": "M5", "name": "Stage8 quick 流程跑通（22 人 w22）", "status": "已完成", "progress": 100, "evidence": "stage8_w22：22 人 5/6/5/6，8/8 模型完成，24,716.9 s；stage8_d123 为 17 人历史产物", "planned": "2026-11-17（已过）" },
     { "id": "M6", "name": "Stage8 Phase A（29 人 fit-only）技术执行", "status": "已完成", "progress": 100, "evidence": "2026-11-30 19:32–21:53，8/8 任务 returncode=0，墙钟约 2 h 20 min；无 LOO/PPC；结构审计 PASS", "planned": "2026-11-30（已过）" },
     { "id": "M7", "name": "M-T1 识别性判定", "status": "已完成", "progress": 100, "evidence": "29 人 Phase A：纯似然 Hessian 四组全非正定；ρ 被试众数 27/29 >2.65，点估计 2.75–2.84 逼近上界 3；正式判本设计下不可识别", "planned": "2026-11-30（已过）" },
-    { "id": "M8", "name": "M-T3 参数估计可引", "status": "进行中", "progress": 75, "evidence": "Phase A：纯似然 G1/G3/G4 正定、G2 min=−0.150；四条 M-T3 热启动续算于 2026-12-02 12:13 启动，目标是 step<1e-4，每轮原子落盘", "planned": "2026-12-02 续算中" },
+    { "id": "M8", "name": "M-T3 参数估计可引", "status": "部分", "progress": 85, "evidence": "M-T3 continuation 4/4：最终点纯似然 Hessian 4/4 正定；G4 总 EM=60 严格收敛，G1–G3 总 EM=108 到追加上限，最后 20 轮变化约 4%–9% 最终 SE", "planned": "待决定数值平台口径" },
     { "id": "M9", "name": "模型比较谱系判决", "status": "已完成", "progress": 100, "evidence": "GP 0/40、形状族 8.8ms<2SE、M-T1/M-T3 不可引用", "planned": "2026-11-07（已过）" },
     { "id": "M10", "name": "研究四行为层匹配专属性", "status": "已完成", "progress": 100, "evidence": "ΔRT +59.3 t=5.59；ΔACC +14.4 t=4.21；17/17 同向", "planned": "2026-10（已过）" },
     { "id": "M11", "name": "研究五跨研究基准重算", "status": "已完成", "progress": 100, "evidence": "87 可用/8,634 单元；71 个可算 ΔRT；中位 75.9ms", "planned": "2026-10（已过）" },

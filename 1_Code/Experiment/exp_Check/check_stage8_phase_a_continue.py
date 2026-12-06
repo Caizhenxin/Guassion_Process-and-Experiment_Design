@@ -94,7 +94,7 @@ def main() -> int:
             "started_at": "2026-12-02 11:00:00",
             "state": "running", "done": 1, "total": 4,
             "target_tol": 1e-4, "max_add_em": 96,
-            "scope": "M-T3 only; M-T1/LOO/ELPD/PPC 未运行",
+            "scope": "本轮设计仅运行 M-T3；M-T1/LOO/ELPD/PPC 按计划未运行（不是报错）",
             "tasks": [
                 {"group": g, "n_subjects": C.PA.EXPECTED_GROUPS[g],
                  "state": "running", "completed_add": 0, "total_em": 12,
@@ -106,7 +106,16 @@ def main() -> int:
         C.emit_board(args, st)
         h = (out / "status.html").read_text(encoding="utf-8")
         check("C7 continuation 看板正常落盘且明确标出边界",
-              (out / "status.json").is_file() and "M-T1/LOO/ELPD/PPC 未运行" in h)
+              (out / "status.json").is_file() and "按计划未运行" in h)
+
+    old_cfg = C.state_config(args, 1, "abc")
+    new_args = argparse.Namespace(
+        base_out=base, out=C.DEFAULT_OUT, max_add_em=192,
+        tol=1e-4, resume=True, job_id=None)
+    new_cfg = C.state_config(new_args, 1, "abc")
+    check("C8 允许只放宽最大轮数，并拒绝其他配置漂移",
+          C.config_compatible(old_cfg, new_cfg)
+          and not C.config_compatible(old_cfg, {**new_cfg, "target_tol": 1e-3}))
 
     print(f"\n共 {n_ok + len(fails)} 项，未通过 {len(fails)} 项"
           + (f"：{', '.join(fails)}" if fails else "。"))

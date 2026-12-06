@@ -561,7 +561,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <div class="m"><div class="mh"><span class="mid">M5</span><span class="pill ok">已完成</span></div><div class="txt">Stage8 quick 流程跑通（历史：17 人 → 22 人 w22 8/8）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M6</span><span class="pill ok">技术完成</span></div><div class="txt">29 人 Phase A fit-only 8/8（2 h 20 min；无 LOO/PPC）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M7</span><span class="pill ok">已判定</span></div><div class="txt">M-T1 本设计下不可识别（纯似然 4/4 非正定；ρ 贴界）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M8</span><span class="pill part">续算中</span></div><div class="txt">M-T3 四条热启动续算运行中（目标 EM step&lt;1e-4；每轮落检查点）</div><div class="mt"><div class="fill f-warn" style="width:75%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M8</span><span class="pill part">数值平台</span></div><div class="txt">M-T3 续算 4/4；Hessian 4/4 正定；G4 严格收敛，G1–G3 为 96 轮上限</div><div class="mt"><div class="fill f-warn" style="width:85%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M9</span><span class="pill ok">已完成</span></div><div class="txt">模型比较谱系判决</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M10</span><span class="pill ok">已完成</span></div><div class="txt">研究四行为层匹配专属性</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M11</span><span class="pill ok">已完成</span></div><div class="txt">研究五跨研究基准重算</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
@@ -826,7 +826,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
             <p>Phase A 纯似然 G1/G3/G4 正定，G2 min=−0.150 依赖先验；8/8 均未达 EM 收敛，续算前只能算门控初过。</p>
           </div>
         </div>
-        <div class="decision"><b>当前样本口径：</b>29 人 Phase A 的 M-T3 四条热启动续算正在运行，完成后才判断最终收敛与纯似然 Hessian；可引模型的定量依据仍是 <b>22 人 quick（5/6/5/6）</b>。M-T1 已判不可识别。</div>
+        <div class="decision"><b>当前样本口径：</b>29 人 Phase A 的 M-T3 四条热启动续算已全部产出；最终点 Hessian 4/4 正定，但严格收敛仅 G4。可作“数值平台解”讨论，仍不能写成四组严格收敛；M-T1 已判不可识别。</div>
       </div>
     </div>
   </div>

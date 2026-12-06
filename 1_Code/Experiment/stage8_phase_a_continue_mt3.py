@@ -214,6 +214,24 @@ def state_config(args, group: int, base_sha: str) -> dict:
     }
 
 
+def config_compatible(saved: dict, requested: dict, *, allow_extend: bool = True) -> bool:
+    """Allow increasing the iteration cap without invalidating saved EM state."""
+    if not isinstance(saved, dict):
+        return False
+    if saved == requested:
+        return True
+    keys = ["model", "group", "base_out", "base_groupsha256", "n_x",
+            "n_draws", "seed", "p_between_neutral", "target_tol"]
+    if any(saved.get(k) != requested.get(k) for k in keys):
+        return False
+    try:
+        old_cap = int(saved.get("max_add_em"))
+        new_cap = int(requested.get("max_add_em"))
+    except (TypeError, ValueError):
+        return False
+    return allow_extend and new_cap > old_cap
+
+
 def write_worker_progress(out_dir: Path, group: int, state: dict) -> None:
     atomic_json(progress_path(out_dir, group), state)
 
@@ -260,10 +278,16 @@ def worker_main(args) -> int:
     final_path = result_path(out_dir, group)
     existing = read_json(final_path)
     if args.resume and existing:
-        if existing.get("config") == cfg:
+        old_cap = int((existing.get("config") or {}).get("max_add_em") or 0)
+        compatible = config_compatible(existing.get("config") or {}, cfg)
+        if (existing.get("config") == cfg
+                or (compatible and existing.get("converged"))
+                or (compatible and old_cap >= int(args.max_add_em))):
             print(f"[{now()}] G{group} continuation result 已存在且配置一致 ⇒ 复用")
             return 0
-        raise SystemExit(f"{final_path} 的配置与本次不一致")
+        if not compatible:
+            raise SystemExit(f"{final_path} 的配置与本次不一致")
+        print(f"[{now()}] G{group} 从未收敛结果扩展到 {args.max_add_em} 轮")
 
     files = files_for_group(people_all, group)
     people, subs = build_subjects(files)
@@ -273,8 +297,9 @@ def worker_main(args) -> int:
     state_file = tdir / "continuation_state.json"
     state = read_json(state_file)
     if args.resume and state:
-        if state.get("config") != cfg:
+        if not config_compatible(state.get("config") or {}, cfg):
             raise SystemExit(f"{state_file} 的配置与本次不一致")
+        state["config"] = cfg
         print(f"[{now()}] G{group} 从 EM {state.get('completed_add', 0)} 个追加轮恢复")
     else:
         state = {
@@ -446,7 +471,7 @@ def parent_status(args, started_at: str, procs: dict[int, subprocess.Popen],
         "target_tol": float(args.tol),
         "max_add_em": int(args.max_add_em),
         "tasks": tasks,
-        "scope": "M-T3 only; M-T1/LOO/ELPD/PPC 未运行",
+        "scope": "本轮设计仅运行 M-T3；M-T1/LOO/ELPD/PPC 按计划未运行（不是报错）",
     }
 
 

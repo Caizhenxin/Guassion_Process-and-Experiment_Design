@@ -2,6 +2,57 @@
 
 ---
 
+## v0.47 (2026-12-03) M-T3 续算完成与关机结果审核
+
+**责任人**：蔡振辛
+
+### 运行
+- M-T3 continuation 于 2026-12-03 00:01:04 完成 4/4；00:04:00 自动关机守护确认结果齐全并发起 300 s 关机倒计时，随后正常关机。
+- G4 总 EM=60、step=9.14e-5，严格收敛。
+- G1/G2/G3 均追加 96 轮（总 EM=108），step=0.003696/0.003280/0.006673，达到上限但未达 `1e-4`。
+
+### 结果
+- 最终点含先验 Hessian 与纯似然 Hessian 均为 **4/4 正定**。
+- G2 纯似然 min eig 从 Phase A 的 −0.150 变为最终 +0.101。
+- G1–G3 最后 20 轮参数变化约为最终 SE 的 4%–9%，可描述为数值平台/慢漂移，不能称严格收敛。
+- 全部 fallback=0、subject Hessian flips=0、nonfinite=0，`max|θ|` 均 <5.04。
+- 新增 `4_Reports/Stage8_MT3_续算结果_20261203.md` 与自动关机守护。
+
+---
+
+## v0.46 (2026-12-02) M-T3 完成自动关机守护
+
+**责任人**：蔡振辛
+
+### 新增
+- `1_Code/Experiment/auto_shutdown_stage8_mt3.py`：保持系统唤醒；四组结果与汇总完成后发起 5 min 非强制关机；06:00 硬截止兜底。
+- 隐藏计划任务 `DSH_stage8_auto_shutdown`：直接 `pythonw.exe`，不产生 cmd 窗口；作业面板 id `stage8_auto_shutdown`。
+
+### 安全边界
+- 不使用 `shutdown /f`；有未保存程序时 Windows 可以阻止关机。
+- 每轮 EM 已原子落盘；取消关机使用 `shutdown /a`。
+- 当前运行状态：G4 完成；G1/G2/G3 继续，G2 已到 96 轮上限并进入收尾。
+
+---
+
+## v0.45 (2026-12-02) 导师汇报底稿与续算状态核验
+
+**责任人**：蔡振辛
+
+### 新增
+- `4_Reports/导师汇报_项目整体进展_20261202.md`：按研究思路演化、假设、设计与模型方法、结果清单、可/不可主张边界、汇报顺序整理。
+- `4_Reports/导师汇报_一页版_20261202.md`：会前快速浏览与导师拍板事项。
+
+### 假设确认
+- H1–H6 的实质内容不变；改变的是全局判据（可估→可读→可比）、H4 拆分、H5/H6 操作化，以及“预测”由核心目标降为边界讨论。
+
+### 运行核验
+- M-T3 continuation 没有整体断线：父进程与 G1/G2/G3 worker 存活；G4 已正常完成，因此只剩三个计算进程。
+- G4：总 EM=60、step=9.14e-5、纯似然 min eig=1.18、fallback=0、subject flips=0。
+- 截至 18:07，G1/G2/G3 分别追加 49/50/49 轮，step 约 0.0068/0.0059/0.0065；96 轮上限可能不足，需在到顶后决定延长或把收敛慢作为边界结果。
+
+---
+
 ## v0.44 (2026-12-02) M-T3 热启动续算与周期 cmd 闪窗修复
 
 **责任人**：蔡振辛
@@ -15,7 +66,7 @@
 - `hier.hier_fit` 支持向量 `log_sigma_init` 与逐轮 callback，可从已保存 `modes/mu/log_sigma` 热启动。
 - 新增 `1_Code/Experiment/stage8_phase_a_continue_mt3.py`：仅续算四条 M-T3；每轮原子写检查点；父进程、worker 均有锁；崩溃后从最近一轮恢复。
 - 新增隐藏任务 `DSH_stage8_mt3_continue`：由 `pythonw.exe` 直接启动，worker 使用 `CREATE_NO_WINDOW`，不经过 `cmd.exe`；每 5 分钟只负责掉线恢复。
-- 新增 `check_stage8_phase_a_continue.py` 7/7；`check_stage8_run.py` 43/43；一致性自检全过。
+- 新增 `check_stage8_phase_a_continue.py` 8/8；`check_stage8_run.py` 43/43；一致性自检全过。
 
 ### 启动
 - 2026-12-02 12:12:57 启动；四个 M-T3 worker 同时运行。
