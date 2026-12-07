@@ -296,7 +296,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
 <div class="top">
   <div>
     <h1>Guassion Process Experiment Design</h1>
-    <div class="sub">项目管理页 · 三标签 · 数据截至 2026-11-30 · 29 人 Phase A fit-only 已完成但 EM 未收敛；可引定量仍为 22 人 quick</div>
+    <div class="sub">项目管理页 · 三标签 · 数据截至 2026-12-03（答辩材料更新至 2026-12-06）· 29 人 M-T3 续算 4/4 完成：最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 为数值平台；论文第 8 章仍为 17 人阶段口径</div>
   </div>
   <div class="topright">
     <div class="note">数字均搬自 <span class="mono">6_Workbench/Overview/</span> 底稿，未新增、未换算、未四舍五入</div>
@@ -319,12 +319,13 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <p class="note" style="margin-top:10px">设计空间是一套逻辑；P 的 0/8/32/120、T 的 33.3–250 ms、W 的 800–1800 ms 只是它里面被实际采到的点，不是设计空间本身。</p>
     <div class="claims">
       <div class="claim"><span class="cid">C1 可估</span><p>在设计空间 Ω(P,T,W) 的本次采样点上，DDM 参数并非全部可估：ρ 与 d_ref 共线而不可估，β_P 需要 164 人才能到可用精度，只有一部分参数能被识别并估到有限精度。</p></div>
-      <div class="claim"><span class="cid">C2 可读</span><p>在估得出的参数里，起点偏移 Δz_S 四组全正；漂移优势 β_S 只在 P=0 组站得住（+0.238，t≈2.0），其余组贴近 0 或弱负——参数层的机制读数只到方向。</p></div>
+      <div class="claim"><span class="cid">C2 可读</span><p>在估得出的参数里，起点偏移 Δz_S 四组全正；β_S 在 22 人 quick 中只有 P=0 组站得住（+0.238，t≈2.0），29 人 M-T3 续算（数值平台解，待口径确认）四组点估计全正（0.171–0.250）——参数层的机制读数仍只到方向，未完成正式模型比较。</p></div>
       <div class="claim"><span class="cid">C3 可比</span><p>本项目读数与跨研究分布只能作描述性并置：ΔRT +33 ms 落在第 18.3 百分位、ΔACC +0.067 落在第 46.5 百分位，不构成显著性检验，也不构成外部效度。</p></div>
     </div>
     <p class="note" style="margin-top:14px">这里的「可估」指：在 P/T/W 这几个采样点上，该参数能否被这个设计<b>识别出来、估到有限精度、且不与别的参数共线</b>；它<b>不等于</b>「模型能否拟合数据」。拟合好坏属于生成方向（PPC），已降为边界讨论。</p>
     <p class="note">预测检验放在最后一章，作为边界讨论。</p>
     <p class="note">论文定位：方法论研究——交付的是设计空间在本次采样上的可估 / 可读 / 可比边界，不是 Ω→θ 的参数预测器。</p>
+    <p class="note"><b>项目状态：</b>研究链已闭环到「可交付初稿」——采集、29 人主分析、四层结论、论文 v5.3 初稿与答辩 PPT 初稿均已完成；但论文第 8 章仍为 17 人阶段口径、M-T3 报告口径待确认、条件性 PPC 未运行，因此项目尚未最终完成。</p>
   </div>
 
   <div class="grid2">
@@ -358,7 +359,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     </div>
     <div class="q">
       <div><span class="id">Q3</span> <span class="layer">模型层 · 研究三 + 研究四</span></div>
-      <p>给定 22 人 quick × 576 试次与 29 人 Phase A fit-only 审计结果，Ω→θ 的映射能支撑多复杂的模型？</p>
+      <p>给定 29 人 Phase A + M-T3 续算与 22 人 quick 对照，Ω→θ 的映射能支撑多复杂的模型？</p>
       <div class="deps">依赖：Q1。被依赖：Q4</div>
     </div>
     <div class="q">
@@ -468,7 +469,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <a class="figban" href="01_研究逻辑/研究流程图.svg" target="_blank" style="display:block;text-decoration:none">
       <img src="01_研究逻辑/研究流程图.svg" alt="研究流程图：Ω→θ→行为，四道关口与三个判据">
     </a>
-    <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。图源是白底矢量图（SVG 自带 #ffffff 背板），暗色主题下保持白底以保证图内文字可读，不随主题反色。点图可在浏览器中单独打开。</figcaption>
+    <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。图源是白底矢量图（SVG 自带 #ffffff 背板），暗色主题下保持白底以保证图内文字可读，不随主题反色。点图可在浏览器中单独打开。<b style="color:var(--warn)">注意：本图仍是 2026-11-30 版本，图内「研究四 / 22 人 quick / 29 主分析待跑」与页脚「29 人模型主分析尚未重拟合」已落后于 2026-12-03 的 M-T3 续算结果；本页未替换原图，待重绘方案确认后执行。</b></figcaption>
   </figure>
   <h3 class="sec">研究假设 · 26 条分三层</h3>
 
@@ -517,7 +518,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <thead><tr><th>代表项</th><th>命题</th><th>判定</th><th>关键读数</th></tr></thead>
       <tbody>
         <tr><td>H1</td><td>练习越多，证据积累越快（β_P &gt; 0，组间）</td><td><span class="pill bad">通路断</span></td><td>主分析 29 人摊到四组 8/6/8/7（每组 &lt; 10）；β_P 固定 1.50 + 组号当 P（1–4）</td></tr>
-        <tr><td>H4a</td><td>自我 → 漂移（β_S &gt; 0）</td><td><span class="pill none">未检验</span></td><td>w22：仅 G1 站得住（+0.238，t≈2.0），G3/G4 贴 0 或弱负，符号格局 ++−−；CRLB 51 人/组，点估计无反证力</td></tr>
+        <tr><td>H4a</td><td>自我 → 漂移（β_S &gt; 0）</td><td><span class="pill none">未检验</span></td><td>w22：仅 G1 站得住（+0.238，t≈2.0）；29 人 M-T3 续算四组点估计全正（0.171–0.250，SE 0.076–0.115），但为数值平台解、未做正式模型比较；CRLB 51 人/组</td></tr>
         <tr><td>H4c</td><td>自我 × 练习（β_SP ≠ 0）</td><td><span class="pill bad">结构不可分</span></td><td>P 为组水平 ⇒ Δf_P 在单被试内恒定，与 β_S 共线；Stage8 固定 0</td></tr>
         <tr><td>H4d</td><td>自我 × 呈现时长（β_ST）</td><td><span class="pill bad">判死</span></td><td>CRLB 2248 人/组（2026-10-24 重跑 2281）；SE/|θ| 0.872</td></tr>
         <tr><td>H5</td><td>掩蔽截断证据积累（ρ &lt; 1）</td><td><span class="pill bad">不可估</span></td><td>M-T1 在 G1/G2/G4 超参 Hessian 非正定（仅 G3 正定）；SE 1.40–21.45；oracle LRT 28.1 vs 自由 5.95</td></tr>
@@ -530,12 +531,13 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
   <div class="card">
     <div class="progwrap">
       <div>
-        <div class="big">74<span>%</span></div>
-        <p class="note" style="margin-top:12px">8 环加权：10×1.00 + 20×1.00 + 10×0.80 + 20×0.50 + 10×0.70 + 10×0.80 + 15×0.70 + 5×0.10 = <b>74.0</b>，取约 74%</p>
-        <p class="note">当前阶段：初稿已完成 + <b>采集 55/55 完成</b> + 筛选规则定稿 + <b>formal 一次未跑</b></p>
+        <div class="big">84<span>%</span></div>
+        <p class="note" style="margin-top:12px">8 环加权：10×1.00 + 20×1.00 + 10×0.80 + 20×0.85 + 10×0.80 + 10×0.80 + 15×0.70 + 5×0.60 = <b>84.5</b>，取约 84%</p>
+        <p class="note">分项：设计 100 / 采集 100 / 入库 80 / 拟合 85 / 诊断 80 / 比较 80 / 写作 70 / 答辩 60。</p>
+        <p class="note">当前阶段：v5.3 初稿 + <b>采集 55/55</b> + 主分析 29 人 + <b>M-T3 续算 4/4</b> + 答辩 PPT 初稿；论文第 8 章仍为 17 人阶段口径</p>
         <p class="note">采集 <b>55/55 = 100%</b>（G1 14 / G2 12 / G3 16 / G4 13）；31,680 正式试次 / 33,848 行含练习；6 人各 1 行 `stimulus_dur_actual` 超帧按<b>记录层逐行删除</b>（各删 1 行、575/576、每格最少 11 试次），<b>55 份文件全部保留</b>。两个口径分开：<b>入库校验过 53/55</b>（G3_S1、G4_S3 触发硬阈值）；<b>分析分档 = 主分析 29（8/6/8/7）+ 敏感性 23 + 剔除 3（G1_S5、G3_S1、G4_S3）= 55</b>；30（含 G3_S1）只作「仅按遗漏率、不启用硬阈值」的敏感性口径。</p>
         <p class="note">补收：55 → 77 还差约 <b>22</b>（G2 +8、G4 +6、G1 +4、G3 +4），瓶颈在 G2；`β_P` 按 CRLB 41 人/组、四组合计需 <b>164 人</b>，补到 77 也不够。</p>
-        <p class="note">29 人是<b>被试层</b>过 MIN_N_HIER=10；摊到 4 个条件上每组 8/6/8/7，<b>组层仍不足</b>。因此 β_S / Δz_S（被试内）可报，β_P（组间沿 P）仍不可估。</p>
+        <p class="note">29 人是<b>被试层</b>过 MIN_N_HIER=10；摊到 4 个条件上每组 8/6/8/7，<b>组层仍不足</b>。因此 β_S / Δz_S（被试内）只到方向，β_P（组间沿 P）仍不可估。</p>
         <p class="note">关键路径：0 → 1 → 6 → 7 → 8 → 9b；Stage 2–5 为模拟线，可与 1、6 并行且须在 7 前完成；9a 已降级为边界讨论，不在路径上。</p>
         <p class="note">每轮收工更新主计划 §0 状态、§5 决策记录、§6 进度表。</p>
       </div>
@@ -543,16 +545,16 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
         <div class="stage"><span class="nm">1 设计定稿</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-ok" style="width:100%"></div></div><span class="pc">100%</span></div>
         <div class="stage"><span class="nm">2 采集</span><span class="wt">权重 20%</span><div class="track"><div class="fill f-ok" style="width:100%"></div></div><span class="pc">100%</span></div>
         <div class="stage"><span class="nm">3 预处理/入库</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-warn" style="width:80%"></div></div><span class="pc">80%</span></div>
-        <div class="stage"><span class="nm">4 拟合</span><span class="wt">权重 20%</span><div class="track"><div class="fill f-warn" style="width:50%"></div></div><span class="pc">50%</span></div>
-        <div class="stage"><span class="nm">5 诊断</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-warn" style="width:70%"></div></div><span class="pc">70%</span></div>
+        <div class="stage"><span class="nm">4 拟合</span><span class="wt">权重 20%</span><div class="track"><div class="fill f-warn" style="width:85%"></div></div><span class="pc">85%</span></div>
+        <div class="stage"><span class="nm">5 诊断</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-warn" style="width:80%"></div></div><span class="pc">80%</span></div>
         <div class="stage"><span class="nm">6 模型比较</span><span class="wt">权重 10%</span><div class="track"><div class="fill f-warn" style="width:80%"></div></div><span class="pc">80%</span></div>
         <div class="stage"><span class="nm">7 论文写作</span><span class="wt">权重 15%</span><div class="track"><div class="fill f-warn" style="width:70%"></div></div><span class="pc">70%</span></div>
-        <div class="stage"><span class="nm">8 答辩材料</span><span class="wt">权重 5%</span><div class="track"><div class="fill f-bad" style="width:10%"></div></div><span class="pc">10%</span></div>
+        <div class="stage"><span class="nm">8 答辩材料</span><span class="wt">权重 5%</span><div class="track"><div class="fill f-warn" style="width:60%"></div></div><span class="pc">60%</span></div>
       </div>
     </div>
   </div>
 
-  <h4 style="margin:26px 0 12px;font-size:19px">18 个里程碑 · 已完成 13 / 部分或待续算 2 / 未开始 3</h4>
+  <h4 style="margin:26px 0 12px;font-size:19px">18 个里程碑 · 已完成 15 / 部分 2 / 未开始 1</h4>
   <div class="ms">
     <div class="m"><div class="mh"><span class="mid">M1</span><span class="pill ok">已完成</span></div><div class="txt">设计空间定稿（P/T/W 三轴）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M2</span><span class="pill ok">已完成</span></div><div class="txt">首批 88 人数据入库与清洗</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
@@ -568,9 +570,9 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <div class="m"><div class="mh"><span class="mid">M12</span><span class="pill ok">已完成</span></div><div class="txt">设计点留出预测（34 人，11-10 快照）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M13</span><span class="pill ok">已完成</span></div><div class="txt">论文 v5.1 正文初稿</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M14</span><span class="pill warn">进行中</span></div><div class="txt">数字与术语收口（13 项完成 4 项）</div><div class="mt"><div class="fill f-warn" style="width:31%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M15</span><span class="pill none">未开始</span></div><div class="txt">docx 重建（宿主）</div><div class="mt"><div class="fill f-none" style="width:0%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M15</span><span class="pill ok">已完成</span></div><div class="txt">v5.3 docx 已生成（95 页；12-03 更新）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M16</span><span class="pill none">未开始</span></div><div class="txt">三对最小配对补证</div><div class="mt"><div class="fill f-none" style="width:0%"></div></div></div>
-    <div class="m"><div class="mh"><span class="mid">M17</span><span class="pill none">未开始</span></div><div class="txt">答辩 PPT（整篇）</div><div class="mt"><div class="fill f-none" style="width:0%"></div></div></div>
+    <div class="m"><div class="mh"><span class="mid">M17</span><span class="pill ok">初稿完成</span></div><div class="txt">答辩 PPT 19 页（16 正片 + 3 备用；12-06）</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
     <div class="m"><div class="mh"><span class="mid">M18</span><span class="pill ok">已完成</span></div><div class="txt">已放弃路线归档</div><div class="mt"><div class="fill f-ok" style="width:100%"></div></div></div>
   </div>
 
@@ -592,7 +594,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <h4>模型层</h4>
       <div class="q">模型复杂度该收敛到哪里</div>
       <div class="st"><span class="pill ok">已证实（含负结论）</span></div>
-      <div class="ev">GP 0/40 已排除 → 形状族不可裁定 → lin 采用。29 人 Phase A：M-T1 纯似然 Hessian 4/4 非正定且 ρ 贴界 3；M-T3 纯似然仅 G1/G3/G4 正定，G2 依赖先验；EM 0/8 收敛，暂不作最终模型比较。</div>
+      <div class="ev">GP 0/40 已排除 → 形状族不可裁定 → lin 采用。29 人 Phase A：M-T1 纯似然 Hessian 0/4 正定且 ρ 贴界 3，正式判不可识别；M-T3 续算后最终点纯似然 Hessian 4/4 正定，但严格收敛仅 G4，G1–G3 为 96 轮数值平台，暂不作最终模型比较。</div>
     </div>
     <div class="gate">
       <h4>基准层</h4>
@@ -608,12 +610,12 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <div class="c">
       <h4>可估</h4>
       <div class="cur">已做（含负面结论）</div>
-      <p class="note">参数恢复、模型恢复、CRLB/Hessian。29 人 Phase A 已完成 8/8：M-T1 纯似然 Hessian 四组全非正定，ρ 众数 27/29 &gt;2.65，正式判不可识别；M-T3 纯似然 G1/G3/G4 正定、G2 依赖先验。8/8 均在 n_em=12 达上限，续算前 M-T3 也不能作最终定量。β_ST 与 Δa 仍不可解释、β_P 通路需 164 人。</p>
+      <p class="note">参数恢复、模型恢复、CRLB/Hessian。29 人 Phase A 已完成 8/8：M-T1 纯似然 Hessian 0/4 正定，ρ 众数 27/29 &gt;2.65，正式判不可识别；M-T3 热启动续算 4/4 完成，最终点纯似然 Hessian 4/4 正定，G4 严格收敛、G1–G3 为 96 轮数值平台（最后 20 轮变化约 4%–9% 最终 SE）。β_ST 与 Δa 仍不可解释、β_P 通路需 164 人。</p>
     </div>
     <div class="c">
       <h4>可读</h4>
       <div class="cur">部分</div>
-      <p class="note">行为层匹配专属性成立；参数层 <b>Δz_S 四组全正</b>（稳健），但 <b>β_S 只有 G1 站得住</b>（+0.238，t≈2.0；G3/G4 贴 0 或弱负，符号格局 ++−−），只到方向；PPC 仍过散 1.7–2.2 倍。</p>
+      <p class="note">行为层匹配专属性成立；参数层 <b>Δz_S 四组全正</b>（稳健），<b>β_S</b> 在 22 人 quick 中只有 G1 站得住（+0.238，t≈2.0），29 人 M-T3 续算四组点估计全正（0.171–0.250，SE 0.076–0.115），但属数值平台解、未完成模型比较，仍只到方向；PPC 仍过散 1.7–2.2 倍。</p>
     </div>
     <div class="c">
       <h4>可比</h4>
@@ -631,8 +633,8 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     </div>
     <div class="card">
       <h3 style="font-size:20px;margin-bottom:10px">formal：需约 210 小时</h3>
-      <p style="margin:0">旧 <b>210 h</b> 是 41 人 + FD Hessian 的历史口径。当前改用 analytic Hessian 与 8 个 group×model worker，先跑 <b>29 人 fit-only（n_em=12,n_x=81）</b>；LOO 等 M-T1 Hessian 门控后再决定。</p>
-      <p class="note" style="margin-top:10px">结论：formal 不跑，改为「quick 方向 + 明确边界」交付。</p>
+      <p style="margin:0">旧 <b>210 h</b> 是 41 人 + FD Hessian 的历史口径。当前改用 analytic Hessian 与 8 个 group×model worker，已跑 <b>29 人 fit-only（n_em=12,n_x=81）</b> 并完成 <b>M-T3 热启动续算</b>；M-T1 Hessian 门控未通过，LOO 不启动。</p>
+      <p class="note" style="margin-top:10px">结论：改为「29 人 fit-only + M-T3 数值平台 + 明确边界」交付，完整 formal LOO/PPC 不跑。</p>
     </div>
   </div>
 
@@ -649,7 +651,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
         <tr><td>Stage 5 模型恢复与设计定稿</td><td><span class="pill warn">改性质</span></td><td>Q1 答成「ρ 不可估」；「最优设计」改为「采用设计 + 边界」</td></tr>
         <tr><td>Stage 6 Pilot 技术试测</td><td><span class="pill none">降级</span></td><td>两场试测均不计入，换出 v4.9 两个缺陷修复；未进正文</td></tr>
         <tr><td>Stage 7 正式采集</td><td><span class="pill ok">已完成</span></td><td>55/55；主分析 29（8/6/8/7）；论文数字仍待按 29 重写</td></tr>
-        <tr><td>Stage 8 层级建模与模型比较</td><td><span class="pill part">部分</span></td><td>w22 quick 8/8；29 人 Phase A fit-only 8/8 技术完成；EM 0/8 收敛，M-T1 判不可识别；完整 LOO 不启动</td></tr>
+        <tr><td>Stage 8 层级建模与模型比较</td><td><span class="pill part">部分</span></td><td>w22 quick 8/8；29 人 Phase A fit-only 8/8 + M-T3 续算 4/4；M-T1 判不可识别，M-T3 最终 Hessian 4/4 正定、1/4 严格收敛；完整 LOO/PPC 不启动</td></tr>
         <tr><td>Stage 9a 设计空间优化</td><td><span class="pill none">降级</span></td><td>BO 负结果只作边界，无正文章节，摘要一句</td></tr>
         <tr><td>Stage 9b 论文整合</td><td><span class="pill ok">保留</span></td><td>产物即 v5.1：10 章 + 附录 A–D</td></tr>
       </tbody>
@@ -709,7 +711,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <div class="why">P 是组水平因子，不是被试内因子。</div>
       <ul>
         <li>Δf_P 在单被试内恒定 ⇒ β_SP·Δf_P 与 β_S 完全共线，只有跨被试 P 变异能分开。</li>
-        <li>P 只有 4 个水平；Phase A 29 人 fit-only 已完成但 EM 未收敛；M-T1 ρ 贴界且纯似然 Hessian 非正定；Stage8 把 β_SP 固定为 0。</li>
+        <li>P 只有 4 个水平；29 人 Phase A + M-T3 续算已完成，但 M-T1 ρ 贴界且纯似然 Hessian 0/4 正定；Stage8 把 β_SP 固定为 0。</li>
         <li>判级 D：无真实数据通路。</li>
       </ul>
     </div>
@@ -812,7 +814,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
             <p>没有生产似然，只能造数据；<span class="mono">τT→0</span> 才回到 M-T1。当前设计与实现下不能进 ELPD 比较。</p>
           </div>
           <div class="trace">
-            <div class="trace-head"><b>M-T3 单阶段</b><span class="pill part">待续算</span></div>
+            <div class="trace-head"><b>M-T3 单阶段</b><span class="pill part">数值平台解</span></div>
             <svg viewBox="0 0 220 82" role="img" aria-label="M-T3：漂移在整个决策过程中保持恒定">
               <title>M-T3 漂移时间轨迹</title>
               <line x1="24" y1="66" x2="204" y2="66" stroke="currentColor" stroke-width="1"/>
@@ -823,7 +825,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
               <text x="154" y="78" fill="currentColor" font-size="11">mask</text>
             </svg>
             <div class="formula">v(t)=v（即 M-T1 的 ρ=1）</div>
-            <p>Phase A 纯似然 G1/G3/G4 正定，G2 min=−0.150 依赖先验；8/8 均未达 EM 收敛，续算前只能算门控初过。</p>
+            <p>Phase A 纯似然 G1/G3/G4 正定、G2 依赖先验；续算 4/4 后最终 Hessian 4/4 正定，G4 严格收敛（总 EM=60），G1–G3 为 96 轮数值平台。</p>
           </div>
         </div>
         <div class="decision"><b>当前样本口径：</b>29 人 Phase A 的 M-T3 四条热启动续算已全部产出；最终点 Hessian 4/4 正定，但严格收敛仅 G4。可作“数值平台解”讨论，仍不能写成四组严格收敛；M-T1 已判不可识别。</div>
@@ -1165,12 +1167,12 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
   <div class="qf">
     <div class="box quick">
       <h4>quick · 不作论文定量</h4>
-      <div class="flag bad">全部现行定量读数都在 quick；formal 一次都没跑过</div>
+      <div class="flag warn">quick 只作方向；29 人 fit-only 与 M-T3 续算已跑，但完整 formal LOO/PPC 未启动</div>
       <table>
         <tbody>
           <tr><th>pipeline_report.md</th><td>首行：配置 quick（仅供流程验证，数值不作结论）；3 层级拟合 0.0 min</td></tr>
           <tr><th>stage8_d123/</th><td><b>历史</b>：17 人 quick（4/5/4/4）；n_em=3 / n_draws=12 / n_x=21；M-T1 四组 LOO 无效（超参 Hessian 非正定）</td></tr>
-          <tr><th><b>stage8_w22/（11-17）</b></th><td>22 人 quick（5/6/5/6），<b>8/8 模型完成</b>（24,716.9 s ≈ 6 h 52 min）；只作方向判断。<b>29 人 Phase A fit-only（11-30）已完成 8/8</b>：EM 0/8 收敛；M-T1 纯似然 4/4 非正定，M-T3 纯似然 3/4 正定。</td></tr>
+          <tr><th><b>stage8_w22/（11-17）</b></th><td>22 人 quick（5/6/5/6），<b>8/8 模型完成</b>（24,716.9 s ≈ 6 h 52 min）；只作方向判断。<b>29 人 Phase A fit-only（11-30）已完成 8/8</b>，M-T3 续算（12-03）4/4 完成：最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台。</td></tr>
           <tr><th>stage6_report.md</th><td>同一 quick 跑；只用于入库判定，不作定量</td></tr>
           <tr><th>manuscript_model_draft.md</th><td>18 处「待数据」占位</td></tr>
           <tr><th>results_skeleton.md</th><td>骨架</td></tr>
@@ -1180,7 +1182,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     </div>
     <div class="box formal">
       <h4>formal · 当前可引的范围</h4>
-      <div class="flag warn">29 人 Phase A fit-only 8/8 技术完成，但 EM 未收敛；M-T1 已判不可识别，M-T3 待续算，完整 LOO 不启动</div>
+      <div class="flag warn">29 人 Phase A fit-only 8/8 + M-T3 续算 4/4 完成；M-T1 判不可识别，M-T3 待口径确认；完整 LOO 不启动，PPC 未运行</div>
       <table>
         <tbody>
           <tr><th>intake_report.md</th><td>formal 判定：20 场 → KEEP 17</td></tr>
@@ -1189,7 +1191,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
           <tr><th>_real_check/</th><td>formal：desc_cell 96 行、qc_session 20 行、spe_by_p 4 行</td></tr>
           <tr><th>_compare/spe_locus.csv</th><td>formal，4 行</td></tr>
           <tr><th>4_Reports / 3_Figures</th><td>混合口径（含旧 pptx/docx），逐份核对后再引</td></tr>
-          <tr><th>Stage8 真实数据</th><td>历史定量均为 quick；<b>29 人 Phase A fit-only 已完成 8/8</b>，但 8/8 均在 `n_em=12` 达上限。完整 formal LOO/PPC 仍未启动。</td></tr>
+          <tr><th>Stage8 真实数据</th><td>历史定量均为 quick；<b>29 人 Phase A fit-only 8/8 + M-T3 续算 4/4</b>已完成。M-T1 不可识别；M-T3 最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台。完整 formal LOO/PPC 仍未启动。</td></tr>
         </tbody>
       </table>
     </div>
@@ -1202,7 +1204,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <thead><tr><th style="width:22%">项</th><th style="width:14%">状态</th><th>卡在哪里 · 验收判据</th></tr></thead>
       <tbody>
         <tr><td>① 组层样本量（采集已闭）</td><td><span class="pill warn">组层未闭</span></td><td>采集 55/55 已完成；主分析 29 摊到四组 8/6/8/7，仍 &lt; <span class="mono">MIN_N_HIER=10</span>，β_P 需 164 人（或先补到 77 使每组够 10）。</td></tr>
-        <tr><td>② Phase A 审计 + M-T3 续算</td><td><span class="pill part">部分</span></td><td>Phase A 8/8 技术完成；M-T1 正式判不可识别。M-T3 EM 0/8 达到收敛阈值，需热启动续算后再谈 PPC/模型比较。</td></tr>
+        <tr><td>② Phase A 审计 + M-T3 续算</td><td><span class="pill part">待口径</span></td><td>Phase A 8/8 技术完成；M-T1 正式判不可识别。M-T3 续算 4/4 完成，最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台；是否接受该口径仍待确认，条件性 PPC 未运行。</td></tr>
         <tr><td>③ 预测 RT 过散</td><td><span class="pill warn">已知失配</span></td><td>1.7–2.2 倍过散、正确率高估 4–5 pt，作为已知失配写进第 9 章（D127）；模型比较<b>不补图</b>（D139）。</td></tr>
         <tr><td>④ 组层 LOO</td><td><span class="pill none">未开始</span></td><td>需 <span class="mono">--profile formal</span> + 更多人（D100）。</td></tr>
       </tbody>
@@ -1297,7 +1299,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
 </main>
 
 <footer>
-  数据来源：<span class="mono">6_Workbench/Overview/01_研究逻辑/</span>、<span class="mono">02_代码地图/</span>、<span class="mono">03_模型参数/</span>、<span class="mono">04_工作流与进度/</span>、<span class="mono">05_数据资产/</span>；权威口径 <span class="mono">5_Reference/00_索引与思路历程/研究方法学主线_总纲_v1.md</span>。本页只整合；2026-11-30 的逐项修正见 <a href="审校记录_20261130.md">审校记录</a>，P/T/W 文献与设计依据见 <a href="01_研究逻辑/P_T_W_选点依据_20261130.md">选点依据</a>。
+  数据来源：<span class="mono">6_Workbench/Overview/01_研究逻辑/</span>、<span class="mono">02_代码地图/</span>、<span class="mono">03_模型参数/</span>、<span class="mono">04_工作流与进度/</span>、<span class="mono">05_数据资产/</span>；权威口径 <span class="mono">5_Reference/00_索引与思路历程/研究方法学主线_总纲_v1.md</span>。本页只整合；2026-11-30 的逐项修正见 <a href="审校记录_20261130.md">审校记录</a>，P/T/W 文献与设计依据见 <a href="01_研究逻辑/P_T_W_选点依据_20261130.md">选点依据</a>；2026-12-06 状态更新依据 <span class="mono">4_Reports/Stage8_MT3_续算结果_20261203.md</span> 与 <span class="mono">5_Reference/99_归档/Graduation Thesis Defense/07_答辩演示/</span>。
 </footer>
 
 </div>
