@@ -1,0 +1,68 @@
+{
+  "skill": "research-number-consistency",
+  "created": "2026-12-09",
+  "status": "development_seed",
+  "case_count": 10,
+  "high_difficulty_cases": [
+    "case-01-omission-label",
+    "case-02-drt-definitions",
+    "case-03-sample-phases",
+    "case-05-hddm-config",
+    "case-07-mt3-convergence",
+    "case-09-spe-benchmark-units"
+  ],
+  "source_manifest": "5_Reference/99_归档/Graduation Thesis Defense/99_维护/research-number-consistency_真实案例清单.md",
+  "promotion_note": "D-004 requires at least 120 cases and 40 blind cases. These 10 cases are only the initial development seed and must not be used to claim production readiness.",
+  "cases": [
+    {
+      "id": "case-01-omission-label",
+      "difficulty": "high",
+      "focus": "disambiguate 85.8%, true non-response, and 1-ACC"
+    },
+    {
+      "id": "case-02-drt-definitions",
+      "difficulty": "high",
+      "focus": "disambiguate four delta-RT definitions and sign conventions"
+    },
+    {
+      "id": "case-03-sample-phases",
+      "difficulty": "high",
+      "focus": "separate 55, 30, 29, and 17 sample phases"
+    },
+    {
+      "id": "case-04-recovery-scope",
+      "difficulty": "medium",
+      "focus": "select main-scope recovery summary"
+    },
+    {
+      "id": "case-05-hddm-config",
+      "difficulty": "high",
+      "focus": "separate HDDM configuration A and C"
+    },
+    {
+      "id": "case-06-gp-locv",
+      "difficulty": "medium",
+      "focus": "distinguish in-sample fit from leave-one-condition-out prediction"
+    },
+    {
+      "id": "case-07-mt3-convergence",
+      "difficulty": "high",
+      "focus": "separate strict convergence, numeric plateau, and approval status"
+    },
+    {
+      "id": "case-08-stale-readme",
+      "difficulty": "medium",
+      "focus": "detect stale README sample and schema facts"
+    },
+    {
+      "id": "case-09-spe-benchmark-units",
+      "difficulty": "high",
+      "focus": "keep datasets, units, and computable contrasts distinct"
+    },
+    {
+      "id": "case-10-w-timing-convention",
+      "difficulty": "medium",
+      "focus": "convert legacy and current W timing conventions"
+    }
+  ]
+}

@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 工作系统｜组会技术分享</title>
+  <style>
+    :root {
+      --navy: #0b2239;
+      --navy-2: #123b57;
+      --teal: #1fa69a;
+      --teal-soft: #dff4f1;
+      --ink: #182532;
+      --muted: #667482;
+      --line: #d7e0e6;
+      --paper: #f7fafb;
+      --white: #ffffff;
+      --amber: #b26b16;
+      --danger: #b53a3a;
+      --shadow: 0 28px 80px rgba(4, 20, 35, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #061728;
+      color: var(--ink);
+      font-family: "Aptos", "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 15%, rgba(31, 166, 154, 0.20), transparent 32%),
+        linear-gradient(135deg, #061728 0%, #0b2239 55%, #071a2d 100%);
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    #deck {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 54px 68px 42px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: flex;
+      animation: enter 180ms ease-out both;
+    }
+
+    .slide.dark {
+      color: var(--white);
+      background:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
+        radial-gradient(circle at 82% 20%, rgba(31,166,154,0.22), transparent 36%),
+        var(--navy);
+      background-size: 44px 44px, 44px 44px, auto, auto;
+    }
+
+    .slide.dark .muted,
+    .slide.dark .slide-footer {
+      color: rgba(255,255,255,0.64);
+    }
+
+    .slide.dark .rule {
+      background: rgba(255,255,255,0.28);
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.active { animation: none; }
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .slide.dark .kicker {
+      color: #7ce0d7;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 900px;
+      margin-bottom: 24px;
+      font-size: 64px;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      max-width: 1080px;
+      margin-bottom: 14px;
+      font-size: 42px;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+
+    .slide.dark h2 { color: var(--white); }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 21px;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    p, li {
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .lead {
+      max-width: 920px;
+      margin-bottom: 18px;
+      color: #334352;
+      font-size: 24px;
+      line-height: 1.45;
+    }
+
+    .slide.dark .lead { color: rgba(255,255,255,0.82); }
+
+    .muted { color: var(--muted); }
+    .accent { color: var(--teal); }
+    .danger { color: var(--danger); }
+    .amber { color: var(--amber); }
+    .mono { font-variant-numeric: tabular-nums; }
+
+    .rule {
+      width: 64px;
+      height: 3px;
+      margin: 4px 0 26px;
+      background: var(--teal);
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cover {
+      justify-content: space-between;
+      padding: 64px 76px 42px;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 52px;
+      align-items: end;
+      flex: 1;
+    }
+
+    .cover h1 { margin-bottom: 22px; }
+    .cover .lead { max-width: 760px; }
+
+    .cover-mark {
+      position: relative;
+      min-height: 300px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 28px;
+      background: rgba(255,255,255,0.035);
+      overflow: hidden;
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(124,224,215,0.35);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #7ce0d7;
+      box-shadow: 0 0 28px rgba(124,224,215,0.8);
+    }
+
+    .orbit::before { top: 18px; left: 32px; }
+    .orbit::after { right: 20px; bottom: 32px; }
+
+    .core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #7ce0d7;
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 800;
+      transform: translate(-50%, -50%);
+    }
+
+    .cover-side-note {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.68);
+      font-size: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .metric {
+      padding: 22px 24px;
+      border-top: 3px solid var(--teal);
+      background: var(--white);
+    }
+
+    .slide.dark .metric {
+      border-top-color: #7ce0d7;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--navy);
+    }
+
+    .slide.dark .metric strong { color: var(--white); }
+    .metric span { font-size: 15px; color: var(--muted); }
+    .slide.dark .metric span { color: rgba(255,255,255,0.65); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: start;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .slide.dark .item { border-bottom-color: rgba(255,255,255,0.16); }
+    .item:last-child { border-bottom: 0; }
+
+    .item-title {
+      margin-bottom: 3px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .slide.dark .item-title { color: var(--white); }
+    .item-copy { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.45; }
+    .slide.dark .item-copy { color: rgba(255,255,255,0.66); }
+
+    .system-map {
+      display: grid;
+      grid-template-columns: 0.9fr 0.35fr 1.5fr 0.35fr 0.9fr;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .map-box {
+      display: flex;
+      min-height: 230px;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .map-box.teal {
+      border-color: rgba(31,166,154,0.45);
+      background: var(--teal-soft);
+    }
+
+    .map-box.dark-box {
+      color: var(--white);
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .map-box h3 { margin-bottom: 12px; }
+    .map-box.dark-box h3 { color: var(--white); }
+    .map-box p { margin: 0; font-size: 15px; color: var(--muted); }
+    .map-box.dark-box p { color: rgba(255,255,255,0.72); }
+
+    .connector {
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+      font-size: 30px;
+    }
+
+    .law-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 34px;
+    }
+
+    .law {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .law-number {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .law h3 { margin: 1px 0 5px; }
+    .law p { margin: 0; font-size: 15px; color: var(--muted); }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 34px;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 9px;
+      font-family: "Cascadia Mono", Consolas, monospace;
+      font-size: 15px;
+    }
+
+    .file-list div {
+      padding: 10px 12px;
+      background: var(--white);
+      border-left: 3px solid var(--teal);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flow-step {
+      min-height: 116px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .flow-step b { display: block; margin-bottom: 8px; color: var(--navy); font-size: 18px; }
+    .flow-step span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0 22px;
+    }
+
+    .timeline .time {
+      padding: 17px 0;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .timeline .event {
+      position: relative;
+      padding: 17px 0 17px 24px;
+      border-left: 2px solid var(--line);
+    }
+
+    .timeline .event::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 25px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .timeline h3 { margin-bottom: 4px; }
+    .timeline p { margin: 0; font-size: 16px; color: var(--muted); }
+
+    .callout {
+      padding: 24px 28px;
+      background: var(--teal-soft);
+      border-left: 5px solid var(--teal);
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+
+    .warning {
+      background: #fff5e8;
+      border-left-color: var(--amber);
+      color: #5b3b13;
+    }
+
+    .evidence-card {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .evidence-card h3 { margin-bottom: 10px; }
+    .evidence-card p { margin: 0 0 8px; font-size: 17px; color: #405160; }
+    .evidence-card p:last-child { margin-bottom: 0; }
+
+    .score {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .score strong {
+      font-size: 54px;
+      line-height: 1;
+      color: var(--teal);
+    }
+
+    .score span { color: var(--muted); font-size: 18px; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 54px;
+      gap: 12px;
+      align-items: center;
+      margin: 11px 0;
+      font-size: 16px;
+    }
+
+    .bar-track {
+      height: 12px;
+      border-radius: 10px;
+      background: #dfe7ec;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), #63c8bd);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(31,166,154,0.12);
+      color: #0f6e66;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .slide.dark .tag {
+      background: rgba(124,224,215,0.14);
+      color: #9ef0e7;
+    }
+
+    .closing {
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(31,166,154,0.20), transparent 38%),
+        var(--navy);
+    }
+
+    .closing h1 { max-width: 980px; font-size: 58px; }
+
+    .ui {
+      position: fixed;
+      z-index: 30;
+    }
+
+    #progress {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.14);
+    }
+
+    #progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: #62cabf;
+      transition: width 160ms ease-out;
+    }
+
+    .counter {
+      right: 18px;
+      top: 16px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: rgba(255,255,255,0.8);
+      background: rgba(5,18,31,0.58);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+
+    .controls {
+      left: 18px;
+      bottom: 16px;
+      display: flex;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 10px;
+      background: rgba(5,18,31,0.58);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease-out;
+    }
+
+    .controls.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .controls button {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 7px;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+    }
+
+    .controls button:hover,
+    .controls button:focus-visible {
+      outline: none;
+      border-color: #7ce0d7;
+      color: #ffffff;
+    }
+
+    #notes-panel {
+      position: fixed;
+      z-index: 40;
+      left: 50%;
+      bottom: 62px;
+      width: min(800px, calc(100vw - 36px));
+      max-height: 34vh;
+      overflow: auto;
+      padding: 18px 22px;
+      border: 1px solid rgba(124,224,215,0.32);
+      border-radius: 14px;
+      background: rgba(6,23,40,0.94);
+      color: rgba(255,255,255,0.86);
+      box-shadow: var(--shadow);
+      transform: translateX(-50%) translateY(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 160ms ease-out;
+    }
+
+    #notes-panel.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #notes-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #7ce0d7;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    #notes-panel p { margin: 0; font-size: 16px; line-height: 1.55; }
+
+    #help {
+      position: fixed;
+      z-index: 50;
+      inset: 50% auto auto 50%;
+      width: min(520px, calc(100vw - 36px));
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(6,23,40,0.97);
+      color: rgba(255,255,255,0.88);
+      box-shadow: var(--shadow);
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    #help.open { display: block; }
+    #help h2 { color: #ffffff; font-size: 26px; }
+    #help .keys { display: grid; grid-template-columns: 120px 1fr; gap: 9px 16px; font-size: 15px; }
+    #help kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.08);
+      font-family: inherit;
+    }
+
+    .notes-source[hidden] { display: none; }
+
+    @media (max-width: 900px) {
+      .controls { left: 8px; bottom: 8px; }
+      .counter { top: auto; right: 8px; bottom: 8px; }
+      #notes-panel { bottom: 52px; }
+    }
+
+    @page { size: 13.333in 7.5in; margin: 0; }
+
+    @media print {
+      html, body {
+        overflow: visible;
+        background: #ffffff;
+      }
+      body::before, .ui, #notes-panel, #help { display: none !important; }
+      #deck {
+        width: 13.333in;
+        height: 7.5in;
+        transform: none !important;
+        box-shadow: none;
+        overflow: visible;
+      }
+      .slide {
+        position: relative;
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        page-break-after: always;
+        break-after: page;
+        animation: none !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .slide-footer { font-size: 9pt; }
+      h1 { font-size: 44pt; }
+      h2 { font-size: 29pt; }
+      p, li { font-size: 14pt; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress" class="ui" aria-hidden="true"><span></span></div>
+
+  <main id="deck" aria-live="polite">
+    <section class="slide dark cover active" aria-label="封面">
+      <div class="cover-grid">
+        <div>
+          <p class="kicker">组会技术分享 / 2026-12-09</p>
+          <h1>让 Agent 成为<br>研究基础设施</h1>
+          <p class="lead">一套可追溯、可评测、可自动化的本地工作系统</p>
+          <p class="muted">蔡振辛 / Guassion Process Experiment Design</p>
+        </div>
+        <div class="cover-mark" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="core">Agent</div>
+          <div class="cover-side-note"><span>Memory</span><span>Skill</span><span>Eval</span></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Offline HTML deck</span>
+        <span>Arrow keys navigate. N opens notes.</span>
+      </div>
+      <aside class="notes-source" hidden>今天分享的重点是模型外围如何搭一套能长期工作的系统。核心目标只有两个：减少重复解释，让数字和结论始终能回到证据。</aside>
+    </section>
+
+    <section class="slide" aria-label="问题">
+      <p class="kicker">01 / 问题</p>
+      <h2>多数工作差距发生在模型外围</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="three-col">
+          <div class="evidence-card">
+            <span class="tag">每次重来</span>
+            <h3>上下文不连续</h3>
+            <p>换一个会话，项目阶段、正式口径和失败路径都要重新交代。</p>
+          </div>
+          <div class="evidence-card">
+            <span class="tag">分散副本</span>
+            <h3>数字会漂移</h3>
+            <p>论文、表格、代码、CSV 和答辩材料各自保留旧值。</p>
+          </div>
+          <div class="evidence-card">
+            <span class="tag">没有度量</span>
+            <h3>做完不等于做对</h3>
+            <p>如果只有主观感觉，就无法判断一次修改到底是提升还是退步。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:34px">真正可复用的资产，是围绕模型建立的任务说明、记忆、Skill、Eval 和自动化。</div>
+      </div>
+      <div class="slide-footer"><span>Memory and evidence outside the model</span><span>01</span></div>
+      <aside class="notes-source" hidden>这一段先建立共识。大家手里的模型能力可能差不多，差异主要来自我们是否把项目知识、操作流程和验收标准写成了 Agent 能读取的结构。</aside>
+    </section>
+
+    <section class="slide dark" aria-label="项目风险">
+      <p class="kicker">02 / 研究场景</p>
+      <h2>口径漂移比速度慢更危险</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div>
+            <p class="lead">同一个数字可以同时进入四类副本</p>
+            <div class="stack">
+              <div class="item"><div class="item-title">论文正文</div><p class="item-copy">写的是旧实验阶段或旧术语</p></div>
+              <div class="item"><div class="item-title">表格与图</div><p class="item-copy">标题、行名和分母可能已经改变</p></div>
+              <div class="item"><div class="item-title">代码与原始 CSV</div><p class="item-copy">变量名和字段语义不一定一致</p></div>
+              <div class="item"><div class="item-title">答辩材料</div><p class="item-copy">最容易为了表达顺畅而复述旧结论</p></div>
+            </div>
+          </div>
+          <div class="evidence-card">
+            <p class="kicker">真实代价</p>
+            <h3 class="danger">一个标签错误，会让整条证据链失去可信度</h3>
+            <p>速度变慢可以补。错误一旦进入正式汇报，返工成本和信誉损失更高。</p>
+            <p>因此系统首先保护证据边界，再谈效率。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Evidence before speed</span><span>02</span></div>
+      <aside class="notes-source" hidden>我们的具体场景是 SPE 研究。最典型的问题发生在数字的定义和复算：同一个比例在论文、表格和答辩稿里有不同名字，最后误导机制解释。</aside>
+    </section>
+
+    <section class="slide" aria-label="系统总图">
+      <p class="kicker">03 / 系统总图</p>
+      <h2>三段主链，两层节奏，把“聪明”变成“可靠”</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="system-map">
+          <div class="map-box dark-box"><h3>入口</h3><p>AGENTS.md<br>开工必读与不可逆边界</p></div>
+          <div class="connector" aria-hidden="true">›</div>
+          <div class="map-box">
+            <h3>记忆与决策</h3>
+            <p>身份、声音、事实、决策、项目、品味、暂存箱</p>
+          </div>
+          <div class="connector" aria-hidden="true">›</div>
+          <div class="map-box teal"><h3>执行与验收</h3><p>Skills 做重复工作<br>Evals 证明是否做对</p></div>
+        </div>
+        <div class="timeline" style="margin-top:28px">
+          <div class="time">持续</div><div class="event"><h3>每天：草稿晨报</h3><p>只读项目状态，写出优先事项和风险</p></div>
+          <div class="time">每天</div><div class="event"><h3>夜间：修改提案</h3><p>只写 proposed，第二天由人批准</p></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Architecture</span><span>03</span></div>
+      <aside class="notes-source" hidden>整个系统分三层理解：入口决定怎么读，记忆决定知道什么，Skill 和 Eval 决定怎么干、怎么验收。自动化负责形成节奏，但不越权。</aside>
+    </section>
+
+    <section class="slide" aria-label="入口规则">
+      <p class="kicker">04 / 入口规则</p>
+      <h2>先读记忆，再执行任务</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="law-grid">
+          <div class="law"><div class="law-number">1</div><div><h3>开工必读</h3><p>me、voice、facts，执行型任务再读 decisions。</p></div></div>
+          <div class="law"><div class="law-number">2</div><div><h3>历史只增不删</h3><p>修订时追加日期，不静默覆盖旧内容。</p></div></div>
+          <div class="law"><div class="law-number">3</div><div><h3>事实带来源</h3><p>每个新事实都有日期与证据路径。</p></div></div>
+          <div class="law"><div class="law-number">4</div><div><h3>不可逆先请示</h3><p>删除、外发、覆盖、付款、改环境都要确认。</p></div></div>
+        </div>
+        <div class="callout" style="margin-top:30px">规则让每次推进保持可追溯。</div>
+      </div>
+      <div class="slide-footer"><span>AGENTS.md v3</span><span>04</span></div>
+      <aside class="notes-source" hidden>这里的四条是硬规则。特别是不可逆操作，即使技术上能撤回，研究决策的上下文也可能回不来了，所以必须在动作前停下来。</aside>
+    </section>
+
+    <section class="slide" aria-label="记忆结构">
+      <p class="kicker">05 / 记忆</p>
+      <h2>记忆是可核验的纯文本资产</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="file-grid">
+          <div class="file-list">
+            <div>me.md / voice.md</div>
+            <div>facts.md</div>
+            <div>decisions.md</div>
+            <div>taste.md</div>
+            <div>projects/</div>
+            <div>inbox.md</div>
+          </div>
+          <div class="stack">
+            <div class="item"><div class="item-title">身份与表达</div><p class="item-copy">知道自己是谁、如何做决策、应该怎样说。</p></div>
+            <div class="item"><div class="item-title">事实与决定</div><p class="item-copy">事实只写核验结果，决定记录理由和影响范围。</p></div>
+            <div class="item"><div class="item-title">项目与品味</div><p class="item-copy">项目页保存当前状态，taste 保存交付质量底线。</p></div>
+            <div class="item"><div class="item-title">暂存箱</div><p class="item-copy">未核实的念头先进入 inbox，不能直接变成事实。</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Portable by design</span><span>05</span></div>
+      <aside class="notes-source" hidden>整个记忆库都是纯文本。它的价值不依赖某个模型或客户端，模型换了也可以迁移。事实、决策和想法必须分层，否则推测会混进正式材料。</aside>
+    </section>
+
+    <section class="slide" aria-label="搭建步骤一到三">
+      <p class="kicker">06 / 搭建过程</p>
+      <h2>前三步：把结构、规则和本人先写清楚</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="timeline">
+          <div class="time">Step 1</div><div class="event"><h3>建立 brain 骨架</h3><p>先分离记忆、项目、Skill、Eval、Brief 和暂存区。</p></div>
+          <div class="time">Step 2</div><div class="event"><h3>写入 AGENTS 铁律</h3><p>规定先读什么、什么不能删、事实如何标日期、何时必须请示。</p></div>
+          <div class="time">Step 3</div><div class="event"><h3>用 18 个问题完成采访</h3><p>在达到充分度后提前收口，避免为了问满 25 个问题制造噪音。</p></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>18/25</strong><span>采访问题</span></div>
+          <div class="metric"><strong>3</strong><span>核心记忆文件</span></div>
+          <div class="metric"><strong>7</strong><span>长期决定 D-001 至 D-007</span></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Foundation</span><span>06</span></div>
+      <aside class="notes-source" hidden>前三步没有追求复杂工具，而是先解决身份、规则和事实来源。采访没有机械问满二十五个问题，因为边际信息已经很低，继续问反而会增加维护成本。</aside>
+    </section>
+
+    <section class="slide" aria-label="第一个 Skill">
+      <p class="kicker">07 / 搭建过程</p>
+      <h2>从每周最烦的工作开始，先做一遍，再写 Skill</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <p class="lead">选择的任务是数字口径一致性审计，真实频率约每周 2–4 次。</p>
+        <div class="flow">
+          <div class="flow-step"><b>冻结目标</b><span>确认版本、样本阶段、分母与术语</span></div>
+          <div class="flow-step"><b>扫描副本</b><span>论文、表格、代码、CSV、报告、PPT</span></div>
+          <div class="flow-step"><b>追溯源链</b><span>原始数据优先于派生文档</span></div>
+          <div class="flow-step"><b>独立复算</b><span>保留分子、分母和过滤条件</span></div>
+          <div class="flow-step"><b>输出清单</b><span>旧值、新值、影响、残留风险</span></div>
+        </div>
+        <div class="callout" style="margin-top:28px">Skill 是一套经过真实任务校准的完成标准。</div>
+      </div>
+      <div class="slide-footer"><span>research-number-consistency</span><span>07</span></div>
+      <aside class="notes-source" hidden>我们没有从空白文档硬写 Skill，而是先做了一次真实数字审计，再把流程、证据优先级、已知陷阱和完成标准沉淀进去。这样每一步都来自实际纠错。</aside>
+    </section>
+
+    <section class="slide dark" aria-label="首个真实审计">
+      <p class="kicker">08 / 真实案例</p>
+      <h2>85.8% 的真实含义是全部试次未正确率</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="metrics">
+          <div class="metric"><strong class="mono">85.8%</strong><span>全部试次未正确率 1−ACC</span></div>
+          <div class="metric"><strong class="mono">71.6%</strong><span>G1 组真正未作答比例</span></div>
+          <div class="metric"><strong class="mono">5.2%</strong><span>G6 组真正未作答比例</span></div>
+        </div>
+        <div class="callout warning" style="margin-top:30px;background:#2a2217;color:#f7e4c8;border-left-color:#e4a74d">
+          第二个口径债：旧表 12.9% 混入了 practice 行，formal 行重算为 10.9%。
+        </div>
+        <p class="muted" style="margin-top:20px">根因是字段语义和样本阶段两层错误叠加。</p>
+      </div>
+      <div class="slide-footer"><span>Evidence chain: raw CSV, code, paper, slides</span><span>08</span></div>
+      <aside class="notes-source" hidden>这是最有代表性的一次审计。85.8% 是全部试次未正确率。进一步复算还发现 12.9% 混入了 practice 行。这个案例说明，标签错误下面常常还藏着分母和阶段错误。</aside>
+    </section>
+
+    <section class="slide" aria-label="Eval 设计">
+      <p class="kicker">09 / 搭建过程</p>
+      <h2>把 10 个真实案例变成一套可重复考试</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="metrics">
+          <div class="metric"><strong>10</strong><span>真实开发案例</span></div>
+          <div class="metric"><strong>6</strong><span>高难度案例</span></div>
+          <div class="metric"><strong>51</strong><span>纯 PASS / FAIL 判断题</span></div>
+        </div>
+        <div class="file-grid" style="margin-top:28px">
+          <div class="file-list">
+            <div>cases/case-01/input.md</div>
+            <div>cases/case-01/great.md</div>
+            <div>cases/case-01/notes.md</div>
+          </div>
+          <div>
+            <p><b>input</b> 只给任务与路径，不泄露答案。</p>
+            <p><b>great</b> 保存最终接受结果。</p>
+            <p><b>notes</b> 解释难点、风险与评分重点。</p>
+            <p>一个案例只有全部判断题通过，才算通过。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Evaluation by cases, not average alone</span><span>09</span></div>
+      <aside class="notes-source" hidden>Eval 从真实项目记录中抽取案例。每个案例都有输入、接受结果和难点说明，评分只做通过与不通过，避免模糊的分数。</aside>
+    </section>
+
+    <section class="slide" aria-label="评测结果">
+      <p class="kicker">10 / 评测结果</p>
+      <h2>开发集冒烟测试通过，尚未达到晋级条件</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div>
+            <div class="score"><strong>10/10</strong><span>案例通过</span></div>
+            <div class="bar-row"><span>案例通过率</span><div class="bar-track"><div class="bar-fill"></div></div><b>100%</b></div>
+            <div class="score" style="margin-top:26px"><strong>51/51</strong><span>判断题通过</span></div>
+            <div class="bar-row"><span>判断题通过率</span><div class="bar-track"><div class="bar-fill"></div></div><b>100%</b></div>
+          </div>
+          <div class="evidence-card warning">
+            <span class="tag" style="background:#f7e6c9;color:#8b5512">限制</span>
+            <h3 style="margin-top:14px">同模型自评，未有独立盲测</h3>
+            <p>10 个案例全部是开发集，没有盲测集。</p>
+            <p>未达到 D-004 的 120 个案例、40 个盲测、三轮独立运行门槛。</p>
+            <p>这次结果只证明题库和评分器可运行。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Smoke result, not production approval</span><span>10</span></div>
+      <aside class="notes-source" hidden>我们刻意没有把 100% 当成成功宣传。模型同时生成答案和评分，案例也参与过开发。这一页只说明评测基础设施已经跑通，不能证明 Skill 已达到可长期无人监督的水平。</aside>
+    </section>
+
+    <section class="slide" aria-label="Taste">
+      <p class="kicker">11 / 搭建过程</p>
+      <h2>用十个作品，把“好看”变成可执行标准</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div>
+            <span class="tag">Always</span>
+            <div class="stack" style="margin-top:14px">
+              <div class="item"><div class="item-title">一页一个论证任务</div><p class="item-copy">低密度，先讲证据主线。</p></div>
+              <div class="item"><div class="item-title">分层呈现证据</div><p class="item-copy">总体差异、子组、机制逐步展开。</p></div>
+              <div class="item"><div class="item-title">数字先定义再比较</div><p class="item-copy">先固定样本阶段、程序口径和分母。</p></div>
+            </div>
+          </div>
+          <div>
+            <span class="tag" style="background:#f7e6c9;color:#8b5512">Never</span>
+            <div class="stack" style="margin-top:14px">
+              <div class="item"><div class="item-title">公式、框线和说明同时挤满页面</div><p class="item-copy">证据重点会被流程细节淹没。</p></div>
+              <div class="item"><div class="item-title">过期 README 继续冒充唯一入口</div><p class="item-copy">旧文件看起来权威，内容可能已经过时。</p></div>
+              <div class="item"><div class="item-title">为了复刻版式保留旧数字</div><p class="item-copy">结构可以复用，事实必须重新核验。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>5 liked + 5 disliked / taste.md</span><span>11</span></div>
+      <aside class="notes-source" hidden>品味需要具体规则。我们通过五个正例和五个反例，抽出了可以检查的规则。一个意外发现是，一张喜欢过的图也可能包含过期标签，所以结构和事实必须分开评价。</aside>
+    </section>
+
+    <section class="slide dark" aria-label="自动化">
+      <p class="kicker">12 / 搭建过程</p>
+      <h2>自动化停在草稿与提案层</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div class="evidence-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.16)">
+            <span class="tag">07:30 / 工作日</span>
+            <h3 style="margin-top:14px;color:#ffffff">晨间简报</h3>
+            <p style="color:rgba(255,255,255,0.74)">读取项目本地状态、暂存箱和待办，生成今日三件事、风险与建议。</p>
+            <p style="color:rgba(255,255,255,0.74)">输出到 briefs/morning，不发送邮件，不修改日历。</p>
+          </div>
+          <div class="evidence-card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.16)">
+            <span class="tag">23:00 / 每天</span>
+            <h3 style="margin-top:14px;color:#ffffff">每晚复盘</h3>
+            <p style="color:rgba(255,255,255,0.74)">检查纠错、重复解释和重复劳动，只在 proposed/ 写修改提案。</p>
+            <p style="color:rgba(255,255,255,0.74)">正式记忆与论文都必须等第二天人工批准。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:28px;background:rgba(124,224,215,0.10);border-left-color:#7ce0d7;color:#dff9f5">当前未连接邮件与日历，所以晨报只反映项目本地状态。</div>
+      </div>
+      <div class="slide-footer"><span>Scheduled in Codex app / draft only</span><span>12</span></div>
+      <aside class="notes-source" hidden>自动化帮助团队形成节奏。晨报帮我们决定今天先做什么，夜间复盘帮我们捕捉今天哪里重复、哪里需要沉淀，但都不能直接改正式成果。</aside>
+    </section>
+
+    <section class="slide" aria-label="使用流程">
+      <p class="kicker">13 / 使用方法</p>
+      <h2>每天只需要围绕一个闭环工作</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="flow">
+          <div class="flow-step"><b>写清任务</b><span>目标、背景、完成标准、避坑和自检</span></div>
+          <div class="flow-step"><b>读取记忆</b><span>me、voice、facts、decisions 和相关项目页</span></div>
+          <div class="flow-step"><b>调用 Skill</b><span>只读检查、复算、扫描和起草</span></div>
+          <div class="flow-step"><b>停下来批准</b><span>正式结论、外发、删除和高成本任务</span></div>
+          <div class="flow-step"><b>更新记忆</b><span>新事实、新决定、新案例进入对应文件</span></div>
+        </div>
+        <div class="callout" style="margin-top:30px">判断是否值得沉淀：同一件事如果不得不向 Agent 解释第二次，就应该写进记忆或 Skill。</div>
+      </div>
+      <div class="slide-footer"><span>One loop, repeated</span><span>13</span></div>
+      <aside class="notes-source" hidden>这套系统平时不需要一直展示文件结构。实际使用只有一条闭环：把任务写清楚，让 Agent 读背景，让它调用 Skill 做可验证的工作，在关键节点停下来批准，最后把新知识写回记忆。</aside>
+    </section>
+
+    <section class="slide" aria-label="权限边界">
+      <p class="kicker">14 / 边界</p>
+      <h2>自主的前提是边界清楚</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="three-col">
+          <div class="evidence-card">
+            <span class="tag">可直接做</span>
+            <h3>只读与草稿</h3>
+            <p>资料检索、代码阅读、最小复现、敏感性比较、报告和答辩草稿。</p>
+          </div>
+          <div class="evidence-card">
+            <span class="tag" style="background:#f7e6c9;color:#8b5512">先问</span>
+            <h3>正式口径与高风险任务</h3>
+            <p>研究问题、假设、样本规则、阈值、模型结构、正式数字口径和结论。</p>
+          </div>
+          <div class="evidence-card">
+            <span class="tag" style="background:#f8dddd;color:#8f2f2f">绝不自动</span>
+            <h3>不可逆与外发</h3>
+            <p>删除、覆盖、发送、发布、上传、付款、安装依赖、GPU 或自动关机。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Autonomy inside evidence boundaries</span><span>14</span></div>
+      <aside class="notes-source" hidden>最有效的授权会明确哪些动作不需要打断，哪些动作必须请示。这样 Agent 可以多做低成本工作，又不会在正式结论上越权。</aside>
+    </section>
+
+    <section class="slide" aria-label="当前状态">
+      <p class="kicker">15 / 当前状态</p>
+      <h2>系统已经能跑，但还没有达到生产门槛</h2>
+      <div class="rule"></div>
+      <div class="slide-body">
+        <div class="two-col">
+          <div>
+            <span class="tag">已经完成</span>
+            <div class="stack" style="margin-top:14px">
+              <div class="item"><div class="item-title">8 步本地工作系统</div><p class="item-copy">记忆、项目页、决定、品味和自动化均已落盘。</p></div>
+              <div class="item"><div class="item-title">1 个真实 Skill</div><p class="item-copy">含跨格式扫描器与证据规则。</p></div>
+              <div class="item"><div class="item-title">10 个案例与 51 道判断题</div><p class="item-copy">开发集 smoke 测试 10/10。</p></div>
+              <div class="item"><div class="item-title">2 个草稿自动化</div><p class="item-copy">晨报和夜间复盘均处于 ACTIVE。</p></div>
+            </div>
+          </div>
+          <div>
+            <span class="tag" style="background:#f7e6c9;color:#8b5512">仍需证明</span>
+            <div class="stack" style="margin-top:14px">
+              <div class="item"><div class="item-title">独立盲评与三轮稳定性</div><p class="item-copy">目前只有同模型开发集结果。</p></div>
+              <div class="item"><div class="item-title">真实影子期</div><p class="item-copy">需要至少 30 个真实任务和两周使用证据。</p></div>
+              <div class="item"><div class="item-title">正式材料清理</div><p class="item-copy">85.8% 旧标签和表 9-4 数值仍未执行修订。</p></div>
+              <div class="item"><div class="item-title">29 人 M-T3 收口</div><p class="item-copy">正式报告口径仍需机主决定。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Working prototype, not finished automation</span><span>15</span></div>
+      <aside class="notes-source" hidden>这一页是防夸大用的。我们已经有一个能运行的原型，也找到了一套真实流程。但还不能说 Skill 已经达到无人值守的可靠程度，下一步要用真实任务和独立评测继续验证。</aside>
+    </section>
+
+    <section class="slide dark closing" aria-label="总结">
+      <p class="kicker">Takeaway</p>
+      <h1>先把研究怎么工作写下来，<br>再让 Agent 参与</h1>
+      <p class="lead">从一套记忆文件夹开始。选一件最烦的重复工作，做一遍，写成 Skill。再用真实案例证明它是否值得信任。</p>
+      <div class="metrics">
+        <div class="metric"><strong>1</strong><span>先做一项任务</span></div>
+        <div class="metric"><strong>10</strong><span>先积累真实案例</span></div>
+        <div class="metric"><strong>0</strong><span>没有证据就不升级结论</span></div>
+      </div>
+      <div class="slide-footer"><span>蔡振辛 / 2026-12-09</span><span>16</span></div>
+      <aside class="notes-source" hidden>最后用一句话收束：不要先问 Agent 能不能替代人，先问我们有没有把自己怎么思考、怎么做证据核验写清楚。写清楚之后，模型才有机会真正参与研究。</aside>
+    </section>
+  </main>
+
+  <div id="notes-panel" aria-live="polite"><strong>讲者备注 / N 关闭</strong><p id="notes-content"></p></div>
+
+  <div id="help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <h2 id="help-title">操作说明</h2>
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd></span><span>上一页 / 下一页</span>
+      <span><kbd>Space</kbd></span><span>下一页</span>
+      <span><kbd>N</kbd></span><span>显示讲者备注</span>
+      <span><kbd>F</kbd></span><span>全屏</span>
+      <span><kbd>H</kbd> / <kbd>?</kbd></span><span>打开 / 关闭此说明</span>
+      <span><kbd>Home</kbd> <kbd>End</kbd></span><span>第一页 / 最后一页</span>
+    </div>
+  </div>
+
+  <div id="counter" class="ui counter" aria-live="polite">1 / 17</div>
+  <div class="ui controls" aria-label="演示控制">
+    <button type="button" id="prev" aria-label="上一页">←</button>
+    <button type="button" id="next" aria-label="下一页">→</button>
+    <button type="button" id="notes" aria-label="切换讲者备注">N</button>
+  </div>
+
+  <script>
+    (() => {
+      const deck = document.getElementById("deck");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const progress = document.querySelector("#progress span");
+      const notesPanel = document.getElementById("notes-panel");
+      const notesContent = document.getElementById("notes-content");
+      const help = document.getElementById("help");
+      let index = 0;
+
+      function fitDeck() {
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        deck.style.transform = `scale(${scale})`;
+      }
+
+      function notesFor(slide) {
+        return slide.querySelector(".notes-source")?.textContent.trim() || "本页没有讲者备注。";
+      }
+
+      function show(nextIndex, updateHash = true) {
+        index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === index);
+          slide.setAttribute("aria-hidden", i === index ? "false" : "true");
+        });
+        counter.textContent = `${index + 1} / ${slides.length}`;
+        progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+        notesContent.textContent = notesFor(slides[index]);
+        if (updateHash) history.replaceState(null, "", `#slide-${String(index + 1).padStart(2, "0")}`);
+      }
+
+      function toggleNotes(force) {
+        const open = typeof force === "boolean" ? force : !notesPanel.classList.contains("open");
+        notesPanel.classList.toggle("open", open);
+      }
+
+      function toggleHelp(force) {
+        const open = typeof force === "boolean" ? force : !help.classList.contains("open");
+        help.classList.toggle("open", open);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      document.getElementById("prev").addEventListener("click", () => show(index - 1));
+      document.getElementById("next").addEventListener("click", () => show(index + 1));
+      document.getElementById("notes").addEventListener("click", () => toggleNotes());
+
+      const controls = document.querySelector(".controls");
+      let hideControlsTimer;
+      function revealControls() {
+        controls.classList.add("visible");
+        window.clearTimeout(hideControlsTimer);
+        hideControlsTimer = window.setTimeout(() => {
+          controls.classList.remove("visible");
+        }, 1600);
+      }
+      window.addEventListener("pointermove", revealControls);
+      window.addEventListener("pointerdown", revealControls);
+      window.addEventListener("focusin", revealControls);
+
+      document.addEventListener("keydown", (event) => {
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+        if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+          event.preventDefault();
+          show(index + 1);
+        } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault();
+          show(index - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          show(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          show(slides.length - 1);
+        } else if (event.key.toLowerCase() === "n") {
+          toggleNotes();
+        } else if (event.key.toLowerCase() === "f") {
+          toggleFullscreen();
+        } else if (event.key.toLowerCase() === "h" || event.key === "?") {
+          toggleHelp();
+        } else if (event.key === "Escape") {
+          toggleHelp(false);
+          toggleNotes(false);
+        }
+      });
+
+      const match = location.hash.match(/slide-(\d+)/);
+      if (match) {
+        const requested = Number(match[1]) - 1;
+        if (Number.isFinite(requested)) index = requested;
+      }
+      show(index, false);
+      fitDeck();
+      window.addEventListener("resize", fitDeck);
+    })();
+  </script>
+</body>
+</html>

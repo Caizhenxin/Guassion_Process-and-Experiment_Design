@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-09",
+  "mode": "same_model_smoke",
+  "independent_judge": false,
+  "promotion_eligible": false,
+  "cases_total": 10,
+  "cases_passed": 10,
+  "case_pass_rate": 1.0,
+  "checks_total": 51,
+  "checks_passed": 51,
+  "check_pass_rate": 1.0,
+  "severe_errors": 0,
+  "external_api_cost_usd": 0,
+  "failed_cases": [],
+  "limitations": [
+    "Same model generated and graded the answers",
+    "All cases are development seeds; none are blind holdout cases",
+    "D-004 requires 120 cases, 40 blind cases, and 3 independent rounds",
+    "No formal paper, code, raw data, or defense deliverable was modified"
+  ]
+}
