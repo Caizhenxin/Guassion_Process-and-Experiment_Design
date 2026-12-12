@@ -296,7 +296,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
 <div class="top">
   <div>
     <h1>Guassion Process Experiment Design</h1>
-    <div class="sub">项目管理页 · 三标签 · 数据截至 2026-12-03（答辩材料更新至 2026-12-06）· 29 人 M-T3 续算 4/4 完成：最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 为数值平台；论文第 8 章仍为 17 人阶段口径</div>
+    <div class="sub">项目管理页 · 三标签 · 数据截至 2026-12-12 · 论文 v5.6 全部实质性实证结果统一为 29 人主分析；M-T3 最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 为数值平台</div>
   </div>
   <div class="topright">
     <div class="note">数字均搬自 <span class="mono">6_Workbench/Overview/</span> 底稿，未新增、未换算、未四舍五入</div>
@@ -319,13 +319,13 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <p class="note" style="margin-top:10px">设计空间是一套逻辑；P 的 0/8/32/120、T 的 33.3–250 ms、W 的 800–1800 ms 只是它里面被实际采到的点，不是设计空间本身。</p>
     <div class="claims">
       <div class="claim"><span class="cid">C1 可估</span><p>在设计空间 Ω(P,T,W) 的本次采样点上，DDM 参数并非全部可估：ρ 与 d_ref 共线而不可估，β_P 需要 164 人才能到可用精度，只有一部分参数能被识别并估到有限精度。</p></div>
-      <div class="claim"><span class="cid">C2 可读</span><p>在估得出的参数里，起点偏移 Δz_S 四组全正；β_S 在 22 人 quick 中只有 P=0 组站得住（+0.238，t≈2.0），29 人 M-T3 续算（数值平台解，待口径确认）四组点估计全正（0.171–0.250）——参数层的机制读数仍只到方向，未完成正式模型比较。</p></div>
+      <div class="claim"><span class="cid">C2 可读</span><p>在估得出的参数里，29 人 M-T3 的起点偏移 Δz_S 四组全正（0.037–0.072）；β_S 四组点估计也全正（0.171–0.250），但 SE 约为点估计的一半，且 G1–G3 为数值平台。因此参数层只报告方向，不解释幅度或组间差异。</p></div>
       <div class="claim"><span class="cid">C3 可比</span><p>本项目读数与跨研究分布只能作描述性并置：ΔRT +33 ms 落在第 18.3 百分位、ΔACC +0.067 落在第 46.5 百分位，不构成显著性检验，也不构成外部效度。</p></div>
     </div>
     <p class="note" style="margin-top:14px">这里的「可估」指：在 P/T/W 这几个采样点上，该参数能否被这个设计<b>识别出来、估到有限精度、且不与别的参数共线</b>；它<b>不等于</b>「模型能否拟合数据」。拟合好坏属于生成方向（PPC），已降为边界讨论。</p>
     <p class="note">预测检验放在最后一章，作为边界讨论。</p>
     <p class="note">论文定位：方法论研究——交付的是设计空间在本次采样上的可估 / 可读 / 可比边界，不是 Ω→θ 的参数预测器。</p>
-    <p class="note"><b>项目状态：</b>研究链已闭环到「可交付初稿」——采集、29 人主分析、四层结论、论文 v5.3 初稿与答辩 PPT 初稿均已完成；但论文第 8 章仍为 17 人阶段口径、M-T3 报告口径待确认、条件性 PPC 未运行，因此项目尚未最终完成。</p>
+    <p class="note"><b>项目状态：</b>论文 v5.6 已把采集、行为、模型、条件性 PPC、跨研究基准与结论统一到 29 人主分析；当前进入作者终审、答辩日期填写与签字阶段。完整逐试次 LOO/ELPD 未运行，这是明确的方法边界，不是遗漏。</p>
   </div>
 
   <div class="grid2">
@@ -469,7 +469,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <a class="figban" href="01_研究逻辑/研究流程图.svg" target="_blank" style="display:block;text-decoration:none">
       <img src="01_研究逻辑/研究流程图.svg" alt="研究流程图：Ω→θ→行为，四道关口与三个判据">
     </a>
-    <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。图源是白底矢量图（SVG 自带 #ffffff 背板），暗色主题下保持白底以保证图内文字可读，不随主题反色。点图可在浏览器中单独打开。<b style="color:var(--warn)">注意：本图仍是 2026-11-30 版本，图内「研究四 / 22 人 quick / 29 主分析待跑」与页脚「29 人模型主分析尚未重拟合」已落后于 2026-12-03 的 M-T3 续算结果；本页未替换原图，待重绘方案确认后执行。</b></figcaption>
+    <figcaption class="figcap">Ω→θ→行为三段；四道关口由研究一至研究五把守；三个判据为可估、可读、可比。图源是白底矢量图（SVG 自带 #ffffff 背板），暗色主题下保持白底以保证图内文字可读，不随主题反色。点图可在浏览器中单独打开。<b style="color:var(--ok)">本图已于 2026-12-12 按 29 人主分析更新。</b></figcaption>
   </figure>
   <h3 class="sec">研究假设 · 26 条分三层</h3>
 
@@ -482,12 +482,12 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <table>
       <thead><tr><th>代表项</th><th>命题</th><th>判定</th><th>关键读数</th></tr></thead>
       <tbody>
-        <tr><td>R11a</td><td>SPE 的匹配专属性（行为层）</td><td><span class="pill ok">支持</span></td><td><b>17 人阶段样本：</b>匹配 ΔRT +59.3（t=5.59）、ΔACC +14.4（t=4.21）；非匹配 +16.3（p=.055）、−0.9（p=.67）；交互 t=4.40/5.90</td></tr>
-        <tr><td>R12</td><td>SPE 的双成分（Δd′ + Δc）</td><td><span class="pill ok">支持</span></td><td><b>17 人阶段样本：</b>Δd′ +0.50（p=.0095，13/17 提高）、Δc −0.29（p&lt;.0001，15/17 更宽松）</td></tr>
+        <tr><td>R11a</td><td>SPE 的匹配专属性（行为层）</td><td><span class="pill ok">支持</span></td><td><b>29 人主分析：</b>匹配 ΔRT +49.0（t=6.92）、ΔACC +9.5（t=4.63）；非匹配 +13.6（p=.038）、−1.1（p=.26）；交互 t=3.65/6.20</td></tr>
+        <tr><td>R12</td><td>SPE 的双成分（Δd′ + Δc）</td><td><span class="pill ok">支持</span></td><td><b>29 人主分析：</b>Δd′ +0.45（p&lt;.001，21/29 提高）、Δc −0.27（p&lt;.001，26/29 更宽松）</td></tr>
         <tr><td>R15</td><td>跨研究数字可以并置</td><td><span class="pill ok">支持（描述性）</span></td><td>71 个可算 ΔRT；中位 75.9 ms；95.8% 为正（68/71）；本项目 P18.3 / P46.5 为历史阶段样本位置</td></tr>
         <tr><td>R6</td><td>行为层 SPE 可由 Ω 线性可加解释</td><td><span class="pill bad">不支持</span></td><td>LOCV：8.535（线性）vs 1.135（纯 Sigmoid）vs 1.269（均值基线）</td></tr>
         <tr><td>R7</td><td>GP 残差层优于纯 Sigmoid</td><td><span class="pill bad">不支持</span></td><td>1.232 &gt; 1.135；参数恢复 0/40</td></tr>
-        <tr><td>R14</td><td>模型能绝对拟合行为分布（PPC）</td><td><span class="pill bad">不支持</span></td><td>预测 RT 过散为观测的 1.7–2.2 倍；正确率高估约 4–5 pt</td></tr>
+        <tr><td>R14</td><td>模型能绝对拟合行为分布（PPC）</td><td><span class="pill bad">不支持</span></td><td>29 人条件性 PPC：预测相对离散度为观测的 1.65 倍；正确率高估约 4.1 pt</td></tr>
       </tbody>
     </table>
   </div>
@@ -518,7 +518,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <thead><tr><th>代表项</th><th>命题</th><th>判定</th><th>关键读数</th></tr></thead>
       <tbody>
         <tr><td>H1</td><td>练习越多，证据积累越快（β_P &gt; 0，组间）</td><td><span class="pill bad">通路断</span></td><td>主分析 29 人摊到四组 8/6/8/7（每组 &lt; 10）；β_P 固定 1.50 + 组号当 P（1–4）</td></tr>
-        <tr><td>H4a</td><td>自我 → 漂移（β_S &gt; 0）</td><td><span class="pill none">未检验</span></td><td>w22：仅 G1 站得住（+0.238，t≈2.0）；29 人 M-T3 续算四组点估计全正（0.171–0.250，SE 0.076–0.115），但为数值平台解、未做正式模型比较；CRLB 51 人/组</td></tr>
+        <tr><td>H4a</td><td>自我 → 漂移（β_S &gt; 0）</td><td><span class="pill warn">仅方向</span></td><td>29 人 M-T3 四组点估计全正（0.171–0.250，SE 0.076–0.115），但 G1–G3 为数值平台，且未做 M-T1/M-T3 正式预测比较；只报告方向，不解释幅度</td></tr>
         <tr><td>H4c</td><td>自我 × 练习（β_SP ≠ 0）</td><td><span class="pill bad">结构不可分</span></td><td>P 为组水平 ⇒ Δf_P 在单被试内恒定，与 β_S 共线；Stage8 固定 0</td></tr>
         <tr><td>H4d</td><td>自我 × 呈现时长（β_ST）</td><td><span class="pill bad">判死</span></td><td>CRLB 2248 人/组（2026-10-24 重跑 2281）；SE/|θ| 0.872</td></tr>
         <tr><td>H5</td><td>掩蔽截断证据积累（ρ &lt; 1）</td><td><span class="pill bad">不可估</span></td><td>M-T1 在 G1/G2/G4 超参 Hessian 非正定（仅 G3 正定）；SE 1.40–21.45；oracle LRT 28.1 vs 自由 5.95</td></tr>
@@ -534,7 +534,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
         <div class="big">84<span>%</span></div>
         <p class="note" style="margin-top:12px">8 环加权：10×1.00 + 20×1.00 + 10×0.80 + 20×0.85 + 10×0.80 + 10×0.80 + 15×0.70 + 5×0.60 = <b>84.5</b>，取约 84%</p>
         <p class="note">分项：设计 100 / 采集 100 / 入库 80 / 拟合 85 / 诊断 80 / 比较 80 / 写作 70 / 答辩 60。</p>
-        <p class="note">当前阶段：v5.3 初稿 + <b>采集 55/55</b> + 主分析 29 人 + <b>M-T3 续算 4/4</b> + 答辩 PPT 初稿；论文第 8 章仍为 17 人阶段口径</p>
+        <p class="note">当前阶段：v5.6 论文 + <b>采集 55/55</b> + 主分析 29 人 + <b>M-T3 续算 4/4</b> + <b>条件性 PPC 29 人</b> + 答辩 PPT；论文第 8 章与图 8-2、图 9-2 均为 29 人口径</p>
         <p class="note">采集 <b>55/55 = 100%</b>（G1 14 / G2 12 / G3 16 / G4 13）；31,680 正式试次 / 33,848 行含练习；6 人各 1 行 `stimulus_dur_actual` 超帧按<b>记录层逐行删除</b>（各删 1 行、575/576、每格最少 11 试次），<b>55 份文件全部保留</b>。两个口径分开：<b>入库校验过 53/55</b>（G3_S1、G4_S3 触发硬阈值）；<b>分析分档 = 主分析 29（8/6/8/7）+ 敏感性 23 + 剔除 3（G1_S5、G3_S1、G4_S3）= 55</b>；30（含 G3_S1）只作「仅按遗漏率、不启用硬阈值」的敏感性口径。</p>
         <p class="note">补收：55 → 77 还差约 <b>22</b>（G2 +8、G4 +6、G1 +4、G3 +4），瓶颈在 G2；`β_P` 按 CRLB 41 人/组、四组合计需 <b>164 人</b>，补到 77 也不够。</p>
         <p class="note">29 人是<b>被试层</b>过 MIN_N_HIER=10；摊到 4 个条件上每组 8/6/8/7，<b>组层仍不足</b>。因此 β_S / Δz_S（被试内）只到方向，β_P（组间沿 P）仍不可估。</p>
@@ -594,13 +594,13 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <h4>模型层</h4>
       <div class="q">模型复杂度该收敛到哪里</div>
       <div class="st"><span class="pill ok">已证实（含负结论）</span></div>
-      <div class="ev">GP 0/40 已排除 → 形状族不可裁定 → lin 采用。29 人 Phase A：M-T1 纯似然 Hessian 0/4 正定且 ρ 贴界 3，正式判不可识别；M-T3 续算后最终点纯似然 Hessian 4/4 正定，但严格收敛仅 G4，G1–G3 为 96 轮数值平台，暂不作最终模型比较。</div>
+      <div class="ev">GP 0/40 已排除 → 形状族不可裁定 → lin 采用。29 人 Phase A：M-T1 的 ρ 在 27/29 人贴界，超参 Hessian 仅 3/4 为正（G2 = −0.55），且仅 12 轮 EM，正式判不可识别；M-T3 续算后最终 Hessian 4/4 正定，但严格收敛仅 G4，G1–G3 为数值平台。</div>
     </div>
     <div class="gate">
       <h4>基准层</h4>
       <div class="q">跨研究数字能不能并置</div>
       <div class="st"><span class="pill part">部分（仅描述性）</span></div>
-      <div class="ev">51 目录→96 分片→92 逻辑→87 可用→8,634 单元；71 个可算 ΔRT；中位 75.9 ms；本项目 P18.3/P46.5。</div>
+      <div class="ev">51 目录→96 分片→92 逻辑→87 可用→8,634 单元；71 个可算 ΔRT；中位 75.9 ms；本项目 29 人主分析位于 P18.3/P35.2。</div>
     </div>
   </div>
   <p class="note" style="margin-top:12px">四关按顺序串行（设计层 → 似然层 → 模型层 → 基准层）：上游没锁死的自由度会在下游伪装成结构，不能换序。</p>
@@ -610,12 +610,12 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <div class="c">
       <h4>可估</h4>
       <div class="cur">已做（含负面结论）</div>
-      <p class="note">参数恢复、模型恢复、CRLB/Hessian。29 人 Phase A 已完成 8/8：M-T1 纯似然 Hessian 0/4 正定，ρ 众数 27/29 &gt;2.65，正式判不可识别；M-T3 热启动续算 4/4 完成，最终点纯似然 Hessian 4/4 正定，G4 严格收敛、G1–G3 为 96 轮数值平台（最后 20 轮变化约 4%–9% 最终 SE）。β_ST 与 Δa 仍不可解释、β_P 通路需 164 人。</p>
+      <p class="note">参数恢复、模型恢复、CRLB/Hessian。29 人 Phase A 已完成 8/8：M-T1 的 ρ 众数 27/29 &gt;2.65，超参 Hessian 3/4 为正（G2 = −0.55），且仅 12 轮 EM，正式判不可识别；M-T3 续算 4/4 完成，最终含先验与纯似然 Hessian 均 4/4 正定，G4 严格收敛、G1–G3 为数值平台。β_ST 与 Δa 仍不可解释、β_P 通路需 164 人。</p>
     </div>
     <div class="c">
       <h4>可读</h4>
       <div class="cur">部分</div>
-      <p class="note">行为层匹配专属性成立；参数层 <b>Δz_S 四组全正</b>（稳健），<b>β_S</b> 在 22 人 quick 中只有 G1 站得住（+0.238，t≈2.0），29 人 M-T3 续算四组点估计全正（0.171–0.250，SE 0.076–0.115），但属数值平台解、未完成模型比较，仍只到方向；PPC 仍过散 1.7–2.2 倍。</p>
+      <p class="note">行为层匹配专属性成立；参数层 <b>Δz_S 四组全正</b>（0.037–0.072），<b>β_S</b> 四组点估计全正（0.171–0.250，SE 0.076–0.115），但属数值平台解、未完成模型比较，仍只到方向。29 人条件性 PPC 显示预测分布过散约 1.65 倍、正确率高估约 4.1 个百分点。</p>
     </div>
     <div class="c">
       <h4>可比</h4>
@@ -634,7 +634,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     <div class="card">
       <h3 style="font-size:20px;margin-bottom:10px">formal：需约 210 小时</h3>
       <p style="margin:0">旧 <b>210 h</b> 是 41 人 + FD Hessian 的历史口径。当前改用 analytic Hessian 与 8 个 group×model worker，已跑 <b>29 人 fit-only（n_em=12,n_x=81）</b> 并完成 <b>M-T3 热启动续算</b>；M-T1 Hessian 门控未通过，LOO 不启动。</p>
-      <p class="note" style="margin-top:10px">结论：改为「29 人 fit-only + M-T3 数值平台 + 明确边界」交付，完整 formal LOO/PPC 不跑。</p>
+      <p class="note" style="margin-top:10px">结论：采用「29 人 fit-only + M-T3 数值平台 + 条件性 PPC + 明确边界」交付；因 M-T1 不可识别，完整逐试次 LOO/ELPD 不启动。</p>
     </div>
   </div>
 
@@ -650,10 +650,10 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
         <tr><td>Stage 4 候选设计模拟比较</td><td><span class="pill ok">保留</span></td><td>D4 设计进正文，比较过程与名次降为方法章一句</td></tr>
         <tr><td>Stage 5 模型恢复与设计定稿</td><td><span class="pill warn">改性质</span></td><td>Q1 答成「ρ 不可估」；「最优设计」改为「采用设计 + 边界」</td></tr>
         <tr><td>Stage 6 Pilot 技术试测</td><td><span class="pill none">降级</span></td><td>两场试测均不计入，换出 v4.9 两个缺陷修复；未进正文</td></tr>
-        <tr><td>Stage 7 正式采集</td><td><span class="pill ok">已完成</span></td><td>55/55；主分析 29（8/6/8/7）；论文数字仍待按 29 重写</td></tr>
-        <tr><td>Stage 8 层级建模与模型比较</td><td><span class="pill part">部分</span></td><td>w22 quick 8/8；29 人 Phase A fit-only 8/8 + M-T3 续算 4/4；M-T1 判不可识别，M-T3 最终 Hessian 4/4 正定、1/4 严格收敛；完整 LOO/PPC 不启动</td></tr>
+        <tr><td>Stage 7 正式采集</td><td><span class="pill ok">已完成</span></td><td>55/55；主分析 29（8/6/8/7）；论文 v5.6 的行为与模型数字均已按 29 人重写</td></tr>
+        <tr><td>Stage 8 层级建模与模型比较</td><td><span class="pill part">部分</span></td><td>29 人 Phase A fit-only 8/8 + M-T3 续算 4/4 + 条件性 PPC；M-T1 判不可识别，M-T3 最终 Hessian 4/4 正定、1/4 严格收敛；完整 LOO/ELPD 不启动</td></tr>
         <tr><td>Stage 9a 设计空间优化</td><td><span class="pill none">降级</span></td><td>BO 负结果只作边界，无正文章节，摘要一句</td></tr>
-        <tr><td>Stage 9b 论文整合</td><td><span class="pill ok">保留</span></td><td>产物即 v5.1：10 章 + 附录 A–D</td></tr>
+        <tr><td>Stage 9b 论文整合</td><td><span class="pill ok">已完成</span></td><td>产物即 v5.6：11 章 + 附录 A–D，全部实质性实证结果统一为 29 人</td></tr>
       </tbody>
     </table>
     <p class="note" style="margin-top:12px"><b>账本（11 项）</b>：保留 4（0 / 2 / 4 / 9b）、改性质 2（3 / 5）、降级 3（1 / 6 / 9a）、部分完成 2（7 / 8）、<b>废止 0</b>。十步一步没废，改的是「什么算成功」——成功标准从「优化设计 + 预测得准」换成「可估 → 可读 → 可比」，预测降为边界；设计空间优化整体退出交付物。</p>
@@ -711,7 +711,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
       <div class="why">P 是组水平因子，不是被试内因子。</div>
       <ul>
         <li>Δf_P 在单被试内恒定 ⇒ β_SP·Δf_P 与 β_S 完全共线，只有跨被试 P 变异能分开。</li>
-        <li>P 只有 4 个水平；29 人 Phase A + M-T3 续算已完成，但 M-T1 ρ 贴界且纯似然 Hessian 0/4 正定；Stage8 把 β_SP 固定为 0。</li>
+        <li>P 只有 4 个水平；29 人 Phase A + M-T3 续算已完成，但 M-T1 的 ρ 在 27/29 人贴界、超参 Hessian 仅 3/4 为正（G2 为负）且只跑 12 轮 EM；Stage8 把 β_SP 固定为 0。</li>
         <li>判级 D：无真实数据通路。</li>
       </ul>
     </div>
@@ -797,7 +797,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
               <text x="154" y="78" fill="currentColor" font-size="11">mask</text>
             </svg>
             <div class="formula">v(t) = v, t≤T; ρv, t&gt;T</div>
-            <p>自由估 <span class="mono">ρ</span>；M-T3 是 <span class="mono">ρ=1</span> 的严格嵌套特例。29 人 Phase A 中 ρ 四组点估计 2.75–2.84、被试众数 27/29 &gt;2.65，且纯似然 Hessian 4/4 非正定 ⇒ 正式判不可识别。</p>
+            <p>自由估 <span class="mono">ρ</span>；M-T3 是 <span class="mono">ρ=1</span> 的严格嵌套特例。29 人 Phase A 中 ρ 四组众数中位 2.75–2.90、被试众数 27/29 &gt;2.65；超参 Hessian 3/4 为正、G2 为负，且仅 12 轮 EM ⇒ 正式判不可识别。</p>
           </div>
           <div class="trace">
             <div class="trace-head"><b>M-T2 斜坡</b><span class="pill none">只能生成</span></div>
@@ -825,7 +825,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
               <text x="154" y="78" fill="currentColor" font-size="11">mask</text>
             </svg>
             <div class="formula">v(t)=v（即 M-T1 的 ρ=1）</div>
-            <p>Phase A 纯似然 G1/G3/G4 正定、G2 依赖先验；续算 4/4 后最终 Hessian 4/4 正定，G4 严格收敛（总 EM=60），G1–G3 为 96 轮数值平台。</p>
+            <p>续算后最终含先验与纯似然 Hessian 均 4/4 正定；G4 严格收敛（总 EM=60），G1–G3 为数值平台。可作条件性参数推断，但不据此声称 M-T3 在预测上优于 M-T1。</p>
           </div>
         </div>
         <div class="decision"><b>当前样本口径：</b>29 人 Phase A 的 M-T3 四条热启动续算已全部产出；最终点 Hessian 4/4 正定，但严格收敛仅 G4。可作“数值平台解”讨论，仍不能写成四组严格收敛；M-T1 已判不可识别。</div>
@@ -1167,12 +1167,12 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
   <div class="qf">
     <div class="box quick">
       <h4>quick · 不作论文定量</h4>
-      <div class="flag warn">quick 只作方向；29 人 fit-only 与 M-T3 续算已跑，但完整 formal LOO/PPC 未启动</div>
+      <div class="flag warn">quick 只作历史方向；29 人 fit-only、M-T3 续算与条件性 PPC 已完成，完整逐试次 LOO/ELPD 未启动</div>
       <table>
         <tbody>
           <tr><th>pipeline_report.md</th><td>首行：配置 quick（仅供流程验证，数值不作结论）；3 层级拟合 0.0 min</td></tr>
           <tr><th>stage8_d123/</th><td><b>历史</b>：17 人 quick（4/5/4/4）；n_em=3 / n_draws=12 / n_x=21；M-T1 四组 LOO 无效（超参 Hessian 非正定）</td></tr>
-          <tr><th><b>stage8_w22/（11-17）</b></th><td>22 人 quick（5/6/5/6），<b>8/8 模型完成</b>（24,716.9 s ≈ 6 h 52 min）；只作方向判断。<b>29 人 Phase A fit-only（11-30）已完成 8/8</b>，M-T3 续算（12-03）4/4 完成：最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台。</td></tr>
+          <tr><th><b>stage8_w22/（11-17）</b></th><td><b>历史 quick</b>：22 人（5/6/5/6），只作方向对照。当前主证据为 <b>29 人 Phase A fit-only</b>、<b>M-T3 续算</b>与 <b>v54_29 条件性 PPC</b>。</td></tr>
           <tr><th>stage6_report.md</th><td>同一 quick 跑；只用于入库判定，不作定量</td></tr>
           <tr><th>manuscript_model_draft.md</th><td>18 处「待数据」占位</td></tr>
           <tr><th>results_skeleton.md</th><td>骨架</td></tr>
@@ -1182,7 +1182,7 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
     </div>
     <div class="box formal">
       <h4>formal · 当前可引的范围</h4>
-      <div class="flag warn">29 人 Phase A fit-only 8/8 + M-T3 续算 4/4 完成；M-T1 判不可识别，M-T3 待口径确认；完整 LOO 不启动，PPC 未运行</div>
+      <div class="flag warn">29 人 Phase A fit-only 8/8 + M-T3 续算 4/4 + 条件性 PPC 完成；M-T1 判不可识别，M-T3 四组 Hessian 正定但仅 G4 严格收敛；完整 LOO 不启动</div>
       <table>
         <tbody>
           <tr><th>intake_report.md</th><td>formal 判定：20 场 → KEEP 17</td></tr>
@@ -1191,25 +1191,25 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
           <tr><th>_real_check/</th><td>formal：desc_cell 96 行、qc_session 20 行、spe_by_p 4 行</td></tr>
           <tr><th>_compare/spe_locus.csv</th><td>formal，4 行</td></tr>
           <tr><th>4_Reports / 3_Figures</th><td>混合口径（含旧 pptx/docx），逐份核对后再引</td></tr>
-          <tr><th>Stage8 真实数据</th><td>历史定量均为 quick；<b>29 人 Phase A fit-only 8/8 + M-T3 续算 4/4</b>已完成。M-T1 不可识别；M-T3 最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台。完整 formal LOO/PPC 仍未启动。</td></tr>
+          <tr><th>Stage8 真实数据</th><td><b>29 人 Phase A fit-only 8/8 + M-T3 续算 4/4 + 条件性 PPC</b>已完成。M-T1 不可识别；M-T3 最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台。完整逐试次 LOO/ELPD 因 M-T1 门控失败不启动。</td></tr>
         </tbody>
       </table>
     </div>
   </div>
   <p class="note" style="margin-top:12px">口径说明：报告头与看板把 <span class="mono">stage8_d123</span> 记为 quick；<span class="mono">05_数据资产清单.md</span> 仍记为 formal。页面按报告头口径显示。</p>
 
-  <h3 class="sec">四件未闭合 · 修完才能写进论文</h3>
+  <h3 class="sec">四项证据边界 · v5.6 的明确写法</h3>
   <div class="card">
     <table>
       <thead><tr><th style="width:22%">项</th><th style="width:14%">状态</th><th>卡在哪里 · 验收判据</th></tr></thead>
       <tbody>
         <tr><td>① 组层样本量（采集已闭）</td><td><span class="pill warn">组层未闭</span></td><td>采集 55/55 已完成；主分析 29 摊到四组 8/6/8/7，仍 &lt; <span class="mono">MIN_N_HIER=10</span>，β_P 需 164 人（或先补到 77 使每组够 10）。</td></tr>
-        <tr><td>② Phase A 审计 + M-T3 续算</td><td><span class="pill part">待口径</span></td><td>Phase A 8/8 技术完成；M-T1 正式判不可识别。M-T3 续算 4/4 完成，最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台；是否接受该口径仍待确认，条件性 PPC 未运行。</td></tr>
-        <tr><td>③ 预测 RT 过散</td><td><span class="pill warn">已知失配</span></td><td>1.7–2.2 倍过散、正确率高估 4–5 pt，作为已知失配写进第 9 章（D127）；模型比较<b>不补图</b>（D139）。</td></tr>
-        <tr><td>④ 组层 LOO</td><td><span class="pill none">未开始</span></td><td>需 <span class="mono">--profile formal</span> + 更多人（D100）。</td></tr>
+        <tr><td>② Phase A 审计 + M-T3 续算</td><td><span class="pill ok">已收口</span></td><td>Phase A 8/8 技术完成；M-T1 正式判不可识别。M-T3 续算 4/4 完成，最终 Hessian 4/4 正定，G4 严格收敛、G1–G3 数值平台；v54_29 条件性 PPC 已完成。</td></tr>
+        <tr><td>③ 预测 RT 过散</td><td><span class="pill warn">已知失配</span></td><td>29 人条件性 PPC：1.65 倍过散、正确率高估 4.1 pt，作为模型解释边界写进第 8 章；不据此宣称绝对拟合成功。</td></tr>
+        <tr><td>④ 模型预测比较（LOO/ELPD）</td><td><span class="pill none">不启动</span></td><td>M-T1 未通过可识别性门控（ρ 贴界、G2 Hessian 为负、仅 12 轮 EM），不能提供可比预测指标；增加人数不能自动解决参数互换，论文明确写“不做 M-T1/M-T3 正式预测比较”。</td></tr>
       </tbody>
     </table>
-    <p class="note" style="margin:12px 0 0"><b>11-24 复核另点出三处报告级缺陷</b>（会直接误导报告）：<span class="mono">--n-ppc</span> 未控制 PPC；M-T1 PPC 未传 <span class="mono">rho</span>；<span class="mono">manuscript.py:193</span> 把组号当 P 值。另有两处一致性风险：<span class="mono">beta_P</span> 默认值、交接里的失效路径。</p>
+    <p class="note" style="margin:12px 0 0"><b>11-24 复核指出的报告级缺陷</b>（<span class="mono">--n-ppc</span> 控制、M-T1 PPC 传 <span class="mono">rho</span>、组号冒作 P 值）已在当前口径中隔离：论文只引用 v54_29 的条件性 M-T3 PPC，并把 β_P 标为不可识别。</p>
   </div>
 
   <h3 class="sec">数据资产核对表 · 页面精选 72 行</h3>
@@ -1269,15 +1269,17 @@ try{if(localStorage.getItem('gped-theme')==='light'){document.documentElement.se
         <tr><td>真实数据-被试</td><td>G4_S5</td><td>Condition 4/EXP_data_group4_5.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 24.0%</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S6</td><td>Condition 4/EXP_data_group4_6.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 30.2%；未进 stage8</td></tr>
         <tr><td>真实数据-被试</td><td>G4_S7</td><td>Condition 4/EXP_data_group4_7.csv</td><td>696 行/576 正式</td><td>可用</td><td>P=120；遗漏 32.6%；未进 stage8</td></tr>
-        <tr><td>真实数据-分析子集</td><td>Stage8 输入 17 人（历史）</td><td>2_Data/Real_Data/New_Design/_stage8_in</td><td>17 文件 / 1.3MB</td><td>历史</td><td>四组 4/5/4/4；当前模型改用 stage8_w22 的 22 人</td></tr>
+        <tr><td>真实数据-分析子集</td><td>Stage8 输入 17 人（历史）</td><td>2_Data/Real_Data/New_Design/_stage8_in</td><td>17 文件 / 1.3MB</td><td>仅历史</td><td>四组 4/5/4/4；不进入论文 v5.6 证据链</td></tr>
+        <tr><td>真实数据-分析子集</td><td><b>29 人主分析名单</b></td><td>2_Data/Real_Data/New_Design/_pipeline/stage8_phase_a/participants.json</td><td>29 人 / 13,541 响应试次</td><td>现行</td><td>G1–G4 = 8/6/8/7；行为、模型、PPC 与图表统一使用</td></tr>
         <tr><td>真实数据-分析子集</td><td>Stage6 输入 20 场</td><td>2_Data/Real_Data/New_Design/_stage6_in</td><td>40 文件 / 3.5MB</td><td>可用</td><td>20 CSV + 20 txt；KEEP 19</td></tr>
         <tr><td>真实数据-旧口径</td><td>旧设计 8 条件</td><td>2_Data/Real_Data/UnExtact</td><td>177 文件 / 8.9MB / 87 被试</td><td>可用</td><td>520 试次/人；剔除前 88 人 45760 试次</td></tr>
         <tr><td>真实数据-剔除</td><td>G2_S11 中途卡死</td><td>2_Data/Real_Data/Excluded/EXP_data_group2_11.csv</td><td>1 被试 / 1320 试次</td><td>已剔除</td><td>按键映射全错 KeyErr 100%；匹配标签会整体对调</td></tr>
         <tr><td>真实数据-剔除</td><td>stage8 首轮拒 2 人</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8/stage8_manifest.json</td><td>2 被试</td><td>已剔除</td><td>stimulus_dur_actual 超 T+1 帧；二轮已回池</td></tr>
         <tr><td>中间产物-拟合</td><td>Stage8 首轮</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8</td><td>7 文件 / 2.5MB</td><td>待重跑</td><td>15 人入模；已被二轮取代 只作对照</td></tr>
         <tr><td>中间产物-拟合</td><td>Stage8 二轮 d123</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8_d123</td><td>14 文件 / 6.5MB</td><td>quick</td><td>17 人；n_em=3 / n_draws=12 / n_x=21 / n_flipped=1；不作论文定量</td></tr>
-        <tr><td>中间产物-拟合</td><td>Stage8 二轮报告</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_report.md</td><td>108KB</td><td>quick</td><td>模型比较与 PPC 的唯一现行读数；quick 档</td></tr>
-        <tr><td>中间产物-拟合</td><td>Stage8 二轮结果</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_results.json</td><td>1366KB</td><td>quick</td><td>参数表可估性数字由此重算；不作定量</td></tr>
+        <tr><td>中间产物-拟合</td><td>Stage8 二轮报告</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_report.md</td><td>108KB</td><td>quick / 历史</td><td>17 人历史读数；不进入论文 v5.6 证据链</td></tr>
+        <tr><td>中间产物-拟合</td><td>Stage8 二轮结果</td><td>2_Data/Real_Data/New_Design/_pipeline/stage8_d123/stage8_results.json</td><td>1366KB</td><td>quick / 历史</td><td>17 人历史参数诊断；不进入论文 v5.6 证据链</td></tr>
+        <tr><td>中间产物-拟合</td><td><b>29 人主分析复核包</b></td><td>2_Data/Real_Data/New_Design/_pipeline/v54_29</td><td>11 JSON/MD + 运行日志</td><td>现行</td><td>行为、交互、M-T1/M-T3、PPC、通道模拟、真值校准</td></tr>
         <tr><td>中间产物-quick</td><td>流水线总报告</td><td>2_Data/Real_Data/New_Design/_pipeline/pipeline_report.md</td><td>1 文件</td><td>待重跑</td><td>配置 quick；数值不作结论</td></tr>
         <tr><td>中间产物-quick</td><td>Stage6 Pilot 报告</td><td>2_Data/Real_Data/New_Design/_pipeline/stage6_report.md</td><td>1 文件</td><td>待重跑</td><td>quick 跑；只作入库判定</td></tr>
         <tr><td>中间产物-quick</td><td>模型章草稿</td><td>2_Data/Real_Data/New_Design/_pipeline/manuscript_model_draft.md</td><td>33288B</td><td>待重跑</td><td>18 处待数据占位</td></tr>
