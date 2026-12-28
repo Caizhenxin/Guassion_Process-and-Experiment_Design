@@ -1,0 +1,9 @@
+﻿group,records,ready_matching,ready_nonmatching,censor_matching,omitted_ready,omitted_censor,excluded_key_conflicts,ready_t0_all_outside,matching_t0_all_outside
+1,11,6,5,11,2068,2069,0,,
+2,12,6,6,12,1636,1623,520,,
+3,10,4,6,10,1004,951,0,0.0,0.0
+4,11,5,6,11,1098,1011,0,0.0,1.0
+5,11,5,6,11,313,280,0,0.0,0.0
+6,10,6,4,10,146,173,0,0.0,0.0
+7,12,6,6,12,446,418,0,0.0,3.0
+8,11,5,6,11,420,392,0,0.0,3.0

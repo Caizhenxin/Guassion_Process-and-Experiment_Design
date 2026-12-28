@@ -1,0 +1,72 @@
+﻿dataset,lib,index_rows,DOI,PubType,Stim_Type,License,index_valid,nRT,nACC,label_diff,mixed
+Amodeo_2024_CABN_Exp1,SPE_Database,2,10.3758/s13415-024-01157-0,Journal,geometric shape,CC BY-NC-SA 4.0,37|30,67,67,0,0
+Atzeni_2026_PsychRes_Exp1,SPE_Database,1,10.1007/s00426-026-02365-8,Journal,geometric shape,CC BY-NC-SA 4.0,140,138,139,0,0
+Bukowski_2021_ActaPsych_Exp1,SPE_Database,4,10.1016/j.actpsy.2021.103297,Journal,geometric shape,CC BY-NC-SA 4.0,19|16|22|21,77,77,0,0
+Bukowski_2021_ActaPsych_Exp2,SPE_Database,3,10.1016/j.actpsy.2021.103297,Journal,geometric shape,CC BY-NC-SA 4.0,35|33,103,103,0,0
+Constable_2019_JEPHPP_Exp1,SPE_Database,1,10.1037/xhp0000691,Journal,geometric shape,CC BY-NC-SA 4.0,28,28,28,0,0
+Constable_2019_JEPHPP_Exp2,SPE_Database,1,10.1037/xhp0000691,Journal,geometric shape,CC BY-NC-SA 4.0,28,28,28,0,0
+Constable_2019_JEPHPP_Exp3,SPE_Database,1,10.1037/xhp0000691,Journal,geometric shape,CC BY-NC-SA 4.0,28,28,28,0,0
+Constable_2019_JEPHPP_Exp4,SPE_Database,1,10.1037/xhp0000691,Journal,geometric shape,CC BY-NC-SA 4.0,40,20,20,0,0
+Constable_2021_CogEmo_Exp1,SPE_Database,2,10.1080/02699931.2020.1839383,Journal,face,CC BY-NC-SA 4.0,28,56,56,0,0
+Constable_2021_CogEmo_Exp2,SPE_Database,2,10.1080/02699931.2020.1839383,Journal,grey scale squares,CC BY-NC-SA 4.0,28,56,56,0,0
+Dalmaso_2024_ConsciousCog_Exp1,SPE_Database,1,10.1016/j.concog.2024.103764,Journal,face,CC BY 4.0,40,40,40,0,0
+Dalmaso_2024_ConsciousCog_Exp2,SPE_Database,1,10.1016/j.concog.2024.103764,Journal,face,CC BY 4.0,40,40,40,0,0
+Feldborg_2021_IJERPH_Exp1,SPE_Database,2,10.3390/ijerph182212096,Journal,geometric shape and face,CC BY 4.0,53|49,49,49,0,0
+Golubickis_2021_ActaPsych_Exp1,SPE_Database,1,10.1016/j.actpsy.2021.103350,Journal,geometric shape,CC BY-NC-SA 4.0,30,30,30,0,0
+Golubickis_2021_ActaPsych_Exp2,SPE_Database,1,10.1016/j.actpsy.2021.103350,Journal,geometric shape,CC BY-NC-SA 4.0,25,25,25,0,0
+Haciahmet_2023_Psychophysiol_Exp1,SPE_Database,1,10.1111/psyp.14396,Journal,geometric shape,CC BY 4.0,40,40,40,0,0
+Hobbs_2023_PsychMed_Exp1,SPE_Database,1,10.1017/s0033291721003597,Journal,geometric shape and face and currency,CC BY 4.0,144,143,144,0,0
+Hu_2020_CollabraPsy_Exp1,SPE_Database,1,10.1525/collabra.301,Journal,geometric shape,CC BY-NC-SA 4.0,44,44,44,0,0
+Hu_2023_psyarxiv_Exp3a,SPE_Database,1,10.31234/osf.io/39zgf,preprint,geometric shape,CC-BY-4.0,38,38,38,0,0
+Hu_2023_psyarxiv_Exp3b,SPE_Database,1,10.31234/osf.io/39zgf,preprint,geometric shape,CC-BY-4.0,61,61,61,0,0
+Hu_2023_psyarxiv_Exp4a,SPE_Database,2,10.31234/osf.io/39zgf,preprint,geometric shape,CC-BY-4.0,32,64,64,0,0
+Hu_2023_psyarxiv_Exp6b,SPE_Database,1,10.31234/osf.io/39zgf,preprint,geometric shape,CC-BY-4.0,23,23,23,0,0
+Hu_YQ_2026_ChinaSciData_Exp1,SPE_Database,1,,unpublished data,geometric shape and face,CC BY-NC 4.0,33,36,36,0,31698
+Hu_YQ_2026_ChinaSciData_Exp2,SPE_Database,2,,unpublished data,geometric shape,CC BY-NC 4.0,14|12,26,26,0,0
+Kirk_2025_BritJPsy_Exp1,SPE_Database,1,10.1111/bjop.12741,Journal,voice,CC BY 4.0,35,35,35,0,0
+Kirk_2025_BritJPsy_Exp2,SPE_Database,1,10.1111/bjop.12741,Journal,voice,CC BY 4.0,90,90,90,0,0
+Kolvoort_2020_HumBrainMap_Exp1,SPE_Database,1,10.1002/hbm.25129,Journal,geometric shape,CC BY-NC-SA 4.0,31,31,31,1646,0
+Lee_2026_BritJPsy_Exp1a,SPE_Database,1,10.1111/bjop.70100,Journal,geometric shape,CC BY-NC-SA 4.0,43,50,50,0,0
+Lee_2026_BritJPsy_Exp1b,SPE_Database,1,10.1111/bjop.70100,Journal,geometric shape,CC BY-NC-SA 4.0,42,53,53,0,0
+Liang_2022_HumBrainMap_Exp1,SPE_Database,3,10.1002/hbm.25730,Journal,geometric shape,CC BY-NC-ND,35|38|36,109,109,0,0
+Liu_2023_CogRes_Exp1,SPE_Database,1,10.1186/s41235-023-00524-8,Journal,face,CC BY-NC-SA 4.0,299,281,299,4784,0
+Martinez-Perez_2024_ConsciousCog_Exp2,SPE_Database,1,10.1016/j.concog.2023.103607,Journal,geometric shape,CC BY 4.0,32,32,32,0,0
+Mcivor_2021_EJN_Exp1,SPE_Database,2,10.1111/ejn.14782,Journal,geometric shape and face,CC BY 4.0,20,40,40,0,0
+Navon_2021_psyarxiv_Exp1,SPE_Database,1,10.31234/osf.io/9dzm4,preprint,geometric shape,CC0 1.0 Universal,13,13,13,0,0
+Navon_2021_psyarxiv_Exp3,SPE_Database,1,10.31234/osf.io/9dzm4,preprint,geometric shape,CC0 1.0 Universal,28,28,28,0,0
+Navon_2021_psyarxiv_Exp4,SPE_Database,1,10.31234/osf.io/9dzm4,preprint,geometric shape,CC0 1.0 Universal,27,27,27,0,0
+Orellana-Corrales_2020_ExpPsych_Exp1,SPE_Database,1,10.1027/1618-3169/a000502,Journal,geometric shape,CC BY-NC-SA 4.0,38,38,38,0,0
+Orellana-Corrales_2020_ExpPsych_Exp2,SPE_Database,1,10.1027/1618-3169/a000502,Journal,geometric shape,CC BY-NC-SA 4.0,32,28,32,0,0
+Orellana-Corrales_2020_ExpPsych_Exp3,SPE_Database,1,10.1027/1618-3169/a000502,Journal,geometric shape,CC BY-NC-SA 4.0,36,32,36,0,0
+Orellana-Corrales_2021_APP_Exp1,SPE_Database,1,10.3758/s13414-021-02367-1,Journal,geometric shape,CC BY-NC-SA 4.0,28,34,34,0,0
+Pan_2025_unpub_Exp1,SPE_Database,1,,unpublished data,geometric shape,CC BY 4.0,40,40,40,0,0
+Perrykkad_2022_BMCPsych_Exp1,SPE_Database,1,10.1186/s40359-022-00870-0,Journal,geometric shape,CC BY 4.0,334,322,334,0,0
+Qian_2020_QJEP_Exp1,SPE_Database,1,10.1177/1747021819892158,Journal,geometric shape,CC BY-NC-SA 4.0,24,24,24,0,0
+Smith_2024_Cortex_Exp1,SPE_Database,1,10.1016/j.cortex.2024.03.012,Journal,face,CC BY-NC-ND,48,47,48,0,0
+Sui_2014_APP_Exp1,SPE_Database,1,10.3758/s13414-014-0631-5,Journal,geometric shape,CC BY-NC-SA 4.0,24,24,24,0,0
+Sui_2014_APP_Exp2,SPE_Database,1,10.3758/s13414-014-0631-5,Journal,geometric shape,CC BY-NC-SA 4.0,18,18,18,0,0
+Sui_2014_APP_Exp3,SPE_Database,1,10.3758/s13414-014-0631-5,Journal,geometric shape,CC BY-NC-SA 4.0,22,22,22,0,0
+Sui_2014_APP_Exp4,SPE_Database,1,10.3758/s13414-014-0631-5,Journal,geometric shape,CC BY-NC-SA 4.0,20,19,20,0,0
+Sui_2015_unpub_Exp1,SPE_Database,1,,unpublished data,geometric shape,CC BY-NC-SA 4.0,20,20,20,0,0
+Sui_2023_ConsciousCog_Exp1,SPE_Database,1,10.1016/j.concog.2023.103475,Journal,geometric shape,CC BY-NC-ND,20,20,20,0,0
+Vicovaro_2022_JEPHPP_Exp1,SPE_Database,1,10.1037/xhp0001036,Journal,random dots,CC BY 4.0,30,30,30,0,0
+Vicovaro_2022_JEPHPP_Exp2,SPE_Database,2,10.1037/xhp0001036,Journal,random dots,CC BY 4.0,52,104,104,0,0
+Vicovaro_2024_PeerJ_Exp1,SPE_Database,1,10.7717/peerj.17449,Journal,geometric shape,CC BY-NC-SA 4.0,64,64,64,0,0
+Vicovaro_2024_PeerJ_Exp2,SPE_Database,1,10.7717/peerj.17449,Journal,geometric shape,CC BY-NC-SA 4.0,64,64,64,0,0
+Wang_2016_JEPHPP_Exp1,SPE_Database,1,10.1037/xhp0000125,Journal,geometric shape,CC BY 3.0,21,21,21,2934,0
+Wang_2016_JEPHPP_Exp2,SPE_Database,1,10.1037/xhp0000125,Journal,geometric shape,CC BY 3.0,25,25,25,3513,0
+Wozniak_2018_PLOS_Exp1,SPE_Database,1,10.1371/journal.pone.0190679,Journal,face,CC BY 4.0,18,18,18,0,0
+Wozniak_2018_PLOS_Exp2,SPE_Database,1,10.1371/journal.pone.0190679,Journal,face,CC BY 4.0,18,18,18,0,0
+Wozniak_2020_PLOS_Exp1,SPE_Database,1,10.1371/journal.pone.0235627,Journal,face,CC BY-NC-SA 4.0,24,24,24,0,0
+Wozniak_2020_PLOS_Exp2,SPE_Database,1,10.1371/journal.pone.0235627,Journal,face,CC BY-NC-SA 4.0,24,24,24,0,0
+Wozniak_2020_PLOS_Exp3,SPE_Database,1,10.1371/journal.pone.0235627,Journal,face,CC BY-NC-SA 4.0,24,24,24,0,0
+Wu_2026_Chinaxiv_Exp1,SPE_Database,2,10.12074/202606.00118,preprint,random dots,CC BY 4.0,71|70,141,141,0,0
+Wu_2026_Chinaxiv_Exp2,SPE_Database,1,10.12074/202606.00118,preprint,random dots,CC BY 4.0,60,59,60,0,0
+Xu_2022_CurrPsych_Exp1,SPE_Database,2,10.1007/s12144-021-02114-7,Journal,geometric shape,CC BY-NC-SA 4.0,55|50,105,105,0,0
+Zhang_2024_PsychJ_Exp1,SPE_Database,1,10.1002/pchj.790,Journal,geometric shape,CC BY-NC-SA 4.0,43,43,43,0,0
+Zhang_2024_PsychJ_Exp2,SPE_Database,1,10.1002/pchj.790,Journal,geometric shape,CC BY-NC-SA 4.0,36,36,36,0,0
+Zhang_2026_JNeurosci_Exp1,SPE_Database,2,10.1523/JNEUROSCI.0487-25.2025,Journal,geometric shape,CC BY-NC-SA 4.0,59|32,91,91,0,0
+Zhao_2026_PsychonBullRev_Exp1,SPE_Database,1,10.3758/s13423-026-03000-8,Journal,geometric shape,CC BY 4.0,45,48,48,0,0
+Zhao_2026_PsychonBullRev_Exp2,SPE_Database,1,10.3758/s13423-026-03000-8,Journal,geometric shape,CC BY 4.0,47,49,49,0,0
+Zhao_2026_PsychonBullRev_Exp3,SPE_Database,2,10.3758/s13423-026-03000-8,Journal,geometric shape,CC BY 4.0,22,44,44,0,0
+Zhang_2023_NeuroImage_Exp1,SPE_Database_backup,1,10.1016/j.neuroimage.2023.120205,Journal,geometric shape,CC BY-NC-ND,346,340,345,0,0
