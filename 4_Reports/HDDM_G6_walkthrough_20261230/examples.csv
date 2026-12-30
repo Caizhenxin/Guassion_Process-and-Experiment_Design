@@ -1,0 +1,4 @@
+subj_idx,trialID,Shape,Label,CorrectKey,Response,RT,Correct,identity,missing
+0,121,circle,self,f,f,0.875886800000444,1,1,False
+0,131,circle,self,f,,,0,1,True
+0,237,square,stranger,f,j,0.872716999991098,0,0,False
